@@ -238,19 +238,27 @@ body {
   position: relative;
 }
 
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 50px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.3), transparent);
+  pointer-events: none;
+  z-index: 90;
+}
+
 #game-container {
   width: 100%;
   height: 100%;
   position: relative;
   display: grid;
-  grid-template-rows: 72px 40px 1fr 150px;
-  grid-template-columns: 52px 1fr 52px;
+  grid-template-rows: 40px 1fr 110px;
+  grid-template-columns: 44px 1fr 44px;
   grid-template-areas:
     "left-sidebar  scoreboard    right-sidebar"
-    "left-sidebar  event-zone    right-sidebar"
     "left-sidebar  pitch         right-sidebar"
     "left-sidebar  action-buttons right-sidebar";
-  grid-template-rows: auto 160px 1fr auto;
 }
 
 /* ============================================
@@ -263,13 +271,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--space-6);
+  padding: 4px 12px;
   background: linear-gradient(180deg, rgba(17, 24, 39, 0.98) 0%, rgba(10, 14, 23, 0.98) 100%);
-  border: 3px solid var(--brand-primary-dim);
+  border: 2px solid var(--brand-primary-dim);
   border-top: none;
-  border-radius: 0 0 12px 12px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 212, 255, 0.08), inset 0 -2px 0 rgba(0, 0, 0, 0.3);
-  margin: 0 8px;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 212, 255, 0.06), inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+  margin: 0 4px;
   position: relative;
   animation: led-flicker 4s infinite;
 }
@@ -297,16 +305,16 @@ body {
 .combined-score {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
   background: rgba(0, 0, 0, 0.5);
-  padding: 4px 16px;
-  border-radius: 8px;
+  padding: 2px 10px;
+  border-radius: 6px;
   border: 2px solid rgba(255, 255, 255, 0.15);
 }
 
 .score-separator {
   font-family: var(--font-pixel-score);
-  font-size: 28px;
+  font-size: 20px;
   color: rgba(255, 255, 255, 0.5);
   text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
 }
@@ -322,7 +330,7 @@ body {
 
 .team-name {
   font-family: var(--font-pixel-title);
-  font-size: var(--text-sm);
+  font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -332,9 +340,9 @@ body {
 
 .team-score {
   font-family: var(--font-pixel-score);
-  font-size: var(--score-large);
-  letter-spacing: 4px;
-  text-shadow: 0 0 12px currentColor;
+  font-size: 22px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px currentColor;
 }
 
 .team-score.home-score { color: var(--brand-primary); }
@@ -350,19 +358,19 @@ body {
 .scoreboard-timer {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-1);
   font-family: var(--font-pixel-score);
-  font-size: 28px;
+  font-size: 11px;
   color: var(--pitch-ads);
-  text-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.3), 2px 2px 0 rgba(0,0,0,0.8);
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.5), 0 0 12px rgba(255, 215, 0, 0.2), 1px 1px 0 rgba(0,0,0,0.8);
   background: rgba(10, 14, 23, 0.98);
-  padding: 6px 20px;
-  border: 3px solid var(--pitch-ads);
-  border-radius: 8px;
+  padding: 2px 8px;
+  border: 2px solid var(--pitch-ads);
+  border-radius: 6px;
   position: relative;
-  box-shadow: 0 0 20px rgba(255, 215, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  letter-spacing: 2px;
-  min-width: 160px;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  letter-spacing: 1px;
+  min-width: 100px;
   justify-content: center;
 }
 
@@ -383,10 +391,11 @@ body {
 .timer-icon {
   width: 20px;
   height: 20px;
-  border: 3px solid var(--pitch-ads);
+  border: 2px solid var(--pitch-ads);
   border-radius: 50%;
   position: relative;
   flex-shrink: 0;
+  display: none;
 }
 
 .timer-icon::before,
@@ -418,15 +427,18 @@ body {
    ============================================ */
 
 #commentary {
-  grid-area: event-zone;
   z-index: var(--z-event-text);
   display: flex;
   align-items: stretch;
   justify-content: center;
-  padding: var(--space-2) var(--space-4);
+  padding: 0;
   overflow: visible;
-  position: relative;
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
   gap: var(--space-3);
+  pointer-events: none;
 }
 
 /* 事件展示区三栏：连锁卡 | 文字框 | 特写卡 */
@@ -601,14 +613,15 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-3);
+  padding: 0;
   position: relative;
+  overflow: hidden;
 }
 
 #pitch {
-  width: 70%;
+  width: 85%;
   max-width: 800px;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 10;
   background: var(--pitch-green);
   border: var(--pixel-border-heavy) solid var(--pitch-dark-green);
   position: relative;
@@ -1108,6 +1121,17 @@ body {
   pointer-events: none;
 }
 
+/* Centered close-up variant for full pitch overlay */
+#pitch-area .close-up-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 25;
+  animation: close-up-enter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
 .close-up-frame {
   position: relative;
   width: 180px;
@@ -1116,6 +1140,25 @@ body {
   overflow: hidden;
   image-rendering: pixelated;
   background: var(--bg-dark);
+}
+
+/* Larger centered frame variant */
+#pitch-area .close-up-frame {
+  width: 55vw;
+  max-width: 600px;
+  aspect-ratio: 16 / 9;
+  border: 3px solid var(--brand-primary);
+  box-shadow: 0 0 40px rgba(0,212,255,0.3), 0 0 80px rgba(0,0,0,0.5);
+}
+
+#pitch-area .close-up-frame::before {
+  content: '';
+  position: absolute;
+  top: -3px; left: -3px; right: -3px; bottom: -3px;
+  border: 2px solid var(--brand-primary);
+  pointer-events: none;
+  box-shadow: 0 0 20px rgba(0,212,255,0.4), inset 0 0 20px rgba(0,212,255,0.1);
+  z-index: 3;
 }
 
 /* 稀有事件边框：金色闪烁 */
@@ -1192,9 +1235,9 @@ body {
 /* Event text below close-up image */
 .close-up-event-text {
   font-family: var(--font-pixel-title);
-  font-size: var(--text-3xl);
+  font-size: 22px;
   color: var(--brand-primary);
-  text-shadow: 0 0 12px var(--brand-primary-glow), 0 0 24px var(--brand-primary-glow);
+  text-shadow: 0 0 16px var(--brand-primary-glow), 0 0 32px var(--brand-primary-glow), 2px 2px 0 rgba(0,0,0,0.8);
   text-align: center;
   margin-top: 8px;
   animation: close-up-enter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both, pixel-neon 0.8s ease-in-out infinite 0.6s;
@@ -1246,11 +1289,12 @@ body {
   min-width: 160px;
   box-shadow: 0 0 24px rgba(165, 94, 234, 0.3), 0 4px 12px rgba(0,0,0,0.6);
   border-radius: 8px;
+  backdrop-filter: blur(4px);
 }
 
 .chain-counter {
   font-family: var(--font-pixel-title);
-  font-size: 24px;
+  font-size: 20px;
   color: var(--rarity-epic);
   text-shadow: 0 0 12px var(--rarity-epic), 2px 2px 0 rgba(0,0,0,0.8);
   text-align: center;
@@ -1590,8 +1634,8 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: var(--space-2) var(--space-1);
-  gap: var(--space-2);
+  padding: var(--space-1) 2px;
+  gap: var(--space-1);
   position: relative;
 }
 
@@ -1614,7 +1658,7 @@ body {
 }
 
 .action-bar-track {
-  width: 18px;
+  width: 14px;
   height: 100%;
   background: rgba(10, 14, 23, 0.85);
   border: 2px solid var(--border-strong);
@@ -1692,12 +1736,12 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: var(--space-2) var(--space-1);
-  gap: var(--space-2);
+  padding: var(--space-1) 2px;
+  gap: var(--space-1);
 }
 
 .opponent-bar-track {
-  width: 18px; height: 100%;
+  width: 14px; height: 100%;
   background: rgba(10, 14, 23, 0.85);
   border: 2px solid var(--border-strong);
   box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
@@ -1748,8 +1792,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-10);
-  padding: var(--space-2) var(--space-6);
+  gap: 20px;
+  padding: var(--space-1) var(--space-4);
   position: relative;
 }
 
@@ -2028,12 +2072,12 @@ body {
 
 .rarity-event-card {
   text-align: center;
-  padding: var(--space-8) var(--space-12);
+  padding: var(--space-10) var(--space-14);
   border: 4px solid var(--rarity-epic);
   background: rgba(10, 14, 23, 0.97);
   box-shadow: 0 0 50px rgba(255, 159, 67, 0.4), 0 0 100px rgba(255, 159, 67, 0.15), inset 0 0 30px rgba(255, 159, 67, 0.08);
   position: relative;
-  min-width: 320px;
+  min-width: 360px;
   border-radius: 12px;
 }
 
@@ -2046,6 +2090,21 @@ body {
   border-radius: 14px;
 }
 
+/* Scan line effect on rarity card */
+.rarity-event-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 3px,
+    rgba(255, 159, 67, 0.04) 3px, rgba(255, 159, 67, 0.04) 6px
+  );
+  pointer-events: none;
+  border-radius: 12px;
+  z-index: 1;
+}
+
 .rarity-event-label {
   font-family: var(--font-pixel-body);
   font-size: 18px;
@@ -2053,15 +2112,19 @@ body {
   text-shadow: 0 0 12px rgba(255, 159, 67, 0.6);
   letter-spacing: 4px;
   margin-bottom: var(--space-4);
+  position: relative;
+  z-index: 2;
 }
 
 .rarity-event-name {
   font-family: var(--font-pixel-title);
-  font-size: 36px;
+  font-size: 26px;
   color: #FFF;
   text-shadow: 0 0 16px rgba(255, 159, 67, 0.6), 2px 2px 0 rgba(0,0,0,0.8);
   animation: rarity-text-reveal 0.6s ease-out 0.2s both;
   margin-bottom: var(--space-3);
+  position: relative;
+  z-index: 2;
 }
 
 .rarity-event-subtitle {
@@ -2070,24 +2133,26 @@ body {
   color: var(--text-secondary);
   animation: rarity-text-reveal 0.5s ease-out 0.5s both;
   letter-spacing: 2px;
+  position: relative;
+  z-index: 2;
 }
 
 /* ============================================
    RESPONSIVE
    ============================================ */
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   #game-container {
-    grid-template-rows: 64px 32px 1fr 100px;
-    grid-template-columns: 42px 1fr 42px;
+    grid-template-rows: 36px 1fr 90px;
+    grid-template-columns: 36px 1fr 36px;
   }
 
   .arcade-btn { width: 110px; height: 110px; }
   .arcade-btn-label { font-size: 28px; }
   .arcade-btn-sublabel { font-size: 13px; }
-  .team-score { font-size: var(--text-2xl); }
+  .team-score { font-size: 18px; }
   .team-name { font-size: 9px; }
-  .scoreboard-timer { font-size: 20px; padding: 4px 12px; min-width: 120px; }
+  .scoreboard-timer { font-size: 10px; padding: 2px 6px; min-width: 80px; }
   #pitch { width: 90%; }
 
   .player { width: 18px; height: 22px; }
@@ -2102,7 +2167,8 @@ body {
   #ball { width: 10px; height: 10px; }
 
   .close-up-frame { width: 240px; height: 135px; }
-  .close-up-event-text { font-size: var(--text-base); }
+  #pitch-area .close-up-frame { width: 70vw; max-width: 400px; }
+  .close-up-event-text { font-size: 16px; }
   .chain-event-panel { display: none; }
   .candidate-roulette { transform: translateY(-50%) scale(0.7); right: 8%; }
 
@@ -2110,10 +2176,10 @@ body {
   .rarity-event-name { font-size: var(--text-lg); }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 480px) {
   #game-container {
-    grid-template-rows: 44px 28px 1fr 90px;
-    grid-template-columns: 36px 1fr 36px;
+    grid-template-rows: 32px 1fr 80px;
+    grid-template-columns: 30px 1fr 30px;
   }
 
   .arcade-btn { width: 76px; height: 76px; }
@@ -2137,6 +2203,26 @@ body {
   );
   pointer-events: none;
   z-index: var(--z-debug);
+}
+
+/* ============================================
+   VIGNETTE + CRT OVERLAY (drama & atmosphere)
+   ============================================ */
+
+.vignette {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.3) 80%, rgba(0,0,0,0.6) 100%);
+  pointer-events: none;
+  z-index: 79;
+}
+
+.crt-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(0deg, transparent 0px, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+  pointer-events: none;
+  z-index: 80;
 }
 
     </style>
@@ -2163,49 +2249,6 @@ body {
                 <span>02:34</span>
             </div>
         </header>
-
-        <!-- ====== EVENT ZONE (连锁卡 + 文字框 + 特写卡，统一在球场上方) ====== -->
-        <div id="commentary">
-            <div class="event-chain-slot">
-                <!-- 连锁卡（从 pitch 内移出） -->
-                <div class="chain-event-panel hidden">
-                    <div class="chain-panel-inner">
-                        <div class="chain-counter">连锁 x3</div>
-                        <div class="chain-items">
-                            <div class="chain-item completed">
-                                <span class="chain-item-icon">&#10003;</span>
-                                <span class="chain-item-text">射门!</span>
-                            </div>
-                            <div class="chain-item critical">
-                                <span class="chain-item-icon">&#10038;</span>
-                                <span class="chain-item-text">门柱!</span>
-                            </div>
-                            <div class="chain-item current">
-                                <span class="chain-item-icon">&#9654;</span>
-                                <span class="chain-item-text">补射!</span>
-                                <span class="chain-current-badge">当前</span>
-                            </div>
-                        </div>
-                        <div class="chain-chaos-badge">混乱升级</div>
-                    </div>
-                </div>
-            </div>
-            <div class="event-text-slot">
-                <span class="commentary-text epic">倒钩?! 慢镜头启动!</span>
-            </div>
-            <div class="event-closeup-slot">
-                <!-- 特写卡（从 pitch 内移出） -->
-                <div class="close-up-overlay hidden">
-                    <div class="close-up-frame">
-                        <img class="close-up-image" src="/pixel-chaos-football/assets/closeup-bicycle-kick.jpg" alt="倒钩射门">
-                        <div class="close-up-label">慢镜头</div>
-                        <div class="close-up-rarity">史诗</div>
-                    </div>
-                    <div class="close-up-event-text">倒钩射门!</div>
-                    <div class="close-up-result">结果判定中...</div>
-                </div>
-            </div>
-        </div>
 
         <!-- ====== LEFT SIDEBAR (行动条 + 转盘) ====== -->
         <aside id="left-sidebar">
@@ -2249,6 +2292,48 @@ body {
 
         <!-- ====== PITCH (fully redesigned) ====== -->
         <div id="pitch-area">
+            <!-- ====== COMMENTARY (浮空在球场上方) ====== -->
+            <div id="commentary">
+                <div class="event-chain-slot">
+                    <!-- 连锁卡 -->
+                    <div class="chain-event-panel hidden">
+                        <div class="chain-panel-inner">
+                            <div class="chain-counter">连锁 x3</div>
+                            <div class="chain-items">
+                                <div class="chain-item completed">
+                                    <span class="chain-item-icon">&#10003;</span>
+                                    <span class="chain-item-text">射门!</span>
+                                </div>
+                                <div class="chain-item critical">
+                                    <span class="chain-item-icon">&#10038;</span>
+                                    <span class="chain-item-text">门柱!</span>
+                                </div>
+                                <div class="chain-item current">
+                                    <span class="chain-item-icon">&#9654;</span>
+                                    <span class="chain-item-text">补射!</span>
+                                    <span class="chain-current-badge">当前</span>
+                                </div>
+                            </div>
+                            <div class="chain-chaos-badge">混乱升级</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="event-text-slot">
+                    <span class="commentary-text epic">倒钩?! 慢镜头启动!</span>
+                </div>
+                <div class="event-closeup-slot">
+                    <!-- 特写卡 -->
+                    <div class="close-up-overlay hidden">
+                        <div class="close-up-frame">
+                            <img class="close-up-image" src="/pixel-chaos-football/assets/closeup-bicycle-kick.jpg" alt="倒钩射门">
+                            <div class="close-up-label">慢镜头</div>
+                            <div class="close-up-rarity">史诗</div>
+                        </div>
+                        <div class="close-up-event-text">倒钩射门!</div>
+                        <div class="close-up-result">结果判定中...</div>
+                    </div>
+                </div>
+            </div>
             <div id="pitch">
                 <!-- Ad strip (由 Phaser 渲染，HTML 仅作占位) -->
                 <div class="pitch-ad-strip" hidden></div>
@@ -2449,7 +2534,7 @@ body {
             <div class="skill-indicator">团队配合</div>
 
             <!-- Button A -->
-            <button class="arcade-btn arcade-btn-a">
+            <button class="arcade-btn arcade-btn-a" data-dom-id="arcade-btn-a">
                 <div class="arcade-btn-face">
                     <span class="combo-badge">x7</span>
                     <span class="arcade-btn-label">A</span>
@@ -2459,7 +2544,7 @@ body {
             </button>
 
             <!-- Button B -->
-            <button class="arcade-btn arcade-btn-b">
+            <button class="arcade-btn arcade-btn-b" data-dom-id="arcade-btn-b">
                 <div class="arcade-btn-face">
                     <span class="combo-badge">x3</span>
                     <span class="arcade-btn-label">B</span>
@@ -2499,6 +2584,10 @@ body {
                 <div class="rarity-event-subtitle">三重混乱</div>
             </div>
         </div>
+
+        <!-- ====== ATMOSPHERE OVERLAYS ====== -->
+        <div class="vignette"></div>
+        <div class="crt-overlay"></div>
 
     </div>
 </div>
