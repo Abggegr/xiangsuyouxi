@@ -226,6 +226,10 @@ export class UIOverlayManager {
     const domId = actionable.getAttribute('data-dom-id');
     if (!domId) return;
 
+    // 桌面端点击反馈
+    actionable.classList.add('pressed');
+    setTimeout(() => actionable.classList.remove('pressed'), 120);
+
     this.emit('click:' + domId, { domId, originalEvent: e, element: actionable });
   }
 
@@ -322,9 +326,10 @@ export class UIOverlayManager {
 
   /** 更新计时器（2位小数精度） */
   updateTime(remainSec: number): void {
-    // 脏检查：剩余时间未变直接返回
-    if (this._lastRemainSec === remainSec) return;
-    this._lastRemainSec = remainSec;
+    // 脏检查：四舍五入到 0.1 秒精度，减少 DOM 更新频率
+    const roundedSec = Math.round(remainSec * 10) / 10;
+    if (this._lastRemainSec === roundedSec) return;
+    this._lastRemainSec = roundedSec;
 
     const timerEl = this._cache.timer;
     if (timerEl) {

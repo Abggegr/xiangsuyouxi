@@ -1014,6 +1014,88 @@ body {
   pointer-events: none;
 }
 
+/* ============================================
+   观众席 - 贴在球场上下边线外侧（整体动画，性能优）
+   ============================================ */
+.crowd-stand {
+  position: absolute;
+  left: -2px; right: -2px;
+  height: 14px;
+  z-index: 5;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+  border: 1px solid #0d1b2a;
+}
+
+.crowd-stand-top { top: -15px; }
+.crowd-stand-bottom { bottom: -15px; }
+
+.crowd-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 100%;
+  padding: 0 2px;
+  animation: crowd-idle 0.8s ease-in-out infinite alternate;
+}
+
+.crowd-fan {
+  width: 6px;
+  height: 9px;
+  background: var(--fan-color, #e74c3c);
+  border-radius: 2px 2px 0 0;
+  opacity: 0.85;
+}
+
+@keyframes crowd-idle {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-2px); }
+}
+
+.crowd-stand.cheering .crowd-row {
+  animation: crowd-cheer 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes crowd-cheer {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-8px) scale(1.15); }
+}
+
+/* ============================================
+   球门 - 贴在球场左右底线外侧
+   ============================================ */
+.goal-frame {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 50px;
+  z-index: 4;
+}
+
+.goal-left { left: -8px; }
+.goal-right { right: -8px; }
+
+.goal-net {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0px, transparent 4px, rgba(255,255,255,0.2) 4px, rgba(255,255,255,0.2) 5px),
+    repeating-linear-gradient(90deg, transparent 0px, transparent 4px, rgba(255,255,255,0.2) 4px, rgba(255,255,255,0.2) 5px);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.goal-post {
+  position: absolute;
+  width: 3px;
+  height: 100%;
+  background: #FFF;
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.6);
+}
+
+.goal-left .goal-post { right: 0; }
+.goal-right .goal-post { left: 0; }
+
 /* Close-up card */
 /* 特写卡在 event-zone 内流式显示 */
 .event-closeup-slot .close-up-overlay {
@@ -1686,9 +1768,11 @@ body {
   user-select: none;
 }
 
-.arcade-btn:active { transform: translateY(4px); }
+.arcade-btn:active,
+.arcade-btn.pressed { transform: translateY(4px); }
 
-.arcade-btn:active .arcade-btn-face {
+.arcade-btn:active .arcade-btn-face,
+.arcade-btn.pressed .arcade-btn-face {
   box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.4);
 }
 
@@ -1713,7 +1797,8 @@ body {
   animation: button-ready-glow 1.5s ease-in-out infinite;
 }
 
-.arcade-btn:active .arcade-btn-a .arcade-btn-face {
+.arcade-btn:active .arcade-btn-a .arcade-btn-face,
+.arcade-btn.pressed .arcade-btn-a .arcade-btn-face {
   box-shadow: 0 2px 0 #000, 2px 2px 0 #000, inset 0 4px 8px rgba(0,0,0,0.4);
 }
 
@@ -1728,7 +1813,8 @@ body {
   animation: button-ready-glow-b 1.5s ease-in-out infinite;
 }
 
-.arcade-btn:active .arcade-btn-b .arcade-btn-face {
+.arcade-btn:active .arcade-btn-b .arcade-btn-face,
+.arcade-btn.pressed .arcade-btn-b .arcade-btn-face {
   box-shadow: 0 2px 0 #000, 2px 2px 0 #000, inset 0 4px 8px rgba(0,0,0,0.4);
 }
 
@@ -2279,6 +2365,58 @@ body {
 
                 <!-- ===== PITCH DIM OVERLAY (for close-up scene) ===== -->
                 <div class="pitch-dim-overlay hidden"></div>
+
+                <!-- 观众席（上下两条） -->
+                <div class="crowd-stand crowd-stand-top">
+                    <div class="crowd-row">
+                        <div class="crowd-fan" style="--fan-color:#e74c3c"></div>
+                        <div class="crowd-fan" style="--fan-color:#3498db"></div>
+                        <div class="crowd-fan" style="--fan-color:#f39c12"></div>
+                        <div class="crowd-fan" style="--fan-color:#2ecc71"></div>
+                        <div class="crowd-fan" style="--fan-color:#e74c3c"></div>
+                        <div class="crowd-fan" style="--fan-color:#9b59b6"></div>
+                        <div class="crowd-fan" style="--fan-color:#3498db"></div>
+                        <div class="crowd-fan" style="--fan-color:#f39c12"></div>
+                        <div class="crowd-fan" style="--fan-color:#2ecc71"></div>
+                        <div class="crowd-fan" style="--fan-color:#e74c3c"></div>
+                        <div class="crowd-fan" style="--fan-color:#9b59b6"></div>
+                        <div class="crowd-fan" style="--fan-color:#3498db"></div>
+                        <div class="crowd-fan" style="--fan-color:#f39c12"></div>
+                        <div class="crowd-fan" style="--fan-color:#2ecc71"></div>
+                        <div class="crowd-fan" style="--fan-color:#e74c3c"></div>
+                        <div class="crowd-fan" style="--fan-color:#9b59b6"></div>
+                    </div>
+                </div>
+                <div class="crowd-stand crowd-stand-bottom">
+                    <div class="crowd-row">
+                        <div class="crowd-fan" style="--fan-color:#3498db"></div>
+                        <div class="crowd-fan" style="--fan-color:#e74c3c"></div>
+                        <div class="crowd-fan" style="--fan-color:#2ecc71"></div>
+                        <div class="crowd-fan" style="--fan-color:#f39c12"></div>
+                        <div class="crowd-fan" style="--fan-color:#9b59b6"></div>
+                        <div class="crowd-fan" style="--fan-color:#3498db"></div>
+                        <div class="crowd-fan" style="--fan-color:#e74c3c"></div>
+                        <div class="crowd-fan" style="--fan-color:#2ecc71"></div>
+                        <div class="crowd-fan" style="--fan-color:#f39c12"></div>
+                        <div class="crowd-fan" style="--fan-color:#9b59b6"></div>
+                        <div class="crowd-fan" style="--fan-color:#3498db"></div>
+                        <div class="crowd-fan" style="--fan-color:#e74c3c"></div>
+                        <div class="crowd-fan" style="--fan-color:#2ecc71"></div>
+                        <div class="crowd-fan" style="--fan-color:#f39c12"></div>
+                        <div class="crowd-fan" style="--fan-color:#9b59b6"></div>
+                        <div class="crowd-fan" style="--fan-color:#3498db"></div>
+                    </div>
+                </div>
+
+                <!-- 球门（左右两侧） -->
+                <div class="goal-frame goal-left">
+                    <div class="goal-net"></div>
+                    <div class="goal-post"></div>
+                </div>
+                <div class="goal-frame goal-right">
+                    <div class="goal-net"></div>
+                    <div class="goal-post"></div>
+                </div>
 
                 <!-- 转盘（pitch 内右侧，绝对定位不遮挡按钮） -->
                 <div class="candidate-roulette roulette-attack hidden">
