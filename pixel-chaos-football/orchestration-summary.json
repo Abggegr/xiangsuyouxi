@@ -1,0 +1,148 @@
+{
+  "project": {
+    "name": "像素爆点足球 UI 设计",
+    "path": "e:\\项目\\trae\\游戏开发\\pixel-chaos-football",
+    "operation": "create",
+    "deviceType": "desktop",
+    "language": "zh-CN",
+    "dashboardMode": false,
+    "replicationMode": null,
+    "sourceUrl": null,
+    "visualSpecExcerpt": null,
+    "styleDefinitionBrief": "像素街机足球游戏 UI，深色背景+电光蓝主色+高饱和红对手色，像素字体+现代粒子特效，街机实体按键风格，高能量高对比度",
+    "designRead": "game UI / gamers / playful arcade pixel / high density / avoid generic web SaaS look",
+    "designDials": {
+      "layoutVariance": 3,
+      "motionIntensity": 4,
+      "visualDensity": 4
+    },
+    "styleContinuityAnchors": {
+      "colorSystem": {
+        "primaryColorRole": "electric cyan for home team, actions, and positive feedback",
+        "brandHuePolicy": "dual-team colors: cyan-blue (home) vs high-sat red (away); action A = orange, action B = teal",
+        "stateColors": "rarity 5-tier: common white, uncommon blue, rare purple, epic orange/gold, legendary red-gold"
+      },
+      "shapeSystem": "pixel-perfect sharp edges, 0-2px radius, thick 2-4px borders, arcade button feel",
+      "typographySystem": "Press Start 2P for titles/scores, Silkscreen for body, monospace pixel feel throughout",
+      "spacingSystem": "tight 4px grid, compact layout, high information density on screen",
+      "componentLanguage": "arcade/joystick aesthetic, chunky buttons, LED-style indicators, retro-futuristic panels",
+      "surfaceAndDepth": "dark layered surfaces, subtle borders, glow effects for emphasis, no rounded cards",
+      "imageryAndIconography": "pixel art sprites, geometric shapes, programmatic graphics, no photos",
+      "interactionTone": "explosive feedback, screen shake, flash effects, combo counters, hype text"
+    },
+    "sharedProjectShellContract": {
+      "navigationShell": "minimal - game has no traditional nav, uses full-screen layouts per scene",
+      "primaryColorSystem": "cyan-blue primary, red danger, orange action-A, teal action-B",
+      "typographySystem": "Press Start 2P + Silkscreen pixel fonts, monospace fallback",
+      "radiusScale": "0-2px pixel-sharp, no rounded cards",
+      "surfaceDepthModel": "dark stacked surfaces, glow borders for active states",
+      "ctaStyle": "large arcade-style buttons with depth/3D press effect",
+      "alignmentRules": "centered for start/settlement, full-width for match UI"
+    }
+  },
+  "designSource": {
+    "operatingMode": "free-explore",
+    "libraryIdentity": null,
+    "cssFilePath": "e:\\项目\\trae\\游戏开发\\pixel-chaos-football\\colors_and_type.css",
+    "brandPrefix": "--brand-",
+    "themeMode": "dark",
+    "designDecisionSummary": "Dark arcade game UI with pixel typography, dual-team color system, glow effects, and arcade button aesthetics"
+  },
+  "pages": [
+    {
+      "nodeId": "page-start-screen",
+      "slug": "start-screen",
+      "title": "开始页",
+      "htmlSrc": "pages/start-screen.html",
+      "pageIndex": 1,
+      "pageType": "showcase",
+      "businessScenario": "Game entry point with title, start button, and settings",
+      "visualNorthStar": "Bold pixel title with glow, dramatic arcade start button, compact two-key tutorial",
+      "compositionPattern": "centered single-focus hero",
+      "continuityAnchors": ["pixel font", "glow effects", "dark background", "arcade button style"],
+      "imagePlan": ["hero-pixel-football.png"],
+      "chartsRequired": false
+    },
+    {
+      "nodeId": "page-match-main",
+      "slug": "match-main",
+      "title": "比赛主界面",
+      "htmlSrc": "pages/match-main.html",
+      "pageIndex": 2,
+      "pageType": "information-dense",
+      "businessScenario": "Core gameplay screen with pitch, scoreboard, action bars, event feed, and A/B buttons",
+      "visualNorthStar": "Top-down pixel pitch with clear player sprites, floating HUD overlay, massive arcade buttons at bottom",
+      "compositionPattern": "game-HUD layered layout",
+      "continuityAnchors": ["pixel font", "dual-team colors", "glow effects", "arcade button style"],
+      "imagePlan": [],
+      "chartsRequired": false
+    },
+    {
+      "nodeId": "page-settlement",
+      "slug": "settlement",
+      "title": "结算页",
+      "htmlSrc": "pages/settlement.html",
+      "pageIndex": 3,
+      "pageType": "information-dense",
+      "businessScenario": "Post-match results with score, MVP, highlight card, stats, and replay button",
+      "visualNorthStar": "Dramatic score reveal with legendary rarity glow, highlight moment card, compact stat grid",
+      "compositionPattern": "centered reveal + stat grid",
+      "continuityAnchors": ["pixel font", "rarity colors", "glow effects", "arcade button style"],
+      "imagePlan": ["highlight-card.png"],
+      "chartsRequired": false
+    },
+    {
+      "nodeId": "page-ui-components",
+      "slug": "ui-components",
+      "title": "UI 组件规范",
+      "htmlSrc": "pages/ui-components.html",
+      "pageIndex": 4,
+      "pageType": "information-dense",
+      "businessScenario": "Design system reference showing all UI components: buttons, action bars, event text, rarity badges, scoreboard",
+      "visualNorthStar": "Clean component catalog on dark background, each component shown in multiple states",
+      "compositionPattern": "systematic grid layout",
+      "continuityAnchors": ["pixel font", "all color tokens", "all rarity tiers", "arcade button states"],
+      "imagePlan": [],
+      "chartsRequired": false
+    }
+  ],
+  "assets": [
+    {
+      "filename": "hero-pixel-football.png",
+      "role": "critical-hero",
+      "owningPage": "start-screen",
+      "semanticDescription": "Pixel art football match scene with dramatic lighting",
+      "status": "planned"
+    },
+    {
+      "filename": "highlight-card.png",
+      "role": "supporting-content",
+      "owningPage": "settlement",
+      "semanticDescription": "Pixel art highlight moment card showing a spectacular goal",
+      "status": "planned"
+    }
+  ],
+  "wiringPlan": [
+    {
+      "sourceNodeId": "page-start-screen",
+      "domId": "btn-start-match",
+      "targetPageId": "page-match-main"
+    },
+    {
+      "sourceNodeId": "page-match-main",
+      "domId": "match-end-trigger",
+      "targetPageId": "page-settlement"
+    },
+    {
+      "sourceNodeId": "page-settlement",
+      "domId": "btn-play-again",
+      "targetPageId": "page-match-main"
+    },
+    {
+      "sourceNodeId": "page-settlement",
+      "domId": "btn-back-to-start",
+      "targetPageId": "page-start-screen"
+    }
+  ],
+  "hiddenInteractionPlan": []
+}

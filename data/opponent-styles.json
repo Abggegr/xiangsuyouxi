@@ -1,0 +1,37 @@
+{
+  "opponentStyles": [
+    {
+      "id": "aggressive",
+      "name": "激进型",
+      "chargeRate": 1.2,
+      "attackWeight": 1.5,
+      "defenseWeight": 0.7,
+      "riskMultiplier": 1.4,
+      "losingBoost": 0.2,
+      "lateGameBoost": 0.25,
+      "preferredActions": ["tackle", "breakthrough", "long_shot", "shot"]
+    },
+    {
+      "id": "possessive",
+      "name": "控球型",
+      "chargeRate": 0.9,
+      "attackWeight": 0.8,
+      "defenseWeight": 1.3,
+      "riskMultiplier": 0.7,
+      "losingBoost": 0.1,
+      "lateGameBoost": 0.15,
+      "preferredActions": ["short_pass", "long_pass", "interception", "block"]
+    },
+    {
+      "id": "balanced",
+      "name": "均衡型",
+      "chargeRate": 1.0,
+      "attackWeight": 1.0,
+      "defenseWeight": 1.0,
+      "riskMultiplier": 1.0,
+      "losingBoost": 0.15,
+      "lateGameBoost": 0.2,
+      "preferredActions": ["short_pass", "tackle", "shot", "dribble"]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "fxPresets": [
+    {
+      "id": "fx_click_a",
+      "level": 1, "shakeIntensity": 0, "flashColor": "#ff6b35", "flashAlpha": 0.1,
+      "particleCount": 4, "particleColor": "#ff6b35", "zoomScale": 1.0, "freezeMs": 0
+    },
+    {
+      "id": "fx_click_b",
+      "level": 1, "shakeIntensity": 0, "flashColor": "#00d9ff", "flashAlpha": 0.1,
+      "particleCount": 4, "particleColor": "#00d9ff", "zoomScale": 1.0, "freezeMs": 0
+    },
+    {
+      "id": "fx_normal",
+      "level": 2, "shakeIntensity": 4, "flashColor": "#ffffff", "flashAlpha": 0.25,
+      "particleCount": 16, "particleColor": "#ffffff", "zoomScale": 1.04, "freezeMs": 50
+    },
+    {
+      "id": "fx_key_chance",
+      "level": 3, "shakeIntensity": 8, "flashColor": "#ffdd00", "flashAlpha": 0.35,
+      "particleCount": 24, "particleColor": "#ffdd00", "zoomScale": 1.1, "freezeMs": 150
+    },
+    {
+      "id": "fx_rare_purple",
+      "level": 4, "shakeIntensity": 10, "flashColor": "#bb44ff", "flashAlpha": 0.35,
+      "particleCount": 30, "particleColor": "#bb44ff", "zoomScale": 1.15, "freezeMs": 150,
+      "bannerText": "RARE", "bannerColor": "#bb44ff"
+    },
+    {
+      "id": "fx_epic_orange",
+      "level": 4, "shakeIntensity": 15, "flashColor": "#ff8800", "flashAlpha": 0.45,
+      "particleCount": 45, "particleColor": "#ffaa00", "zoomScale": 1.2, "freezeMs": 250,
+      "bannerText": "EPIC", "bannerColor": "#ff8800"
+    },
+    {
+      "id": "fx_legendary_rainbow",
+      "level": 5, "shakeIntensity": 25, "flashColor": "#ffffff", "flashAlpha": 0.6,
+      "particleCount": 80, "particleColor": "#ff00ff", "zoomScale": 1.3, "freezeMs": 400,
+      "bannerText": "LEGENDARY", "bannerColor": "#ff00ff"
+    },
+    {
+      "id": "fx_goal",
+      "level": 5, "shakeIntensity": 20, "flashColor": "#00ff88", "flashAlpha": 0.5,
+      "particleCount": 60, "particleColor": "#00ff88", "zoomScale": 1.25, "freezeMs": 300,
+      "bannerText": "GOAL", "bannerColor": "#00ff88"
+    },
+    {
+      "id": "fx_skill_orange",
+      "level": 3, "shakeIntensity": 3, "flashColor": "#ff6b35", "flashAlpha": 0.2,
+      "particleCount": 12, "particleColor": "#ff6b35", "zoomScale": 1.05, "freezeMs": 60
+    },
+    {
+      "id": "fx_skill_cyan",
+      "level": 3, "shakeIntensity": 3, "flashColor": "#00d9ff", "flashAlpha": 0.2,
+      "particleCount": 12, "particleColor": "#00d9ff", "zoomScale": 1.05, "freezeMs": 60
+    },
+    {
+      "id": "fx_skill_red",
+      "level": 3, "shakeIntensity": 5, "flashColor": "#ff2244", "flashAlpha": 0.25,
+      "particleCount": 15, "particleColor": "#ff2244", "zoomScale": 1.08, "freezeMs": 80
+    },
+    {
+      "id": "fx_skill_gold",
+      "level": 4, "shakeIntensity": 8, "flashColor": "#ffdd00", "flashAlpha": 0.3,
+      "particleCount": 20, "particleColor": "#ffdd00", "zoomScale": 1.12, "freezeMs": 120
+    },
+    {
+      "id": "fx_charge_full",
+      "level": 3, "shakeIntensity": 6, "flashColor": "#ffffff", "flashAlpha": 0.3,
+      "particleCount": 25, "particleColor": "#ffffff", "zoomScale": 1.1, "freezeMs": 100
+    },
+    {
+      "id": "fx_fail",
+      "level": 2, "shakeIntensity": 3, "flashColor": "#ff4444", "flashAlpha": 0.15,
+      "particleCount": 6, "particleColor": "#ff4444", "zoomScale": 1.0, "freezeMs": 0
+    }
+  ]
+}

@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>比赛状态1-平静比赛 - 像素爆点足球</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <style id="theme-vars">
+/* ============================================
+   Pixel Chaos Football / 像素爆点足球
+   Brand Design Tokens & Typography
+   ============================================ */
+
+:root {
+  /* === Brand Colors === */
+  /* Primary - Electric Cyan/Blue (Home Team) */
+  --brand-primary: #00D4FF;
+  --brand-primary-dark: #00A8CC;
+  --brand-primary-light: #66E5FF;
+  --brand-primary-dim: rgba(0, 212, 255, 0.15);
+  --brand-primary-glow: rgba(0, 212, 255, 0.4);
+
+  /* Danger/Attack - High Saturation Red (Away Team) */
+  --brand-danger: #FF3333;
+  --brand-danger-dark: #CC1A1A;
+  --brand-danger-light: #FF6666;
+  --brand-danger-dim: rgba(255, 51, 51, 0.15);
+  --brand-danger-glow: rgba(255, 51, 51, 0.4);
+
+  /* Accent - Orange (Action A / Rush) */
+  --brand-action-a: #FF6B2B;
+  --brand-action-a-dark: #CC5520;
+  --brand-action-a-glow: rgba(255, 107, 43, 0.4);
+
+  /* Accent - Teal (Action B / Organize) */
+  --brand-action-b: #2BFFD4;
+  --brand-action-b-dark: #20CCa8;
+  --brand-action-b-glow: rgba(43, 255, 212, 0.4);
+
+  /* Pitch / Field */
+  --pitch-dark-green: #1A5C2A;
+  --pitch-green: #2D8B3E;
+  --pitch-light-green: #4CAF50;
+  --pitch-line: #E8E0C8;
+  --pitch-ads: #FFD700;
+
+  /* Backgrounds */
+  --bg-deep: #0A0E17;
+  --bg-dark: #111827;
+  --bg-surface: #1A2234;
+  --bg-elevated: #243044;
+  --bg-card: #1E293B;
+  --bg-overlay: rgba(10, 14, 23, 0.85);
+
+  /* Text */
+  --text-primary: #F0F4F8;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --text-inverse: #0A0E17;
+  --text-accent: #00D4FF;
+
+  /* Rarity Colors */
+  --rarity-common: #C8D6E5;
+  --rarity-uncommon: #54A0FF;
+  --rarity-rare: #A55EEA;
+  --rarity-epic: #FF9F43;
+  --rarity-legendary: #FF6B6B;
+  --rarity-legendary-gold: #FFD700;
+
+  /* State Colors */
+  --state-success: #2ED573;
+  --state-warning: #FFA502;
+  --state-error: #FF4757;
+  --state-info: #54A0FF;
+
+  /* Borders */
+  --border-subtle: rgba(148, 163, 184, 0.15);
+  --border-default: rgba(148, 163, 184, 0.25);
+  --border-strong: rgba(148, 163, 184, 0.4);
+  --border-accent: rgba(0, 212, 255, 0.3);
+
+  /* === Typography === */
+  --font-pixel-title: 'Press Start 2P', 'Courier New', monospace;
+  --font-pixel-body: 'Silkscreen', 'Courier New', monospace;
+  --font-pixel-score: 'Press Start 2P', 'Courier New', monospace;
+  --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Font Sizes */
+  --text-xs: 10px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 32px;
+  --text-4xl: 40px;
+  --text-5xl: 56px;
+
+  /* Score Display Sizes */
+  --score-massive: 72px;
+  --score-huge: 56px;
+  --score-large: 40px;
+
+  /* Line Heights */
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  /* === Spacing === */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* === Shape === */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  /* === Shadows === */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5);
+  --shadow-glow-primary: 0 0 20px var(--brand-primary-glow);
+  --shadow-glow-danger: 0 0 20px var(--brand-danger-glow);
+  --shadow-glow-action-a: 0 0 16px var(--brand-action-a-glow);
+  --shadow-glow-action-b: 0 0 16px var(--brand-action-b-glow);
+
+  /* === FX Intensity Tokens === */
+  --shake-intensity: 4px;
+  --shake-intensity-heavy: 8px;
+  --flash-duration: 150ms;
+  --slow-mo-duration: 500ms;
+  --pulse-duration: 300ms;
+
+  /* === Pixel Grid === */
+  --pixel-unit: 4px;
+  --pixel-border-width: 2px;
+  --pixel-border-heavy: 4px;
+
+  /* === Z-index Layers === */
+  --z-base: 0;
+  --z-content: 10;
+  --z-ui-overlay: 20;
+  --z-event-text: 30;
+  --z-action-bar: 40;
+  --z-scoreboard: 50;
+  --z-modal: 60;
+  --z-fullscreen-fx: 70;
+  --z-debug: 100;
+}
+    </style>
+    <style id="game-styles">
+
+/* ============================================
+   Match State 1: CALM NORMAL GAMEPLAY
+   Landscape 16:9 game screen
+   ============================================ */
+
+/* === Keyframes === */
+@keyframes gentle-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes led-flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.7; }
+  94% { opacity: 1; }
+  96% { opacity: 0.8; }
+  97% { opacity: 1; }
+}
+
+/* === Base Reset === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-pixel-body);
+  image-rendering: pixelated;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+}
+
+/* ============================================
+   ROOT CONTAINER - 16:9 Landscape
+   ============================================ */
+
+#game-screen {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-rows: 50px 1fr 80px;
+  grid-template-columns: 30px 1fr;
+  grid-template-areas:
+    "opponent-bar  scoreboard"
+    "opponent-bar  pitch"
+    "opponent-bar  action-bar";
+  position: relative;
+}
+
+/* CRT scanline overlay */
+#game-screen::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px, rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: var(--z-debug);
+}
+
+/* ============================================
+   STATE LABEL (top-right corner)
+   ============================================ */
+
+.state-label {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  z-index: var(--z-scoreboard);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-pixel-body);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.state-label-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--state-success);
+  animation: gentle-pulse 2s ease-in-out infinite;
+}
+
+/* ============================================
+   TOP BAR - MINIMAL SCOREBOARD
+   ============================================ */
+
+#scoreboard {
+  grid-area: scoreboard;
+  z-index: var(--z-scoreboard);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 0 16px;
+  background: rgba(17, 24, 39, 0.92);
+  border-bottom: 2px solid var(--border-subtle);
+  animation: led-flicker 4s infinite;
+}
+
+.score-home {
+  font-family: var(--font-pixel-title);
+  font-size: var(--text-sm);
+  color: var(--brand-primary);
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.score-home-val {
+  font-size: var(--text-lg);
+  text-shadow: 0 0 8px var(--brand-primary-glow);
+}
+
+.score-timer {
+  font-family: var(--font-pixel-score);
+  font-size: var(--text-base);
+  color: var(--pitch-ads);
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.3);
+  background: var(--bg-deep);
+  padding: 2px 10px;
+  border: 2px solid rgba(255, 215, 0, 0.25);
+  letter-spacing: 2px;
+}
+
+.score-away {
+  font-family: var(--font-pixel-title);
+  font-size: var(--text-sm);
+  color: var(--brand-danger);
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.score-away-val {
+  font-size: var(--text-lg);
+  text-shadow: 0 0 8px var(--brand-danger-glow);
+}
+
+/* ============================================
+   LEFT EDGE - OPPONENT THREAT BAR
+   ============================================ */
+
+#opponent-bar {
+  grid-area: opponent-bar;
+  z-index: var(--z-action-bar);
+  background: rgba(17, 24, 39, 0.6);
+  border-right: 2px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 4px 2px;
+}
+
+.opponent-threat-track {
+  width: 16px;
+  height: 100%;
+  background: var(--bg-deep);
+  border: 2px solid var(--border-default);
+  position: relative;
+  overflow: hidden;
+}
+
+.opponent-threat-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 25%;
+  background: linear-gradient(to top, var(--brand-danger-dark), var(--brand-danger));
+  transition: height 0.5s ease;
+}
+
+.opponent-threat-label {
+  font-family: var(--font-pixel-body);
+  font-size: 7px;
+  color: var(--text-muted);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   CENTER - PITCH (main visual)
+   ============================================ */
+
+#pitch {
+  grid-area: pitch;
+  z-index: var(--z-content);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--bg-dark);
+  overflow: hidden;
+}
+
+.pitch-image-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.pitch-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  display: block;
+}
+
+/* Commentary bar below pitch */
+.commentary-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: rgba(10, 14, 23, 0.8);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-event-text);
+}
+
+.commentary-rarity-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--rarity-common);
+  margin-right: 8px;
+  opacity: 0.7;
+}
+
+.commentary-text {
+  font-family: var(--font-pixel-body);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+/* ============================================
+   BOTTOM - ACTION BAR + A/B BUTTONS (horizontal row)
+   ============================================ */
+
+#action-bar {
+  grid-area: action-bar;
+  z-index: var(--z-action-bar);
+  background: rgba(17, 24, 39, 0.92);
+  border-top: 2px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 0;
+}
+
+/* Left section: Action bar */
+.action-bar-section {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 180px;
+}
+
+.action-bar-label {
+  font-family: var(--font-pixel-body);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.action-bar-horizontal {
+  width: 160px;
+  height: 24px;
+  background: var(--bg-deep);
+  border: 2px solid var(--border-default);
+  position: relative;
+  overflow: hidden;
+}
+
+.action-bar-horizontal-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(to right, var(--state-success), #7BC67E, var(--state-warning));
+  border-right: 2px solid rgba(255, 255, 255, 0.3);
+  transition: width 0.3s ease;
+}
+
+.action-bar-percent {
+  font-family: var(--font-pixel-title);
+  font-size: var(--text-xs);
+  color: var(--state-success);
+}
+
+/* Center section: Event info + rhythm */
+.event-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.skill-name-display {
+  font-family: var(--font-pixel-body);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.rhythm-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rhythm-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--brand-primary-dim);
+  border: 1px solid var(--border-default);
+}
+
+.rhythm-dot:nth-child(1) {
+  background: var(--brand-action-a);
+  animation: dot-pulse 1.5s ease-in-out infinite;
+}
+
+.rhythm-dot:nth-child(2) {
+  background: var(--brand-action-b);
+  animation: dot-pulse 1.5s ease-in-out infinite 0.3s;
+}
+
+.rhythm-dot:nth-child(3) {
+  background: var(--brand-action-a);
+  animation: dot-pulse 1.5s ease-in-out infinite 0.6s;
+}
+
+/* Right section: A/B buttons side by side */
+.buttons-section {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Small arcade buttons for landscape */
+.arcade-btn-sm {
+  width: 70px;
+  height: 70px;
+  border: none;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: transform 0.08s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.arcade-btn-sm:active { transform: translateY(3px); }
+
+.arcade-btn-sm-face {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  position: relative;
+}
+
+/* Button A - Orange */
+.arcade-btn-sm-a .arcade-btn-sm-face {
+  background: linear-gradient(135deg, #FF8844 0%, var(--brand-action-a) 50%, var(--brand-action-a-dark) 100%);
+  border: 3px solid #000;
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 4px 0 #000, 3px 3px 0 #000,
+    inset 0 2px 0 rgba(255,255,255,0.2),
+    inset 0 -2px 0 rgba(0,0,0,0.2);
+}
+
+/* Button B - Teal */
+.arcade-btn-sm-b .arcade-btn-sm-face {
+  background: linear-gradient(135deg, #66FFE8 0%, var(--brand-action-b) 50%, var(--brand-action-b-dark) 100%);
+  border: 3px solid #000;
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 4px 0 #000, 3px 3px 0 #000,
+    inset 0 2px 0 rgba(255,255,255,0.2),
+    inset 0 -2px 0 rgba(0,0,0,0.2);
+}
+
+.arcade-btn-sm-label {
+  font-family: var(--font-pixel-score);
+  font-size: 20px;
+  color: #FFF;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.5), -1px -1px 0 rgba(255,255,255,0.1);
+  line-height: 1;
+}
+
+.arcade-btn-sm-sublabel {
+  font-family: var(--font-pixel-body);
+  font-size: var(--text-xs);
+  color: rgba(255,255,255,0.8);
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+}
+
+.arcade-btn-sm-key {
+  font-family: var(--font-pixel-body);
+  font-size: 8px;
+  color: rgba(255,255,255,0.35);
+  margin-top: 1px;
+}
+
+/* ============================================
+   WARM CALM OVERLAY (subtle color grade)
+   ============================================ */
+
+#pitch::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(45, 60, 40, 0.06);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  #game-screen {
+    grid-template-rows: 44px 1fr 72px;
+    grid-template-columns: 24px 1fr;
+  }
+
+  .score-home, .score-away {
+    font-size: 10px;
+  }
+
+  .score-home-val, .score-away-val {
+    font-size: var(--text-base);
+  }
+
+  .action-bar-horizontal {
+    width: 120px;
+    height: 20px;
+  }
+
+  .arcade-btn-sm {
+    width: 60px;
+    height: 60px;
+  }
+
+  .arcade-btn-sm-label {
+    font-size: 16px;
+  }
+
+  .commentary-bar {
+    height: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  #game-screen {
+    grid-template-rows: 40px 1fr 64px;
+    grid-template-columns: 20px 1fr;
+  }
+
+  .score-home, .score-away {
+    font-size: 9px;
+  }
+
+  .score-timer {
+    font-size: var(--text-sm);
+    padding: 2px 6px;
+  }
+
+  .action-bar-horizontal {
+    width: 90px;
+    height: 18px;
+  }
+
+  .arcade-btn-sm {
+    width: 52px;
+    height: 52px;
+  }
+
+  .arcade-btn-sm-label {
+    font-size: 14px;
+  }
+
+  .arcade-btn-sm-sublabel {
+    display: none;
+  }
+
+  .action-bar-label {
+    font-size: 8px;
+  }
+}
+
+    </style>
+</head>
+<body>
+    <div id="game-screen">
+
+        <!-- ====== STATE LABEL (top-right) ====== -->
+        <div class="state-label">
+            <div class="state-label-dot"></div>
+            <span>状态1: 平时比赛</span>
+        </div>
+
+        <!-- ====== TOP BAR - MINIMAL SCOREBOARD ====== -->
+        <header id="scoreboard">
+            <div class="score-home">
+                <span>蓝电</span>
+                <span class="score-home-val">2</span>
+            </div>
+            <div class="score-timer">
+                <span>01:15</span>
+            </div>
+            <div class="score-away">
+                <span class="score-away-val">1</span>
+                <span>红焰</span>
+            </div>
+        </header>
+
+        <!-- ====== LEFT EDGE - OPPONENT THREAT BAR ====== -->
+        <aside id="opponent-bar">
+            <div class="opponent-threat-track">
+                <div class="opponent-threat-fill"></div>
+            </div>
+            <span class="opponent-threat-label">对手</span>
+        </aside>
+
+        <!-- ====== CENTER - PITCH ====== -->
+        <div id="pitch">
+            <div class="pitch-image-wrap">
+                <img class="pitch-image" src="../assets/pitch-calm-gameplay.jpg" alt="平静比赛画面">
+            </div>
+            <!-- Commentary bar -->
+            <div class="commentary-bar">
+                <div class="commentary-rarity-dot"></div>
+                <span class="commentary-text">精准短传，节奏稳定</span>
+            </div>
+        </div>
+
+        <!-- ====== BOTTOM - ACTION BAR + A/B BUTTONS ====== -->
+        <div id="action-bar">
+            <!-- Left: Action bar -->
+            <div class="action-bar-section">
+                <span class="action-bar-label">行动条 45%</span>
+                <div class="action-bar-horizontal">
+                    <div class="action-bar-horizontal-fill"></div>
+                </div>
+                <span class="action-bar-percent">45%</span>
+            </div>
+
+            <!-- Center: Event info + rhythm -->
+            <div class="event-section">
+                <span class="skill-name-display">控球组织中</span>
+                <div class="rhythm-indicator">
+                    <div class="rhythm-dot"></div>
+                    <div class="rhythm-dot"></div>
+                    <div class="rhythm-dot"></div>
+                </div>
+            </div>
+
+            <!-- Right: A/B buttons -->
+            <div class="buttons-section">
+                <button class="arcade-btn-sm arcade-btn-sm-a">
+                    <div class="arcade-btn-sm-face">
+                        <span class="arcade-btn-sm-label">A</span>
+                        <span class="arcade-btn-sm-sublabel">冲击</span>
+                        <span class="arcade-btn-sm-key">[D]</span>
+                    </div>
+                </button>
+                <button class="arcade-btn-sm arcade-btn-sm-b">
+                    <div class="arcade-btn-sm-face">
+                        <span class="arcade-btn-sm-label">B</span>
+                        <span class="arcade-btn-sm-sublabel">组织</span>
+                        <span class="arcade-btn-sm-key">[K]</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

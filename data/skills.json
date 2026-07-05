@@ -1,0 +1,109 @@
+{
+  "skills": [
+    {
+      "id": "skill_pressure_burst",
+      "name": "强压进攻",
+      "type": "conditional",
+      "trigger": { "condition": "rapid_a_press", "params": { "count": 5, "windowMs": 2000 } },
+      "modifiers": [
+        { "target": "action_weight", "actionId": "breakthrough", "value": 1.5 },
+        { "target": "action_weight", "actionId": "long_shot", "value": 1.4 },
+        { "target": "action_weight", "actionId": "shot", "value": 1.3 },
+        { "target": "risk", "value": 1.2 }
+      ],
+      "durationMs": 8000,
+      "fxPreset": "fx_skill_orange",
+      "commentaryKey": "skill_pressure"
+    },
+    {
+      "id": "skill_steady_organize",
+      "name": "稳定组织",
+      "type": "conditional",
+      "trigger": { "condition": "rapid_b_press", "params": { "count": 5, "windowMs": 2000 } },
+      "modifiers": [
+        { "target": "action_weight", "actionId": "short_pass", "value": 1.5 },
+        { "target": "action_weight", "actionId": "through_ball", "value": 1.3 },
+        { "target": "success_rate", "value": 1.15 },
+        { "target": "risk", "value": 0.85 }
+      ],
+      "durationMs": 8000,
+      "fxPreset": "fx_skill_cyan",
+      "commentaryKey": "skill_organize"
+    },
+    {
+      "id": "skill_team_sync",
+      "name": "团队配合",
+      "type": "conditional",
+      "trigger": { "condition": "high_alternating", "params": { "rate": 0.6, "count": 6 } },
+      "modifiers": [
+        { "target": "action_weight", "actionId": "through_ball", "value": 1.4 },
+        { "target": "action_weight", "actionId": "short_pass", "value": 1.3 },
+        { "target": "rare_chance", "value": 1.3 },
+        { "target": "success_rate", "value": 1.1 }
+      ],
+      "durationMs": 6000,
+      "fxPreset": "fx_skill_cyan",
+      "commentaryKey": "skill_team"
+    },
+    {
+      "id": "skill_last_stand",
+      "name": "背水一战",
+      "type": "conditional",
+      "trigger": { "condition": "losing_by", "params": { "goals": 1 } },
+      "modifiers": [
+        { "target": "action_weight", "actionId": "shot", "value": 1.4 },
+        { "target": "action_weight", "actionId": "long_shot", "value": 1.5 },
+        { "target": "action_weight", "actionId": "breakthrough", "value": 1.3 },
+        { "target": "rare_chance", "value": 1.4 },
+        { "target": "charge_speed", "value": 1.2 }
+      ],
+      "durationMs": 999999,
+      "fxPreset": "fx_skill_red",
+      "commentaryKey": "skill_laststand"
+    },
+    {
+      "id": "skill_final_push",
+      "name": "绝地反扑",
+      "type": "conditional",
+      "trigger": { "condition": "late_game", "params": { "remainSec": 20 } },
+      "modifiers": [
+        { "target": "action_weight", "actionId": "shot", "value": 1.5 },
+        { "target": "action_weight", "actionId": "long_shot", "value": 1.6 },
+        { "target": "rare_chance", "value": 1.5 },
+        { "target": "charge_speed", "value": 1.3 },
+        { "target": "risk", "value": 1.3 }
+      ],
+      "durationMs": 999999,
+      "fxPreset": "fx_skill_red",
+      "commentaryKey": "skill_finalpush"
+    },
+    {
+      "id": "skill_keeper_mode",
+      "name": "门神状态",
+      "type": "conditional",
+      "trigger": { "condition": "consecutive_saves", "params": { "count": 2 } },
+      "modifiers": [
+        { "target": "success_rate", "value": 1.3 },
+        { "target": "rare_chance", "value": 1.2 }
+      ],
+      "durationMs": 10000,
+      "fxPreset": "fx_skill_gold",
+      "commentaryKey": "skill_keeper"
+    },
+    {
+      "id": "skill_rage",
+      "name": "急躁",
+      "type": "conditional",
+      "trigger": { "condition": "consecutive_misses", "params": { "count": 3 } },
+      "modifiers": [
+        { "target": "action_weight", "actionId": "shot", "value": 1.3 },
+        { "target": "action_weight", "actionId": "long_shot", "value": 1.4 },
+        { "target": "risk", "value": 1.4 },
+        { "target": "success_rate", "value": 0.9 }
+      ],
+      "durationMs": 8000,
+      "fxPreset": "fx_skill_red",
+      "commentaryKey": "skill_rage"
+    }
+  ]
+}

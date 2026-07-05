@@ -1,0 +1,259 @@
+/* ============================================
+   Pixel Chaos Football / 像素爆点足球
+   Brand Design Tokens & Typography
+   ============================================ */
+
+:root {
+  /* === Brand Colors === */
+  /* Primary - Electric Cyan/Blue (Home Team) */
+  --brand-primary: #00D4FF;
+  --brand-primary-dark: #00A8CC;
+  --brand-primary-light: #66E5FF;
+  --brand-primary-dim: rgba(0, 212, 255, 0.15);
+  --brand-primary-glow: rgba(0, 212, 255, 0.4);
+
+  /* Danger/Attack - High Saturation Red (Away Team) */
+  --brand-danger: #FF3333;
+  --brand-danger-dark: #CC1A1A;
+  --brand-danger-light: #FF6666;
+  --brand-danger-dim: rgba(255, 51, 51, 0.15);
+  --brand-danger-glow: rgba(255, 51, 51, 0.4);
+
+  /* Accent - Orange (Action A / Rush) */
+  --brand-action-a: #FF6B2B;
+  --brand-action-a-dark: #CC5520;
+  --brand-action-a-glow: rgba(255, 107, 43, 0.4);
+
+  /* Accent - Teal (Action B / Organize) */
+  --brand-action-b: #2BFFD4;
+  --brand-action-b-dark: #20CCa8;
+  --brand-action-b-glow: rgba(43, 255, 212, 0.4);
+
+  /* Pitch / Field */
+  --pitch-dark-green: #1A5C2A;
+  --pitch-green: #2D8B3E;
+  --pitch-light-green: #4CAF50;
+  --pitch-line: #E8E0C8;
+  --pitch-ads: #FFD700;
+
+  /* Backgrounds */
+  --bg-deep: #0A0E17;
+  --bg-dark: #111827;
+  --bg-surface: #1A2234;
+  --bg-elevated: #243044;
+  --bg-card: #1E293B;
+  --bg-overlay: rgba(10, 14, 23, 0.85);
+
+  /* Text */
+  --text-primary: #F0F4F8;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --text-inverse: #0A0E17;
+  --text-accent: #00D4FF;
+
+  /* Rarity Colors */
+  --rarity-common: #C8D6E5;
+  --rarity-uncommon: #54A0FF;
+  --rarity-rare: #A55EEA;
+  --rarity-epic: #FF9F43;
+  --rarity-legendary: #FF6B6B;
+  --rarity-legendary-gold: #FFD700;
+
+  /* State Colors */
+  --state-success: #2ED573;
+  --state-warning: #FFA502;
+  --state-error: #FF4757;
+  --state-info: #54A0FF;
+
+  /* Borders */
+  --border-subtle: rgba(148, 163, 184, 0.15);
+  --border-default: rgba(148, 163, 184, 0.25);
+  --border-strong: rgba(148, 163, 184, 0.4);
+  --border-accent: rgba(0, 212, 255, 0.3);
+
+  /* === Typography === */
+  --font-pixel-title: 'Press Start 2P', 'Courier New', monospace;
+  --font-pixel-body: 'Silkscreen', 'Courier New', monospace;
+  --font-pixel-score: 'Press Start 2P', 'Courier New', monospace;
+  --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Font Sizes */
+  --text-xs: 10px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 32px;
+  --text-4xl: 40px;
+  --text-5xl: 56px;
+
+  /* Score Display Sizes */
+  --score-massive: 72px;
+  --score-huge: 56px;
+  --score-large: 40px;
+
+  /* Line Heights */
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  /* === Spacing === */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* === Shape === */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  /* === Shadows === */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5);
+  --shadow-glow-primary: 0 0 20px var(--brand-primary-glow);
+  --shadow-glow-danger: 0 0 20px var(--brand-danger-glow);
+  --shadow-glow-action-a: 0 0 16px var(--brand-action-a-glow);
+  --shadow-glow-action-b: 0 0 16px var(--brand-action-b-glow);
+
+  /* === FX Intensity Tokens === */
+  --shake-intensity: 4px;
+  --shake-intensity-heavy: 8px;
+  --flash-duration: 150ms;
+  --slow-mo-duration: 500ms;
+  --pulse-duration: 300ms;
+
+  /* === Pixel Grid === */
+  --pixel-unit: 4px;
+  --pixel-border-width: 2px;
+  --pixel-border-heavy: 4px;
+
+  /* === Z-index Layers === */
+  --z-base: 0;
+  --z-content: 10;
+  --z-ui-overlay: 20;
+  --z-event-text: 30;
+  --z-action-bar: 40;
+  --z-scoreboard: 50;
+  --z-modal: 60;
+  --z-fullscreen-fx: 70;
+  --z-debug: 100;
+}
+
+/* === Typography Classes === */
+.font-pixel-title {
+  font-family: var(--font-pixel-title);
+  line-height: var(--leading-tight);
+  letter-spacing: 0.5px;
+}
+
+.font-pixel-body {
+  font-family: var(--font-pixel-body);
+  line-height: var(--leading-normal);
+  letter-spacing: 0.3px;
+}
+
+.font-pixel-score {
+  font-family: var(--font-pixel-score);
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+.font-system {
+  font-family: var(--font-system);
+}
+
+/* === Utility: Pixel Border === */
+.pixel-border {
+  border: var(--pixel-border-width) solid var(--text-primary);
+  image-rendering: pixelated;
+}
+
+.pixel-border-heavy {
+  border: var(--pixel-border-heavy) solid var(--text-primary);
+  image-rendering: pixelated;
+}
+
+/* === Utility: Glow Effects === */
+.glow-primary {
+  box-shadow: var(--shadow-glow-primary);
+  text-shadow: 0 0 10px var(--brand-primary-glow);
+}
+
+.glow-danger {
+  box-shadow: var(--shadow-glow-danger);
+  text-shadow: 0 0 10px var(--brand-danger-glow);
+}
+
+.glow-legendary {
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 107, 107, 0.3);
+  text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+/* === Utility: Screen Shake === */
+@keyframes pixel-shake {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-2px, -1px); }
+  20% { transform: translate(2px, 1px); }
+  30% { transform: translate(-1px, 2px); }
+  40% { transform: translate(1px, -2px); }
+  50% { transform: translate(-2px, 1px); }
+  60% { transform: translate(2px, -1px); }
+  70% { transform: translate(-1px, -2px); }
+  80% { transform: translate(1px, 2px); }
+  90% { transform: translate(-2px, -1px); }
+}
+
+@keyframes pixel-shake-heavy {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-4px, -2px); }
+  20% { transform: translate(4px, 2px); }
+  30% { transform: translate(-2px, 4px); }
+  40% { transform: translate(2px, -4px); }
+  50% { transform: translate(-4px, 2px); }
+  60% { transform: translate(4px, -2px); }
+  70% { transform: translate(-2px, -4px); }
+  80% { transform: translate(2px, 4px); }
+  90% { transform: translate(-4px, -2px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes flash-white {
+  0% { background: rgba(255, 255, 255, 0.8); }
+  100% { background: transparent; }
+}
+
+@keyframes slide-up-fade {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes score-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+@keyframes action-bar-fill {
+  from { width: 0%; }
+}
+
+@keyframes text-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0% 0 0); }
+}

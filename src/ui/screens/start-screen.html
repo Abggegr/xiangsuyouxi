@@ -1,0 +1,427 @@
+<style>
+/* === START SCREEN STYLES === */
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-pixel-body);
+}
+
+.start-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+    max-width: 680px;
+    width: 90%;
+    animation: slide-up-fade 0.6s ease-out;
+}
+
+/* === 1. GAME LOGO === */
+.logo-area {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.logo-title {
+    font-family: var(--font-pixel-title);
+    font-size: 48px;
+    color: var(--brand-primary);
+    text-shadow:
+        0 0 10px var(--brand-primary-glow),
+        0 0 20px var(--brand-primary-glow),
+        0 0 40px rgba(0, 212, 255, 0.25);
+    animation: title-pulse-glow 2.4s ease-in-out infinite;
+    line-height: var(--leading-tight);
+    letter-spacing: 2px;
+}
+
+.logo-subtitle {
+    font-family: var(--font-pixel-body);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* title-pulse-glow: 已在 theme.css 中定义，此处删除重复 */
+/* === 2. HERO IMAGE === */
+.hero-image-wrapper {
+    position: relative;
+    border: 2px solid var(--text-primary);
+    box-shadow:
+        0 0 12px var(--brand-primary-glow),
+        inset 0 0 20px rgba(0, 212, 255, 0.08);
+    line-height: 0;
+}
+
+.hero-image {
+    display: block;
+    width: 600px;
+    max-width: 85vw;
+    height: auto;
+    aspect-ratio: 600 / 340;
+    object-fit: cover;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.hero-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 600px;
+    max-width: 85vw;
+    height: auto;
+    aspect-ratio: 600 / 340;
+    background: var(--bg-surface);
+    image-rendering: pixelated;
+    color: var(--text-muted);
+    font-family: var(--font-pixel-body);
+    font-size: var(--text-sm);
+}
+
+/* === 3. TWO-KEY TUTORIAL PANEL === */
+.tutorial-panel {
+    background: var(--bg-surface);
+    border: 2px solid var(--border-default);
+    padding: var(--space-4) var(--space-5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    width: 100%;
+    max-width: 480px;
+}
+
+.keys-row {
+    display: flex;
+    gap: var(--space-6);
+    justify-content: center;
+    width: 100%;
+}
+
+.key-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-5);
+    min-width: 140px;
+    /* Arcade button 3D depth */
+    border: 2px solid var(--text-primary);
+    border-top-color: rgba(255, 255, 255, 0.35);
+    border-left-color: rgba(255, 255, 255, 0.25);
+    border-bottom-color: rgba(0, 0, 0, 0.5);
+    border-right-color: rgba(0, 0, 0, 0.5);
+    background: var(--bg-elevated);
+}
+
+.key-box.key-a {
+    background: var(--brand-action-a-dark);
+    border-top-color: rgba(255, 180, 120, 0.4);
+    border-left-color: rgba(255, 160, 100, 0.3);
+    box-shadow:
+        0 4px 0 var(--brand-action-a-dark),
+        0 6px 12px rgba(0, 0, 0, 0.5),
+        0 0 8px var(--brand-action-a-glow);
+}
+
+.key-box.key-b {
+    background: var(--brand-action-b-dark);
+    border-top-color: rgba(120, 255, 220, 0.4);
+    border-left-color: rgba(100, 255, 200, 0.3);
+    box-shadow:
+        0 4px 0 var(--brand-action-b-dark),
+        0 6px 12px rgba(0, 0, 0, 0.5),
+        0 0 8px var(--brand-action-b-glow);
+}
+
+.key-label {
+    font-family: var(--font-pixel-title);
+    font-size: 18px;
+    color: var(--text-primary);
+}
+
+.key-name {
+    font-family: var(--font-pixel-body);
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    opacity: 0.9;
+}
+
+.key-desc {
+    font-family: var(--font-pixel-body);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+}
+
+.keyboard-hint {
+    font-family: var(--font-pixel-body);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    text-align: center;
+    padding-top: var(--space-1);
+    border-top: 1px solid var(--border-subtle);
+}
+
+/* === 4. START BUTTON === */
+.game-intro {
+    font-family: var(--font-pixel-body);
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    text-align: center;
+    max-width: 520px;
+    line-height: 1.6;
+    padding: var(--space-3) var(--space-5);
+    background: rgba(0, 212, 255, 0.06);
+    border-left: 3px solid var(--brand-primary);
+    border-right: 3px solid var(--brand-primary);
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.start-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4) var(--space-10);
+    min-width: 240px;
+    font-family: var(--font-pixel-title);
+    font-size: var(--text-xl);
+    color: #fff;
+    background: var(--brand-primary-dark);
+    border: 2px solid var(--text-primary);
+    border-top-color: rgba(255, 255, 255, 0.5);
+    border-left-color: rgba(255, 255, 255, 0.35);
+    border-bottom-color: rgba(0, 0, 0, 0.6);
+    border-right-color: rgba(0, 0, 0, 0.6);
+    border-radius: var(--radius-none);
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow:
+        0 6px 0 #005F73,
+        0 8px 16px rgba(0, 0, 0, 0.6),
+        0 0 20px var(--brand-primary-glow),
+        inset 0 2px 4px rgba(255, 255, 255, 0.15),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, text-shadow 0.15s ease;
+    position: relative;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    animation: button-idle-glow 2s ease-in-out infinite;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.start-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 0 #005F73,
+        0 10px 20px rgba(0, 0, 0, 0.6),
+        0 0 30px var(--brand-primary-glow),
+        0 0 50px rgba(0, 212, 255, 0.2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5), 0 0 12px var(--brand-primary-glow);
+}
+
+.start-button:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 2px 0 #005F73,
+        0 3px 8px rgba(0, 0, 0, 0.6),
+        0 0 12px var(--brand-primary-glow),
+        inset 0 3px 6px rgba(0, 0, 0, 0.4),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.1);
+    animation: none;
+}
+
+/* button-idle-glow: 已在 theme.css 中定义，此处删除重复 */
+/* === 5. SETTINGS ROW === */
+.settings-row {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: center;
+}
+
+.settings-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    font-family: var(--font-pixel-body);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-default);
+    background: transparent;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.settings-pill .pill-indicator {
+    width: 6px;
+    height: 6px;
+    background: var(--state-success);
+    display: inline-block;
+}
+
+.settings-pill.off .pill-indicator {
+    background: var(--text-muted);
+}
+
+.settings-pill:hover {
+    border-color: var(--brand-primary);
+    color: var(--text-primary);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 640px) {
+    .logo-title {
+        font-size: 28px;
+        letter-spacing: 1px;
+    }
+    .logo-subtitle {
+        font-size: var(--text-xs);
+        letter-spacing: 2px;
+    }
+    .keys-row {
+        gap: var(--space-3);
+    }
+    .key-box {
+        min-width: 120px;
+        padding: var(--space-2) var(--space-3);
+    }
+    .key-label {
+        font-size: 14px;
+    }
+    .start-button {
+        min-width: 200px;
+        font-size: var(--text-lg);
+        padding: var(--space-3) var(--space-8);
+    }
+    .start-container {
+        gap: var(--space-4);
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-title {
+        font-size: 20px;
+        letter-spacing: 0.5px;
+    }
+    .logo-subtitle {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+    .keys-row {
+        gap: var(--space-2);
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .key-box {
+        min-width: 90px;
+        padding: var(--space-1) var(--space-2);
+    }
+    .key-label {
+        font-size: 11px;
+    }
+    .key-desc {
+        font-size: 7px;
+    }
+    .start-button {
+        min-width: 160px;
+        font-size: var(--text-base);
+        padding: var(--space-2) var(--space-6);
+    }
+    .start-container {
+        gap: var(--space-3);
+        padding: var(--space-3);
+    }
+    .hero-image {
+        max-height: 120px;
+    }
+}
+
+/* 横屏正常显示，不强制旋转 */
+</style>
+
+<!-- 屏幕主体内容 - 开始页 -->
+<div class="screen-root" data-screen="start">
+    <main class="start-container">
+
+        <!-- 1. Game Logo Area -->
+        <div class="logo-area">
+            <h1 class="logo-title">像素爆点足球</h1>
+            <p class="logo-subtitle">像素混沌足球</p>
+        </div>
+
+        <!-- 2. Hero Image -->
+        <div class="hero-image-wrapper">
+            <img
+                class="hero-image"
+                src="/pixel-chaos-football/assets/hero-pixel-football.jpg"
+                alt="像素爆点足球"
+                onerror="this.outerHTML='<div class=\'hero-image-placeholder\'>[ 英雄图片 ]</div>'"
+            />
+        </div>
+
+        <!-- 3. Two-Key Tutorial Panel -->
+        <div class="tutorial-panel">
+            <div class="keys-row">
+                <div class="key-box key-a">
+                    <span class="key-label">A</span>
+                    <span class="key-name">冲击</span>
+                    <span class="key-desc">突破 / 直塞 / 远射</span>
+                </div>
+                <div class="key-box key-b">
+                    <span class="key-label">B</span>
+                    <span class="key-name">组织</span>
+                    <span class="key-desc">短传 / 控球 / 转移</span>
+                </div>
+            </div>
+            <div class="keyboard-hint">
+                键盘 A / J = 冲击 &nbsp;|&nbsp; B / K = 组织
+            </div>
+        </div>
+
+        <!-- 3.5 Game Intro -->
+        <div class="game-intro">
+            只需两个按键，用 A 冲击和 B 组织交替连点加速行动条，触发高随机性的进球、扑救和稀有事件，体验一场充满戏剧性的像素足球赛。
+        </div>
+
+        <!-- 4. Start Button -->
+        <button class="start-button" data-dom-id="btn-start-match" type="button">
+            开始比赛
+        </button>
+
+        <!-- 5. Settings Row -->
+        <div class="settings-row">
+            <div class="settings-pill" data-dom-id="toggle-sound">
+                <span class="pill-indicator"></span>
+                <span>音效 ON</span>
+            </div>
+            <div class="settings-pill" data-dom-id="toggle-vibration">
+                <span class="pill-indicator"></span>
+                <span>震动 ON</span>
+            </div>
+        </div>
+
+    </main>
+</div>

@@ -1,0 +1,2366 @@
+<style>
+/* ============================================
+   Keyframe Animations
+   ============================================ */
+
+@keyframes carrier-glow {
+  0%, 100% { box-shadow: 0 0 8px var(--brand-primary-glow), 0 0 16px var(--brand-primary-glow); }
+  50% { box-shadow: 0 0 12px var(--brand-primary-glow), 0 0 24px var(--brand-primary-glow), 0 0 36px rgba(0,212,255,0.2); }
+}
+
+@keyframes action-bar-flicker {
+  0%, 100% { opacity: 1; }
+  25% { opacity: 0.85; }
+  50% { opacity: 1; }
+  75% { opacity: 0.9; }
+}
+
+@keyframes commentary-slide-in {
+  from { transform: translateX(80px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes commentary-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes sparkle-pulse {
+  0%, 100% { transform: scale(1) translateY(-50%); opacity: 1; }
+  50% { transform: scale(1.4) translateY(-50%); opacity: 0.7; }
+}
+
+@keyframes skill-popup-appear {
+  from { transform: translateX(-20px) scale(0.9); opacity: 0; }
+  to { transform: translateX(0) scale(1); opacity: 1; }
+}
+
+@keyframes rarity-overlay-appear {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes rarity-text-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0% 0 0); }
+}
+
+/* led-flicker: 已在 theme.css 中定义，此处删除重复 */
+
+@keyframes ball-bounce-subtle {
+  0%, 100% { transform: translate(-50%, -50%); }
+  50% { transform: translate(-50%, -53%); }
+}
+
+@keyframes combo-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes button-ready-glow {
+  0%, 100% { box-shadow: 0 6px 0 #000, 4px 4px 0 #000, -1px -1px 0 rgba(255,255,255,0.2); }
+  50% { box-shadow: 0 6px 0 #000, 4px 4px 0 #000, -1px -1px 0 rgba(255,255,255,0.2), 0 0 20px var(--brand-action-a-glow); }
+}
+
+@keyframes button-ready-glow-b {
+  0%, 100% { box-shadow: 0 6px 0 #000, 4px 4px 0 #000, -1px -1px 0 rgba(255,255,255,0.2); }
+  50% { box-shadow: 0 6px 0 #000, 4px 4px 0 #000, -1px -1px 0 rgba(255,255,255,0.2), 0 0 20px var(--brand-action-b-glow); }
+}
+
+/* === NEW ANIMATIONS === */
+
+/* Close-up enters with overshoot bounce */
+@keyframes close-up-enter {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.05); opacity: 1; }
+  80% { transform: scale(0.97); }
+  100% { transform: scale(1.0); }
+}
+
+/* chain-pulse: 已在 theme.css 中定义，此处删除重复 */
+
+/* Candidate flash: rapid opacity cycling */
+@keyframes candidate-flash {
+  0%, 100% { opacity: 0.3; }
+  15% { opacity: 1; }
+  30% { opacity: 0.3; }
+}
+
+@keyframes candidate-selected {
+  0% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* Burst flash: appear and fade */
+@keyframes burst-flash {
+  0% { opacity: 0; transform: scale(1.2); }
+  15% { opacity: 1; transform: scale(1); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+/* Dust kick particles behind carrier */
+@keyframes dust-kick {
+  0% { opacity: 0.8; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-12px, -4px) scale(0.3); }
+}
+
+/* Ball trail: fading afterimages */
+@keyframes ball-trail {
+  0% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+}
+
+/* Jersey number crisp pop */
+@keyframes player-jersey-number {
+  0% { opacity: 0; transform: scale(0.5); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* carrier-ring-pulse: 已在 theme.css 中定义，此处删除重复 */
+
+/* Pitch dim overlay when close-up active */
+@keyframes pitch-dim {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Result text pulsing */
+@keyframes result-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Chain item stagger entrance */
+@keyframes chain-item-enter {
+  from { transform: translateX(-16px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* electric-border: 已在 theme.css 中定义，此处删除重复 */
+
+/* burst-text-glow: 已在 theme.css 中定义，此处删除重复 */
+
+/* Chaos badge pulse */
+@keyframes chaos-badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); box-shadow: 0 0 12px var(--rarity-epic); }
+}
+
+/* ============================================
+   像素演出动画（进球/稀有事件专用）
+   ============================================ */
+
+/* 像素故障抖动 */
+@keyframes pixel-glitch {
+  0% { transform: translate(0); filter: hue-rotate(0deg); }
+  10% { transform: translate(-3px, 1px); filter: hue-rotate(90deg); }
+  20% { transform: translate(3px, -1px); filter: hue-rotate(180deg); }
+  30% { transform: translate(-2px, 2px); filter: hue-rotate(270deg); }
+  40% { transform: translate(2px, -2px); filter: hue-rotate(0deg); }
+  50% { transform: translate(-1px, 1px); filter: hue-rotate(90deg); }
+  60% { transform: translate(1px, 0); filter: hue-rotate(180deg); }
+  70% { transform: translate(0, -1px); filter: hue-rotate(270deg); }
+  80% { transform: translate(-1px, 0); filter: hue-rotate(0deg); }
+  100% { transform: translate(0); filter: hue-rotate(0deg); }
+}
+
+/* 像素扫描线覆盖 */
+@keyframes pixel-scanline {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100%; }
+}
+
+/* 进球文字爆炸 */
+@keyframes goal-explosion {
+  0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+  30% { transform: scale(1.5) rotate(5deg); opacity: 1; }
+  50% { transform: scale(1.2) rotate(-2deg); }
+  70% { transform: scale(1.3) rotate(1deg); }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* 稀有事件金色边框闪烁 */
+@keyframes rare-border-flash {
+  0%, 100% { border-color: var(--rarity-legendary-gold); box-shadow: 0 0 20px var(--rarity-legendary-gold), inset 0 0 20px rgba(255,215,0,0.2); }
+  50% { border-color: #fff; box-shadow: 0 0 40px #fff, inset 0 0 30px rgba(255,255,255,0.3); }
+}
+
+/* 史诗事件紫色边框 */
+@keyframes epic-border-flash {
+  0%, 100% { border-color: var(--rarity-epic); box-shadow: 0 0 15px var(--rarity-epic); }
+  50% { border-color: #ff9f43; box-shadow: 0 0 25px #ff9f43; }
+}
+
+/* 像素文字霓虹闪烁 */
+@keyframes pixel-neon {
+  0%, 100% { text-shadow: 0 0 4px currentColor, 0 0 8px currentColor; }
+  50% { text-shadow: 0 0 8px currentColor, 0 0 16px currentColor, 0 0 24px currentColor; }
+}
+
+/* 进球全屏冲击波 */
+@keyframes goal-screen-impact {
+  0% { transform: scale(0.1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.6; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+/* 稀有事件星形旋转 */
+@keyframes rare-star-spin {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(360deg) scale(1.2); }
+}
+
+/* ============================================
+   Base Reset & Container
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-pixel-body);
+  image-rendering: pixelated;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+}
+
+body {
+  position: relative;
+}
+
+#game-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: grid;
+  grid-template-rows: 72px 40px 1fr 150px;
+  grid-template-columns: 52px 1fr 52px;
+  grid-template-areas:
+    "left-sidebar  scoreboard    right-sidebar"
+    "left-sidebar  event-zone    right-sidebar"
+    "left-sidebar  pitch         right-sidebar"
+    "left-sidebar  action-buttons right-sidebar";
+  grid-template-rows: auto 160px 1fr auto;
+}
+
+/* ============================================
+   TOP BAR - SCOREBOARD (独立浮空面板 + 合并比分)
+   ============================================ */
+
+#scoreboard {
+  grid-area: scoreboard;
+  z-index: var(--z-scoreboard);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-6);
+  background: linear-gradient(180deg, rgba(17, 24, 39, 0.98) 0%, rgba(10, 14, 23, 0.98) 100%);
+  border: 3px solid var(--brand-primary-dim);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 212, 255, 0.08), inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+  margin: 0 8px;
+  position: relative;
+  animation: led-flicker 4s infinite;
+}
+
+/* 比分牌底部发光线 */
+#scoreboard::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--brand-primary), var(--pitch-ads), var(--brand-danger), transparent);
+  opacity: 0.6;
+  border-radius: 2px;
+}
+
+/* 左侧合并比分区域 */
+.scoreboard-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.combined-score {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: rgba(0, 0, 0, 0.5);
+  padding: 4px 16px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.score-separator {
+  font-family: var(--font-pixel-score);
+  font-size: 28px;
+  color: rgba(255, 255, 255, 0.5);
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
+.scoreboard-team {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.scoreboard-team.home { flex-direction: row; }
+.scoreboard-team.away { flex-direction: row-reverse; }
+
+.team-name {
+  font-family: var(--font-pixel-title);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.team-name.home-name { color: var(--brand-primary); }
+.team-name.away-name { color: var(--brand-danger); }
+
+.team-score {
+  font-family: var(--font-pixel-score);
+  font-size: var(--score-large);
+  letter-spacing: 4px;
+  text-shadow: 0 0 12px currentColor;
+}
+
+.team-score.home-score { color: var(--brand-primary); }
+.team-score.away-score { color: var(--brand-danger); }
+
+.score-divider {
+  font-family: var(--font-pixel-score);
+  font-size: var(--text-2xl);
+  color: var(--text-muted);
+  margin: 0 var(--space-2);
+}
+
+.scoreboard-timer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-pixel-score);
+  font-size: 28px;
+  color: var(--pitch-ads);
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.3), 2px 2px 0 rgba(0,0,0,0.8);
+  background: rgba(10, 14, 23, 0.98);
+  padding: 6px 20px;
+  border: 3px solid var(--pitch-ads);
+  border-radius: 8px;
+  position: relative;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  letter-spacing: 2px;
+  min-width: 160px;
+  justify-content: center;
+}
+
+/* 末段时间特写：脉冲发光 + 缩放 */
+.scoreboard-timer.urgent {
+  border-color: var(--state-error);
+  color: #FF6B6B;
+  text-shadow: 0 0 12px rgba(255, 71, 87, 0.8), 0 0 24px rgba(255, 71, 87, 0.4), 2px 2px 0 rgba(0,0,0,0.8);
+  box-shadow: 0 0 30px rgba(255, 71, 87, 0.3), 0 4px 12px rgba(0, 0, 0, 0.5);
+  animation: timer-urgent-pulse 0.6s ease-in-out infinite;
+}
+
+@keyframes timer-urgent-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 71, 87, 0.3), 0 4px 12px rgba(0, 0, 0, 0.5); }
+  50% { transform: scale(1.08); box-shadow: 0 0 40px rgba(255, 71, 87, 0.6), 0 4px 16px rgba(0, 0, 0, 0.5); }
+}
+
+.timer-icon {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--pitch-ads);
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.timer-icon::before,
+.timer-icon::after {
+  content: '';
+  position: absolute;
+  background: var(--pitch-ads);
+}
+
+.timer-icon::before {
+  width: 3px;
+  height: 6px;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+}
+
+.timer-icon::after {
+  width: 2px;
+  height: 5px;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ============================================
+   COMMENTARY (kept, updated text)
+   ============================================ */
+
+#commentary {
+  grid-area: event-zone;
+  z-index: var(--z-event-text);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: var(--space-2) var(--space-4);
+  overflow: visible;
+  position: relative;
+  gap: var(--space-3);
+}
+
+/* 事件展示区三栏：连锁卡 | 文字框 | 特写卡 */
+#commentary > .event-chain-slot {
+  flex: 0 0 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#commentary > .event-text-slot {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+#commentary > .event-closeup-slot {
+  flex: 0 0 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.commentary-text {
+  font-family: var(--font-pixel-body);
+  font-size: calc(var(--text-lg) * 2.2);
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.9), -1px -1px 0 rgba(255,255,255,0.15), 0 0 20px currentColor;
+  animation: commentary-slide-in 0.4s ease-out;
+  animation-fill-mode: forwards;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  padding: var(--space-2) var(--space-5);
+  border: 3px solid #000;
+  outline: 2px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 2px;
+  background: linear-gradient(180deg, rgba(10, 14, 23, 0.97), rgba(5, 8, 15, 0.99));
+  box-shadow: 0 0 0 1px #000, 0 0 24px currentColor, 0 4px 16px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  position: relative;
+  font-weight: bold;
+}
+
+.commentary-text::before,
+.commentary-text::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  top: -3px;
+}
+.commentary-text::before { left: -3px; }
+.commentary-text::after { right: -3px; }
+
+/* neutral tone - 普通事件 */
+.commentary-text.neutral {
+  color: var(--text-primary);
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.8);
+}
+
+/* positive tone - 好事件（绿+金） */
+.commentary-text.positive {
+  color: #00ff88;
+  text-shadow: 0 0 12px rgba(0, 255, 136, 0.6), 2px 2px 0 rgba(0,0,0,0.9);
+  font-weight: bold;
+  border-color: #00aa55;
+  outline-color: rgba(0, 255, 136, 0.4);
+  box-shadow: 0 0 0 1px #00ff88, 0 0 20px rgba(0, 255, 136, 0.3), 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* negative tone - 失误（红） */
+.commentary-text.negative {
+  color: #FF4757;
+  text-shadow: 0 0 12px rgba(255, 71, 87, 0.6), 2px 2px 0 rgba(0,0,0,0.9);
+  border-color: #aa2233;
+  outline-color: rgba(255, 71, 87, 0.4);
+  box-shadow: 0 0 0 1px #FF4757, 0 0 20px rgba(255, 71, 87, 0.3), 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* hype tone - 高潮（金+震动） */
+.commentary-text.hype {
+  color: var(--pitch-ads);
+  font-size: calc(var(--text-2xl) * 2);
+  font-weight: bold;
+  text-shadow: 0 0 16px rgba(255, 215, 0, 0.8), 0 0 32px rgba(255, 215, 0, 0.4), 3px 3px 0 rgba(0,0,0,0.9);
+  letter-spacing: 3px;
+  border-color: #B8860B;
+  outline-color: rgba(255, 215, 0, 0.5);
+  box-shadow: 0 0 0 2px #FFD700, 0 0 30px rgba(255, 215, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  animation: commentary-hype-in 0.4s ease-out, commentary-hype-pulse 0.8s 0.4s ease-in-out infinite;
+  animation-fill-mode: forwards;
+}
+
+@keyframes commentary-hype-in {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes commentary-hype-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); text-shadow: 0 0 20px rgba(255, 215, 0, 0.9), 0 0 40px rgba(255, 215, 0, 0.4), 2px 2px 0 rgba(0,0,0,0.9); }
+}
+
+/* epic tone - 史诗事件（橙+金光） */
+.commentary-text.epic {
+  color: var(--rarity-epic);
+  text-shadow: 0 0 14px rgba(255, 159, 67, 0.7), 0 0 28px rgba(255, 159, 67, 0.4), 3px 3px 0 rgba(0,0,0,0.9);
+  font-size: calc(var(--text-xl) * 2);
+  font-weight: bold;
+  letter-spacing: 3px;
+  border-color: #cc6600;
+  outline-color: rgba(255, 159, 67, 0.5);
+  box-shadow: 0 0 0 2px #ff9f43, 0 0 25px rgba(255, 159, 67, 0.4), 0 4px 16px rgba(0, 0, 0, 0.6);
+  animation: commentary-epic-in 0.5s ease-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes commentary-epic-in {
+  0% { transform: scale(0.3) rotate(-5deg); opacity: 0; filter: blur(10px); }
+  60% { transform: scale(1.15) rotate(2deg); opacity: 1; filter: blur(0); }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* legendary tone - 传说事件（彩虹） */
+.commentary-text.legendary {
+  color: #ff00ff;
+  background: linear-gradient(135deg, rgba(10, 14, 23, 0.95), rgba(20, 10, 30, 0.98));
+  border-color: #ff00ff;
+  outline-color: rgba(255, 0, 255, 0.5);
+  box-shadow: 0 0 0 2px #ff00ff, 0 0 30px rgba(255, 0, 255, 0.4), 0 0 50px rgba(255, 215, 0, 0.2), 0 4px 16px rgba(0, 0, 0, 0.6);
+  font-size: calc(var(--text-2xl) * 2);
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-shadow: 0 0 16px rgba(255, 0, 255, 0.8), 0 0 32px rgba(255, 215, 0, 0.4), 3px 3px 0 rgba(0,0,0,0.9);
+  animation: commentary-legendary-in 0.6s ease-out, legendary-rainbow 2s 0.6s linear infinite;
+  animation-fill-mode: forwards;
+}
+
+.commentary-text.legendary::before,
+.commentary-text.legendary::after {
+  background: linear-gradient(180deg, #ff00ff, #ffd700);
+}
+
+@keyframes commentary-legendary-in {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.3); opacity: 1; }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes legendary-rainbow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+/* fade-in 动画保留兼容 */
+.commentary-text.fade-in {
+  animation: commentary-slide-in 0.4s ease-out;
+  animation-fill-mode: forwards;
+}
+
+/* ============================================
+   PITCH AREA - Enhanced
+   ============================================ */
+
+#pitch-area {
+  grid-area: pitch;
+  z-index: var(--z-content);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  position: relative;
+}
+
+#pitch {
+  width: 70%;
+  max-width: 800px;
+  aspect-ratio: 3 / 2;
+  background: var(--pitch-green);
+  border: var(--pixel-border-heavy) solid var(--pitch-dark-green);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Pitch grass stripes */
+#pitch::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0%, transparent 9.09%,
+    rgba(255, 255, 255, 0.03) 9.09%, rgba(255, 255, 255, 0.03) 18.18%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Center line */
+.pitch-center-line {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 2px; height: 100%;
+  background: var(--pitch-line);
+  z-index: 1;
+}
+
+/* Center circle */
+.pitch-center-circle {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 18%; aspect-ratio: 1;
+  border: 2px solid var(--pitch-line);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.pitch-center-dot {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px; height: 6px;
+  background: var(--pitch-line);
+  z-index: 1;
+}
+
+/* Penalty areas */
+.penalty-area-left {
+  position: absolute;
+  top: 50%; left: 0;
+  transform: translateY(-50%);
+  width: 16%; height: 44%;
+  border: 2px solid var(--pitch-line);
+  border-left: none;
+  z-index: 1;
+}
+
+.penalty-area-right {
+  position: absolute;
+  top: 50%; right: 0;
+  transform: translateY(-50%);
+  width: 16%; height: 44%;
+  border: 2px solid var(--pitch-line);
+  border-right: none;
+  z-index: 1;
+}
+
+/* Goal areas */
+.goal-area-left {
+  position: absolute;
+  top: 50%; left: 0;
+  transform: translateY(-50%);
+  width: 6%; height: 24%;
+  border: 2px solid var(--pitch-line);
+  border-left: none;
+  z-index: 1;
+}
+
+.goal-area-right {
+  position: absolute;
+  top: 50%; right: 0;
+  transform: translateY(-50%);
+  width: 6%; height: 24%;
+  border: 2px solid var(--pitch-line);
+  border-right: none;
+  z-index: 1;
+}
+
+/* Penalty arcs */
+.penalty-arc-left {
+  position: absolute;
+  top: 50%; left: 16%;
+  transform: translateY(-50%);
+  width: 6%; aspect-ratio: 1;
+  border: 2px solid var(--pitch-line);
+  border-radius: 50%;
+  clip-path: inset(0 0 0 50%);
+  z-index: 1;
+}
+
+.penalty-arc-right {
+  position: absolute;
+  top: 50%; right: 16%;
+  transform: translateY(-50%);
+  width: 6%; aspect-ratio: 1;
+  border: 2px solid var(--pitch-line);
+  border-radius: 50%;
+  clip-path: inset(0 50% 0 0);
+  z-index: 1;
+}
+
+/* Ad strip */
+.pitch-ad-strip {
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 4px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--brand-primary) 0px, var(--brand-primary) 40px,
+    var(--pitch-ads) 40px, var(--pitch-ads) 80px,
+    var(--brand-danger) 80px, var(--brand-danger) 120px,
+    var(--pitch-ads) 120px, var(--pitch-ads) 160px
+  );
+  opacity: 0.15;
+  z-index: 0;
+}
+
+/* ============================================
+   PIXEL CHARACTER SPRITES (Major Upgrade)
+   ============================================ */
+
+.player {
+  position: absolute;
+  width: 24px;
+  height: 28px;
+  z-index: 5;
+  transition: left 0.3s, top 0.3s;
+}
+
+/* Character structure: head (top 10px) + body (middle 12px) + legs (bottom 6px) */
+.player-sprite {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Head: positioned on top */
+.player-sprite::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background: #FFD699;
+  border: 1px solid rgba(0,0,0,0.3);
+  image-rendering: pixelated;
+}
+
+/* Jersey number: positioned on body center */
+.player-sprite::after {
+  content: attr(data-number);
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-pixel-title);
+  font-size: 7px;
+  color: #FFF;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.6);
+  line-height: 1;
+  z-index: 1;
+  animation: player-jersey-number 0.3s ease-out;
+}
+
+/* Body area */
+.player-body {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 12px;
+  image-rendering: pixelated;
+}
+
+/* Legs */
+.player-legs {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 6px;
+}
+
+.player-legs::before,
+.player-legs::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 6px;
+  height: 6px;
+  background: #333;
+  image-rendering: pixelated;
+}
+
+.player-legs::before { left: 1px; }
+.player-legs::after { right: 1px; }
+
+/* Home team (cyan) */
+.player.home .player-body {
+  background: var(--brand-primary);
+  border: 1px solid var(--brand-primary-light);
+}
+
+/* Away team (red) */
+.player.away .player-body {
+  background: var(--brand-danger);
+  border: 1px solid var(--brand-danger-light);
+}
+
+/* Direction arrow for home */
+.player.home .player-direction {
+  position: absolute;
+  top: 50%;
+  right: -6px;
+  transform: translateY(-50%);
+  width: 0; height: 0;
+  border-left: 5px solid var(--brand-primary-light);
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+}
+
+/* Direction arrow for away */
+.player.away .player-direction {
+  position: absolute;
+  top: 50%;
+  left: -6px;
+  transform: translateY(-50%);
+  width: 0; height: 0;
+  border-right: 5px solid var(--brand-danger-light);
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+}
+
+/* ============================================
+   BALL CARRIER (larger, with glow + indicators)
+   ============================================ */
+
+.player.carrier {
+  width: 32px;
+  height: 36px;
+  z-index: 6;
+  animation: carrier-ring-pulse 1s ease-in-out infinite;
+}
+
+/* Carrier head is bigger */
+.player.carrier .player-sprite::before {
+  width: 16px;
+  height: 14px;
+}
+
+/* Carrier body is bigger */
+.player.carrier .player-body {
+  width: 24px;
+  height: 14px;
+}
+
+/* Carrier legs are bigger */
+.player.carrier .player-legs {
+  width: 20px;
+  height: 8px;
+}
+
+.player.carrier .player-legs::before,
+.player.carrier .player-legs::after {
+  width: 7px;
+  height: 8px;
+}
+
+/* Carrier jersey number bigger */
+.player.carrier .player-sprite::after {
+  font-size: 9px;
+  top: 16px;
+}
+
+/* Pulsing glow ring around carrier */
+.player.carrier::before {
+  content: '';
+  position: absolute;
+  top: -5px; left: -5px; right: -5px; bottom: -5px;
+  border: 2px solid var(--brand-primary);
+  border-radius: 50%;
+  animation: carrier-ring-pulse 1s ease-in-out infinite;
+  z-index: 0;
+}
+
+/* "Carrying ball" indicator dot */
+.carrier-ball-indicator {
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  background: #FFD700;
+  border: 1px solid rgba(0,0,0,0.4);
+  border-radius: 50%;
+  animation: ball-bounce-subtle 0.4s ease-in-out infinite;
+  z-index: 2;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+/* ============================================
+   DUST KICK PARTICLES (behind carrier)
+   ============================================ */
+
+.dust-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.dust-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(180, 160, 120, 0.6);
+  image-rendering: pixelated;
+  animation: dust-kick 0.6s ease-out infinite;
+}
+
+.dust-particle:nth-child(1) { bottom: 2px; left: -4px; animation-delay: 0s; }
+.dust-particle:nth-child(2) { bottom: 4px; left: -8px; animation-delay: 0.15s; width: 3px; height: 3px; }
+.dust-particle:nth-child(3) { bottom: 1px; left: -6px; animation-delay: 0.3s; width: 3px; height: 3px; }
+
+/* ============================================
+   BALL (larger, with shadow & trail)
+   ============================================ */
+
+#ball {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #FFD700;
+  border: 1px solid #E6C200;
+  border-radius: 50%;
+  z-index: 7;
+  animation: ball-bounce-subtle 0.6s ease-in-out infinite;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 0 8px rgba(255, 215, 0, 0.5);
+}
+
+/* Pixel shadow under ball */
+#ball::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 3px;
+  background: rgba(0,0,0,0.25);
+  border-radius: 50%;
+}
+
+/* Ball trail afterimages */
+.ball-trail {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 215, 0, 0.3);
+  border-radius: 50%;
+  z-index: 6;
+  transform: translate(-50%, -50%);
+  animation: ball-trail 0.5s ease-out forwards;
+  pointer-events: none;
+}
+
+.ball-trail:nth-child(1) { animation-delay: 0s; }
+.ball-trail:nth-child(2) { animation-delay: 0.12s; opacity: 0.3; width: 8px; height: 8px; }
+.ball-trail:nth-child(3) { animation-delay: 0.24s; opacity: 0.15; width: 6px; height: 6px; }
+
+/* ============================================
+   CLOSE-UP OVERLAY SYSTEM
+   ============================================ */
+
+/* Dim overlay on entire pitch */
+.pitch-dim-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(10, 14, 23, 0.45);
+  z-index: 20;
+  animation: pitch-dim 0.3s ease-out;
+  pointer-events: none;
+}
+
+/* Close-up card */
+/* 特写卡在 event-zone 内流式显示 */
+.event-closeup-slot .close-up-overlay {
+  position: relative;
+  top: auto;
+  right: auto;
+  transform: none;
+  z-index: auto;
+  animation: close-up-enter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.close-up-frame {
+  position: relative;
+  width: 180px;
+  height: 105px;
+  border: 3px solid #FFF;
+  overflow: hidden;
+  image-rendering: pixelated;
+  background: var(--bg-dark);
+}
+
+/* 稀有事件边框：金色闪烁 */
+.close-up-frame.rare-legendary {
+  border: 4px solid var(--rarity-legendary-gold);
+  animation: rare-border-flash 0.8s ease-in-out infinite;
+}
+
+/* 史诗事件边框：紫色闪烁 */
+.close-up-frame.rare-epic {
+  border: 4px solid var(--rarity-epic);
+  animation: epic-border-flash 0.8s ease-in-out infinite;
+}
+
+/* 稀有事件边框：紫色 */
+.close-up-frame.rare-rare {
+  border: 3px solid #a55eea;
+  box-shadow: 0 0 12px #a55eea;
+}
+
+.close-up-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  display: block;
+}
+
+/* Vignette around close-up */
+.close-up-frame::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(0,0,0,0.4) 80%,
+    rgba(0,0,0,0.7) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 慢镜头 label */
+.close-up-label {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-family: var(--font-pixel-title);
+  font-size: var(--text-sm);
+  color: var(--pitch-ads);
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.8), 0 0 8px rgba(255,215,0,0.4);
+  background: rgba(0,0,0,0.5);
+  padding: 2px 6px;
+  z-index: 2;
+  letter-spacing: 2px;
+}
+
+/* Rarity badge in close-up */
+.close-up-rarity {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: var(--font-pixel-body);
+  font-size: var(--text-xs);
+  color: var(--rarity-legendary);
+  text-shadow: 0 0 6px var(--rarity-legendary-gold);
+  background: rgba(0,0,0,0.5);
+  padding: 2px 6px;
+  z-index: 2;
+  border: 1px solid var(--rarity-legendary-gold);
+}
+
+/* Event text below close-up image */
+.close-up-event-text {
+  font-family: var(--font-pixel-title);
+  font-size: var(--text-3xl);
+  color: var(--brand-primary);
+  text-shadow: 0 0 12px var(--brand-primary-glow), 0 0 24px var(--brand-primary-glow);
+  text-align: center;
+  margin-top: 8px;
+  animation: close-up-enter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both, pixel-neon 0.8s ease-in-out infinite 0.6s;
+}
+
+/* Result text (pulsing) */
+.close-up-result {
+  font-family: var(--font-pixel-body);
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 4px;
+  animation: result-pulse 1s ease-in-out infinite;
+}
+
+/* 进球结果：大号金色脉冲 + 爆炸入场 */
+.close-up-result.success {
+  font-size: var(--text-2xl);
+  color: var(--rarity-legendary-gold);
+  text-shadow: 0 0 12px var(--rarity-legendary-gold), 0 0 24px rgba(255,215,0,0.4);
+  animation: result-pulse 0.6s ease-in-out infinite, goal-explosion 0.5s ease-out;
+}
+
+/* 失败结果：大号红色 */
+.close-up-result.fail {
+  font-size: var(--text-xl);
+  color: var(--state-error);
+  text-shadow: 0 0 8px rgba(255,71,87,0.5);
+}
+
+/* ============================================
+   CHAIN EVENT DISPLAY (left side of pitch)
+   ============================================ */
+
+/* 连锁卡在 event-zone 内流式显示 */
+.event-chain-slot .chain-event-panel {
+  position: relative;
+  top: auto;
+  left: auto;
+  z-index: auto;
+  animation: chain-item-enter 0.4s ease-out;
+  pointer-events: none;
+}
+
+.chain-panel-inner {
+  background: rgba(10, 14, 23, 0.95);
+  border: 3px solid var(--rarity-rare);
+  padding: var(--space-3);
+  min-width: 160px;
+  box-shadow: 0 0 24px rgba(165, 94, 234, 0.3), 0 4px 12px rgba(0,0,0,0.6);
+  border-radius: 8px;
+}
+
+.chain-counter {
+  font-family: var(--font-pixel-title);
+  font-size: 24px;
+  color: var(--rarity-epic);
+  text-shadow: 0 0 12px var(--rarity-epic), 2px 2px 0 rgba(0,0,0,0.8);
+  text-align: center;
+  margin-bottom: var(--space-3);
+  letter-spacing: 2px;
+  animation: chain-pulse 0.8s ease-in-out infinite;
+}
+
+/* Individual chain items */
+.chain-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  padding-left: var(--space-3);
+}
+
+/* Connecting line between items */
+.chain-items::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--rarity-rare);
+}
+
+.chain-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  position: relative;
+  font-family: var(--font-pixel-body);
+  font-size: 16px;
+}
+
+/* Dot on the connecting line */
+.chain-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--space-3) + 4px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  background: var(--text-secondary);
+  border: 1px solid var(--text-muted);
+  z-index: 1;
+}
+
+.chain-item:nth-child(1) { animation: chain-item-enter 0.3s ease-out 0.1s both; }
+.chain-item:nth-child(2) { animation: chain-item-enter 0.3s ease-out 0.3s both; }
+.chain-item:nth-child(3) { animation: chain-item-enter 0.3s ease-out 0.5s both; }
+
+/* Chain item colors by status */
+.chain-item.completed .chain-item-text {
+  color: var(--brand-action-a);
+}
+
+.chain-item.completed .chain-item-icon {
+  color: var(--state-success);
+}
+
+.chain-item.critical .chain-item-text {
+  color: var(--state-error);
+}
+
+.chain-item.critical .chain-item-icon {
+  color: var(--state-warning);
+}
+
+.chain-item.current .chain-item-text {
+  color: #FFF;
+  font-weight: bold;
+}
+
+.chain-item.current .chain-item-icon {
+  color: var(--brand-primary);
+}
+
+.chain-item-icon {
+  font-size: 20px;
+  width: 24px;
+  text-align: center;
+  text-shadow: 0 0 6px currentColor;
+}
+
+.chain-item-text {
+  white-space: nowrap;
+}
+
+/* "当前" badge */
+.chain-current-badge {
+  font-family: var(--font-pixel-body);
+  font-size: 12px;
+  color: var(--brand-primary);
+  background: rgba(0, 212, 255, 0.2);
+  border: 1px solid var(--brand-primary);
+  padding: 2px 8px;
+  margin-left: 6px;
+  white-space: nowrap;
+  border-radius: 4px;
+  text-shadow: 0 0 4px rgba(0, 212, 255, 0.5);
+}
+
+/* Chaos upgrade badge at bottom */
+.chain-chaos-badge {
+  display: inline-block;
+  font-family: var(--font-pixel-title);
+  font-size: 14px;
+  color: var(--rarity-epic);
+  text-shadow: 0 0 8px var(--rarity-epic), 1px 1px 0 rgba(0,0,0,0.8);
+  background: rgba(255, 159, 67, 0.15);
+  border: 2px solid var(--rarity-epic);
+  padding: var(--space-2) var(--space-4);
+  margin-top: var(--space-2);
+  text-align: center;
+  width: 100%;
+  animation: chaos-badge-pulse 1s ease-in-out infinite;
+}
+
+/* ============================================
+   CANDIDATE EVENT FLASH (near action bar)
+   ============================================ */
+
+/* ============================================
+   CANDIDATE ROULETTE (转盘式候选闪现)
+   ============================================ */
+
+/* 转盘在 pitch 内右侧绝对定位，不遮挡按钮 */
+#pitch .candidate-roulette {
+  position: absolute;
+  top: 50%;
+  right: 12%;
+  transform: translateY(-50%);
+  z-index: var(--z-event-text);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.candidate-roulette.hidden {
+  display: none;
+}
+
+.roulette-wheel {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 4px solid #FFF;
+  position: relative;
+  background: conic-gradient(
+    var(--brand-action-a) 0deg 90deg,
+    var(--brand-action-a-dark) 90deg 180deg,
+    var(--brand-action-b) 180deg 270deg,
+    var(--brand-action-b-dark) 270deg 360deg
+  );
+  box-shadow: 0 0 20px var(--brand-action-a-glow), 0 0 40px rgba(0,212,255,0.12), 0 6px 16px rgba(0,0,0,0.7), inset 0 0 20px rgba(0,0,0,0.3);
+  animation: roulette-spin 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 像素风外圈装饰点 */
+.roulette-wheel::before {
+  content: '';
+  position: absolute;
+  top: -8px; left: -8px; right: -8px; bottom: -8px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+/* 防守转盘配色（红橙色调） */
+.roulette-wheel-defense {
+  background: conic-gradient(
+    var(--brand-danger) 0deg 90deg,
+    #8B0000 90deg 180deg,
+    var(--brand-action-a) 180deg 270deg,
+    var(--brand-action-a-dark) 270deg 360deg
+  );
+  box-shadow: 0 0 20px rgba(255, 51, 68, 0.5), 0 0 40px rgba(255, 51, 68, 0.12), 0 6px 16px rgba(0,0,0,0.7), inset 0 0 20px rgba(0,0,0,0.3);
+}
+
+.roulette-wheel::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 18px; height: 18px;
+  background: radial-gradient(circle, #FFF 30%, #ddd 70%);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--brand-action-a-glow), inset 0 -2px 4px rgba(0,0,0,0.3), 0 0 0 3px rgba(0,0,0,0.4);
+  z-index: 2;
+}
+
+.roulette-sector {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70px;
+  transform-origin: 0 0;
+  font-family: var(--font-pixel-title);
+  font-size: 16px;
+  color: #FFF;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.9), 0 0 8px rgba(0,0,0,0.8), -1px -1px 0 rgba(0,0,0,0.6);
+  white-space: nowrap;
+  z-index: 1;
+  font-weight: bold;
+}
+
+.roulette-sector[data-index="0"] {
+  transform: rotate(45deg) translateY(-50px) rotate(-45deg);
+}
+.roulette-sector[data-index="1"] {
+  transform: rotate(135deg) translateY(-50px) rotate(-135deg);
+}
+.roulette-sector[data-index="2"] {
+  transform: rotate(225deg) translateY(-50px) rotate(-225deg);
+}
+.roulette-sector[data-index="3"] {
+  transform: rotate(315deg) translateY(-50px) rotate(-315deg);
+}
+
+.roulette-pointer {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 18px solid #FFF;
+  z-index: 3;
+  filter: drop-shadow(0 0 6px var(--brand-action-a-glow));
+  animation: pointer-pulse 0.8s ease-in-out infinite;
+}
+
+.roulette-pointer-defense {
+  filter: drop-shadow(0 0 6px rgba(255, 51, 68, 0.8));
+}
+
+.roulette-label {
+  font-family: var(--font-pixel-body);
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: var(--space-3);
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.8);
+  font-weight: bold;
+  padding: var(--space-1) var(--space-3);
+  border: 2px solid currentColor;
+  background: rgba(10, 14, 23, 0.9);
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+}
+
+.roulette-label-attack {
+  color: var(--brand-primary);
+  text-shadow: 0 0 6px rgba(0, 212, 255, 0.4), 2px 2px 0 rgba(0,0,0,0.8);
+}
+
+.roulette-label-defense {
+  color: var(--brand-danger);
+  text-shadow: 0 0 6px rgba(255, 51, 68, 0.4), 2px 2px 0 rgba(0,0,0,0.8);
+}
+
+@keyframes roulette-spin {
+  0% { transform: rotate(-180deg) scale(0.3); opacity: 0; }
+  60% { transform: rotate(20deg) scale(1.1); opacity: 1; }
+  100% { transform: rotate(0deg) scale(1); opacity: 1; }
+}
+
+@keyframes pointer-pulse {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(3px); }
+}
+
+/* ============================================
+   ACTION BAR BURST EFFECT
+   ============================================ */
+
+.action-bar-burst {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 30;
+  pointer-events: none;
+  animation: burst-flash 1s ease-out forwards;
+}
+
+.action-bar-burst-bg {
+  width: 100%;
+  height: 100%;
+  background-image: url('/pixel-chaos-football/assets/action-bar-burst.jpg');
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.action-bar-burst-text {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-pixel-title);
+  font-size: var(--text-2xl);
+  color: #FFF;
+  text-shadow: 0 0 10px var(--brand-action-a), 0 0 20px var(--brand-action-a-glow);
+  animation: burst-text-glow 0.5s ease-in-out infinite;
+  white-space: nowrap;
+  letter-spacing: 4px;
+}
+
+/* Electric border on action bar track when 100% */
+.action-bar-track.full {
+  border-color: var(--brand-action-a);
+  animation: electric-border 0.3s ease-in-out infinite;
+}
+
+/* 100% fill style */
+.action-bar-fill.full {
+  height: 100% !important;
+  background: linear-gradient(to top, var(--state-success) 0%, var(--state-warning) 20%, var(--brand-action-a) 50%, #FF4500 80%, #FF0000 100%);
+  box-shadow: 0 0 10px var(--brand-action-a-glow), 0 -4px 16px rgba(255, 69, 0, 0.4);
+  animation: action-bar-flicker 0.3s ease-in-out infinite;
+}
+
+/* ============================================
+   LEFT SIDEBAR - MY ACTION BAR
+   ============================================ */
+
+#left-sidebar {
+  grid-area: left-sidebar;
+  z-index: var(--z-action-bar);
+  background: transparent;
+  border-right: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-2) var(--space-1);
+  gap: var(--space-2);
+  position: relative;
+}
+
+.sidebar-label {
+  font-family: var(--font-pixel-body);
+  font-size: 7px;
+  color: var(--text-muted);
+  text-align: center;
+  writing-mode: horizontal-tb;
+  letter-spacing: 0.5px;
+}
+
+.action-bar-container {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.action-bar-track {
+  width: 18px;
+  height: 100%;
+  background: rgba(10, 14, 23, 0.85);
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+.action-bar-fill {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, var(--state-success) 0%, var(--state-warning) 20%, var(--brand-action-a) 50%, #FF4500 80%, #FF0000 100%);
+  box-shadow: 0 0 10px var(--brand-action-a-glow), 0 -4px 16px rgba(255, 69, 0, 0.4);
+  animation: action-bar-flicker 0.3s ease-in-out infinite;
+}
+
+.action-bar-fill.high {
+  background: linear-gradient(to top, var(--state-success) 0%, var(--state-warning) 30%, var(--brand-action-a) 60%, #FF4500 100%);
+  box-shadow: 0 0 8px var(--brand-action-a-glow), 0 -2px 12px rgba(255, 69, 0, 0.3);
+}
+
+.action-bar-fill.critical {
+  background: linear-gradient(to top, var(--state-warning) 0%, var(--state-error) 40%, #FF0000 100%);
+  box-shadow: 0 0 12px rgba(255, 0, 0, 0.5);
+  animation: action-bar-flicker 0.5s ease-in-out infinite;
+}
+
+/* Sparkle at fill line - now at 100% top */
+.action-bar-sparkle {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px; height: 10px;
+  background: var(--brand-action-a);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: sparkle-pulse 0.8s ease-in-out infinite;
+  z-index: 1;
+}
+
+.action-bar-percent {
+  font-family: var(--font-pixel-title);
+  font-size: 8px;
+  color: var(--brand-action-a);
+  text-shadow: 0 0 6px var(--brand-action-a-glow);
+  margin-top: var(--space-1);
+}
+
+.tendency-indicator {
+  font-family: var(--font-pixel-body);
+  font-size: 7px;
+  color: var(--brand-action-a);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tendency-icon {
+  width: 8px; height: 8px;
+  background: var(--brand-action-a);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+/* ============================================
+   RIGHT SIDEBAR - OPPONENT THREAT
+   ============================================ */
+
+#right-sidebar {
+  grid-area: right-sidebar;
+  z-index: var(--z-action-bar);
+  background: transparent;
+  border-left: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-2) var(--space-1);
+  gap: var(--space-2);
+}
+
+.opponent-bar-track {
+  width: 18px; height: 100%;
+  background: rgba(10, 14, 23, 0.85);
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+.opponent-bar-fill {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 40%;
+  background: linear-gradient(to top, var(--brand-danger-dark) 0%, var(--brand-danger) 100%);
+  transition: height 0.3s;
+}
+
+.opponent-bar-percent {
+  font-family: var(--font-pixel-title);
+  font-size: 8px;
+  color: var(--brand-danger);
+  text-shadow: 0 0 6px var(--brand-danger-glow);
+  margin-top: var(--space-1);
+}
+
+.opponent-style {
+  font-family: var(--font-pixel-body);
+  font-size: 7px;
+  color: var(--brand-danger);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.opponent-style-icon {
+  width: 8px; height: 8px;
+  background: var(--brand-danger);
+  clip-path: polygon(50% 100%, 0% 40%, 100% 40%);
+}
+
+/* ============================================
+   BOTTOM BAR - A/B BUTTONS (kept exactly)
+   ============================================ */
+
+#action-buttons {
+  grid-area: action-buttons;
+  z-index: var(--z-action-bar);
+  background: rgba(17, 24, 39, 0.92);
+  border-top: 2px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-10);
+  padding: var(--space-2) var(--space-6);
+  position: relative;
+}
+
+.arcade-btn {
+  width: 140px; height: 140px;
+  border: none;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  transition: transform 0.08s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.arcade-btn:active { transform: translateY(4px); }
+
+.arcade-btn:active .arcade-btn-face {
+  box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.arcade-btn-face {
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  position: relative;
+}
+
+.arcade-btn-a .arcade-btn-face {
+  background: linear-gradient(135deg, #FF8844 0%, var(--brand-action-a) 50%, var(--brand-action-a-dark) 100%);
+  border: 3px solid #000;
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 6px 0 #000, 4px 4px 0 #000,
+    inset 0 2px 0 rgba(255,255,255,0.25),
+    inset 0 -2px 0 rgba(0,0,0,0.2);
+  animation: button-ready-glow 1.5s ease-in-out infinite;
+}
+
+.arcade-btn:active .arcade-btn-a .arcade-btn-face {
+  box-shadow: 0 2px 0 #000, 2px 2px 0 #000, inset 0 4px 8px rgba(0,0,0,0.4);
+}
+
+.arcade-btn-b .arcade-btn-face {
+  background: linear-gradient(135deg, #66FFE8 0%, var(--brand-action-b) 50%, var(--brand-action-b-dark) 100%);
+  border: 3px solid #000;
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 6px 0 #000, 4px 4px 0 #000,
+    inset 0 2px 0 rgba(255,255,255,0.25),
+    inset 0 -2px 0 rgba(0,0,0,0.2);
+  animation: button-ready-glow-b 1.5s ease-in-out infinite;
+}
+
+.arcade-btn:active .arcade-btn-b .arcade-btn-face {
+  box-shadow: 0 2px 0 #000, 2px 2px 0 #000, inset 0 4px 8px rgba(0,0,0,0.4);
+}
+
+.arcade-btn-label {
+  font-family: var(--font-pixel-score);
+  font-size: 36px;
+  color: #FFF;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.5), -1px -1px 0 rgba(255,255,255,0.15);
+  line-height: 1;
+}
+
+.arcade-btn-sublabel {
+  font-family: var(--font-pixel-body);
+  font-size: 16px;
+  color: rgba(255,255,255,0.9);
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+  font-weight: bold;
+  margin-top: 2px;
+}
+
+.arcade-btn-key-hint {
+  font-family: var(--font-pixel-body);
+  font-size: 10px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 4px;
+}
+
+.combo-badge {
+  position: absolute;
+  top: 8px; right: 8px;
+  font-family: var(--font-pixel-title);
+  font-size: 14px;
+  color: #FFF;
+  background: rgba(0,0,0,0.5);
+  padding: 2px 5px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255,255,255,0.3);
+  text-shadow: 0 0 4px currentColor;
+  animation: combo-pop 0.3s ease-out;
+}
+
+.arcade-btn-a .combo-badge { color: var(--brand-action-a); border-color: var(--brand-action-a-glow); }
+.arcade-btn-b .combo-badge { color: var(--brand-action-b); border-color: var(--brand-action-b-glow); }
+
+.skill-indicator {
+  position: absolute;
+  left: 50%; top: 8px;
+  transform: translateX(-50%);
+  font-family: var(--font-pixel-body);
+  font-size: 10px;
+  color: var(--rarity-rare);
+  text-shadow: 0 0 8px rgba(165, 94, 234, 0.5);
+  white-space: nowrap;
+  padding: 2px 6px;
+  border: 1px solid rgba(165, 94, 234, 0.4);
+  background: rgba(165, 94, 234, 0.1);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ============================================
+   SKILL POPUP (floating)
+   ============================================ */
+
+#skill-popup {
+  position: absolute;
+  left: 62px;
+  top: 45%;
+  z-index: var(--z-event-text);
+  font-family: var(--font-pixel-body);
+  animation: skill-popup-appear 0.4s ease-out;
+  pointer-events: none;
+}
+
+.skill-popup-title {
+  font-size: var(--text-xs);
+  color: var(--rarity-rare);
+  background: rgba(165, 94, 234, 0.15);
+  border: 2px solid rgba(165, 94, 234, 0.5);
+  padding: var(--space-1) var(--space-3);
+  text-shadow: 0 0 6px rgba(165, 94, 234, 0.4);
+  white-space: nowrap;
+  box-shadow: 0 0 12px rgba(165, 94, 234, 0.2);
+}
+
+.skill-popup-name {
+  font-family: var(--font-pixel-title);
+  font-size: var(--text-sm);
+  color: #FFF;
+  text-shadow: 0 0 10px rgba(165, 94, 234, 0.6);
+  margin-top: 2px;
+  padding: var(--space-1) var(--space-3);
+  background: rgba(10, 14, 23, 0.8);
+  border: 2px solid rgba(165, 94, 234, 0.3);
+  border-top: none;
+  white-space: nowrap;
+}
+
+/* ============================================
+   MATCH START HINT (操作提示弹窗)
+   ============================================ */
+
+#match-start-hint {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 14, 23, 0.85);
+  animation: rarity-overlay-appear 0.3s ease-out;
+  pointer-events: none;
+}
+
+#match-start-hint.hidden {
+  display: none;
+}
+
+.hint-card {
+  text-align: center;
+  background: rgba(10, 14, 23, 0.98);
+  border: 4px solid var(--brand-primary);
+  border-radius: 12px;
+  padding: var(--space-8) var(--space-10);
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.3), 0 8px 24px rgba(0, 0, 0, 0.6);
+  min-width: 280px;
+  animation: hint-card-appear 0.5s ease-out;
+}
+
+@keyframes hint-card-appear {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.hint-title {
+  font-family: var(--font-pixel-title);
+  font-size: 32px;
+  color: var(--brand-primary);
+  text-shadow: 0 0 16px rgba(0, 212, 255, 0.6), 2px 2px 0 rgba(0,0,0,0.8);
+  margin-bottom: var(--space-5);
+  letter-spacing: 2px;
+}
+
+.hint-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.hint-key {
+  font-family: var(--font-pixel-score);
+  font-size: 28px;
+  color: #FFF;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 3px solid #000;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+  box-shadow: 0 4px 0 #000, 0 0 12px currentColor;
+}
+
+.hint-key-a {
+  background: linear-gradient(135deg, #FF8844, var(--brand-action-a));
+  color: #FFF;
+}
+
+.hint-key-b {
+  background: linear-gradient(135deg, #66FFE8, var(--brand-action-b));
+  color: #FFF;
+}
+
+.hint-desc {
+  font-family: var(--font-pixel-body);
+  font-size: 18px;
+  color: var(--text-primary);
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.8);
+  font-weight: bold;
+}
+
+.hint-tip {
+  font-family: var(--font-pixel-body);
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  background: rgba(0, 212, 255, 0.1);
+  border: 2px solid rgba(0, 212, 255, 0.3);
+  border-radius: 8px;
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   RARITY EVENT OVERLAY
+   ============================================ */
+
+#rarity-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 14, 23, 0.7);
+  animation: rarity-overlay-appear 0.3s ease-out;
+  pointer-events: none;
+}
+
+.rarity-event-card {
+  text-align: center;
+  padding: var(--space-8) var(--space-12);
+  border: 4px solid var(--rarity-epic);
+  background: rgba(10, 14, 23, 0.97);
+  box-shadow: 0 0 50px rgba(255, 159, 67, 0.4), 0 0 100px rgba(255, 159, 67, 0.15), inset 0 0 30px rgba(255, 159, 67, 0.08);
+  position: relative;
+  min-width: 320px;
+  border-radius: 12px;
+}
+
+.rarity-event-card::before {
+  content: '';
+  position: absolute;
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  border: 2px solid rgba(255, 159, 67, 0.3);
+  pointer-events: none;
+  border-radius: 14px;
+}
+
+.rarity-event-label {
+  font-family: var(--font-pixel-body);
+  font-size: 18px;
+  color: var(--rarity-epic);
+  text-shadow: 0 0 12px rgba(255, 159, 67, 0.6);
+  letter-spacing: 4px;
+  margin-bottom: var(--space-4);
+}
+
+.rarity-event-name {
+  font-family: var(--font-pixel-title);
+  font-size: 36px;
+  color: #FFF;
+  text-shadow: 0 0 16px rgba(255, 159, 67, 0.6), 2px 2px 0 rgba(0,0,0,0.8);
+  animation: rarity-text-reveal 0.6s ease-out 0.2s both;
+  margin-bottom: var(--space-3);
+}
+
+.rarity-event-subtitle {
+  font-family: var(--font-pixel-body);
+  font-size: 16px;
+  color: var(--text-secondary);
+  animation: rarity-text-reveal 0.5s ease-out 0.5s both;
+  letter-spacing: 2px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 640px) {
+  #game-container {
+    grid-template-rows: 64px 32px 1fr 100px;
+    grid-template-columns: 42px 1fr 42px;
+  }
+
+  .arcade-btn { width: 110px; height: 110px; }
+  .arcade-btn-label { font-size: 28px; }
+  .arcade-btn-sublabel { font-size: 13px; }
+  .team-score { font-size: var(--text-2xl); }
+  .team-name { font-size: 9px; }
+  .scoreboard-timer { font-size: 20px; padding: 4px 12px; min-width: 120px; }
+  #pitch { width: 90%; }
+
+  .player { width: 18px; height: 22px; }
+  .player .player-sprite::before { width: 10px; height: 10px; }
+  .player .player-body { width: 14px; height: 10px; }
+  .player .player-legs { width: 12px; height: 5px; }
+  .player .player-legs::before, .player .player-legs::after { width: 5px; height: 5px; }
+  .player .player-sprite::after { font-size: 6px; top: 12px; }
+  .player.carrier { width: 24px; height: 28px; }
+  .player.carrier .player-sprite::before { width: 12px; height: 12px; }
+
+  #ball { width: 10px; height: 10px; }
+
+  .close-up-frame { width: 240px; height: 135px; }
+  .close-up-event-text { font-size: var(--text-base); }
+  .chain-event-panel { display: none; }
+  .candidate-roulette { transform: translateY(-50%) scale(0.7); right: 8%; }
+
+  .skill-indicator { font-size: 8px; }
+  .rarity-event-name { font-size: var(--text-lg); }
+}
+
+@media (max-width: 400px) {
+  #game-container {
+    grid-template-rows: 44px 28px 1fr 90px;
+    grid-template-columns: 36px 1fr 36px;
+  }
+
+  .arcade-btn { width: 76px; height: 76px; }
+  .arcade-btn-label { font-size: 18px; }
+  #action-buttons { gap: var(--space-4); }
+  .skill-indicator { top: 2px; font-size: 7px; }
+}
+
+/* ============================================
+   DEBUG SCANLINES (subtle CRT feel)
+   ============================================ */
+
+#game-container::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 2px,
+    rgba(0, 0, 0, 0.04) 2px, rgba(0, 0, 0, 0.04) 4px
+  );
+  pointer-events: none;
+  z-index: var(--z-debug);
+}
+
+    </style>
+
+<!-- 比赛主界面主体内容 -->
+<div class="screen-root" data-screen="match">
+  <div id="game-container">
+
+        <!-- ====== TOP BAR - SCOREBOARD (比分合并版) ====== -->
+        <header id="scoreboard">
+            <!-- 左侧：队名+合并比分 -->
+            <div class="scoreboard-left">
+                <span class="team-name home-name">蓝电</span>
+                <div class="combined-score">
+                    <span class="team-score home-score">2</span>
+                    <span class="score-separator">:</span>
+                    <span class="team-score away-score">1</span>
+                </div>
+                <span class="team-name away-name">红焰</span>
+            </div>
+            <!-- 右侧：时间框 -->
+            <div class="scoreboard-timer" data-dom-id="match-end-trigger">
+                <div class="timer-icon"></div>
+                <span>02:34</span>
+            </div>
+        </header>
+
+        <!-- ====== EVENT ZONE (连锁卡 + 文字框 + 特写卡，统一在球场上方) ====== -->
+        <div id="commentary">
+            <div class="event-chain-slot">
+                <!-- 连锁卡（从 pitch 内移出） -->
+                <div class="chain-event-panel hidden">
+                    <div class="chain-panel-inner">
+                        <div class="chain-counter">连锁 x3</div>
+                        <div class="chain-items">
+                            <div class="chain-item completed">
+                                <span class="chain-item-icon">&#10003;</span>
+                                <span class="chain-item-text">射门!</span>
+                            </div>
+                            <div class="chain-item critical">
+                                <span class="chain-item-icon">&#10038;</span>
+                                <span class="chain-item-text">门柱!</span>
+                            </div>
+                            <div class="chain-item current">
+                                <span class="chain-item-icon">&#9654;</span>
+                                <span class="chain-item-text">补射!</span>
+                                <span class="chain-current-badge">当前</span>
+                            </div>
+                        </div>
+                        <div class="chain-chaos-badge">混乱升级</div>
+                    </div>
+                </div>
+            </div>
+            <div class="event-text-slot">
+                <span class="commentary-text epic">倒钩?! 慢镜头启动!</span>
+            </div>
+            <div class="event-closeup-slot">
+                <!-- 特写卡（从 pitch 内移出） -->
+                <div class="close-up-overlay hidden">
+                    <div class="close-up-frame">
+                        <img class="close-up-image" src="/pixel-chaos-football/assets/closeup-bicycle-kick.jpg" alt="倒钩射门">
+                        <div class="close-up-label">慢镜头</div>
+                        <div class="close-up-rarity">史诗</div>
+                    </div>
+                    <div class="close-up-event-text">倒钩射门!</div>
+                    <div class="close-up-result">结果判定中...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ====== LEFT SIDEBAR (行动条 + 转盘) ====== -->
+        <aside id="left-sidebar">
+            <span class="sidebar-label">我方行动</span>
+            <div class="action-bar-container">
+                <div class="action-bar-track full">
+                    <div class="action-bar-fill full"></div>
+                    <div class="action-bar-sparkle"></div>
+                </div>
+                <!-- Burst effect overlay -->
+                <div class="action-bar-burst">
+                    <div class="action-bar-burst-bg"></div>
+                    <div class="action-bar-burst-text">蓄满!</div>
+                </div>
+            </div>
+            <span class="action-bar-percent">100%</span>
+            <div class="tendency-indicator">
+                <div class="tendency-icon"></div>
+                <span>冲击偏向</span>
+            </div>
+
+        </aside>
+
+        <!-- ====== RIGHT SIDEBAR (对手威胁 + 转盘) ====== -->
+        <aside id="right-sidebar">
+            <span class="sidebar-label">对手威胁</span>
+            <div class="action-bar-container">
+                <div class="opponent-bar-track">
+                    <div class="opponent-bar-fill"></div>
+                </div>
+            </div>
+            <span class="opponent-bar-percent">40%</span>
+            <div class="opponent-style">
+                <div class="opponent-style-icon"></div>
+                <span>激进型</span>
+            </div>
+
+            <!-- 转盘移到 pitch 内部右侧，见下方 pitch-area -->
+
+        </aside>
+
+        <!-- ====== PITCH (fully redesigned) ====== -->
+        <div id="pitch-area">
+            <div id="pitch">
+                <!-- Ad strip (由 Phaser 渲染，HTML 仅作占位) -->
+                <div class="pitch-ad-strip" hidden></div>
+                <!-- Pitch markings (由 Phaser 渲染，HTML 仅作占位) -->
+                <div class="pitch-center-line" hidden></div>
+                <div class="pitch-center-circle" hidden></div>
+                <div class="pitch-center-dot" hidden></div>
+                <div class="penalty-area-left" hidden></div>
+                <div class="penalty-area-right" hidden></div>
+                <div class="goal-area-left" hidden></div>
+                <div class="goal-area-right" hidden></div>
+                <div class="penalty-arc-left" hidden></div>
+                <div class="penalty-arc-right" hidden></div>
+
+                <!-- ===== HOME PLAYERS (蓝电, cyan, attacking right) ===== -->
+                <!-- GK #1 -->
+                <div class="player home" hidden style="left: 8%; top: 50%;">
+                    <div class="player-sprite" data-number="1">
+                        <div class="player-body"></div>
+                        <div class="player-legs"></div>
+                    </div>
+                    <div class="player-direction"></div>
+                </div>
+                <!-- Defender #2 -->
+                <div class="player home" hidden style="left: 25%; top: 25%;">
+                    <div class="player-sprite" data-number="2">
+                        <div class="player-body"></div>
+                        <div class="player-legs"></div>
+                    </div>
+                    <div class="player-direction"></div>
+                </div>
+                <!-- Defender #3 -->
+                <div class="player home" hidden style="left: 25%; top: 75%;">
+                    <div class="player-sprite" data-number="3">
+                        <div class="player-body"></div>
+                        <div class="player-legs"></div>
+                    </div>
+                    <div class="player-direction"></div>
+                </div>
+                <!-- Midfielder #8 -->
+                <div class="player home" hidden style="left: 48%; top: 40%;">
+                    <div class="player-sprite" data-number="8">
+                        <div class="player-body"></div>
+                        <div class="player-legs"></div>
+                    </div>
+                    <div class="player-direction"></div>
+                </div>
+                <!-- Striker #9 (ball carrier, larger) -->
+                <div class="player home carrier" hidden style="left: 72%; top: 50%;">
+                    <div class="player-sprite" data-number="9">
+                        <div class="player-body"></div>
+                        <div class="player-legs"></div>
+                    </div>
+                    <div class="player-direction"></div>
+                    <!-- Ball carrying indicator -->
+                    <div class="carrier-ball-indicator"></div>
+                    <!-- Dust particles behind carrier -->
+                    <div class="dust-container" hidden>
+                        <div class="dust-particle"></div>
+                        <div class="dust-particle"></div>
+                        <div class="dust-particle"></div>
+                    </div>
+                </div>
+
+                <!-- ===== AWAY PLAYERS (红焰, red, attacking left) ===== -->
+                <!-- GK #1 -->
+                <div class="player away" hidden style="left: 92%; top: 50%;">
+                    <div class="player-sprite" data-number="1">
+                        <div class="player-body"></div>
+                        <div class="player-legs"></div>
+                    </div>
+                    <div class="player-direction"></div>
+                </div>
+                <!-- Defender #4 -->
+                <div class="player away" hidden style="left: 75%; top: 25%;">
+                    <div class="player-sprite" data-number="4">
+                        <div class="player-body"></div>
+                        <div class="player-legs"></div>
+                    </div>
+                    <div class="player-direction"></div>
+                </div>
+                <!-- Defender #5 -->
+                <div class="player away" hidden style="left: 75%; top: 75%;">
+                    <div class="player-sprite" data-number="5">
+                        <div class="player-body"></div>
+                        <div class="player-legs"></div>
+                    </div>
+                    <div class="player-direction"></div>
+                </div>
+                <!-- Midfielder #10 -->
+                <div class="player away" hidden style="left: 55%; top: 60%;">
+                    <div class="player-sprite" data-number="10">
+                        <div class="player-body"></div>
+                        <div class="player-legs"></div>
+                    </div>
+                    <div class="player-direction"></div>
+                </div>
+                <!-- Defender tracking back #6 -->
+                <div class="player away" hidden style="left: 38%; top: 58%;">
+                    <div class="player-sprite" data-number="6">
+                        <div class="player-body"></div>
+                        <div class="player-legs"></div>
+                    </div>
+                    <div class="player-direction"></div>
+                </div>
+
+                <!-- ===== BALL (near striker, with trail) ===== -->
+                <!-- Ball trail afterimages -->
+                <div class="ball-trail" hidden style="left: 70%; top: 50%;"></div>
+                <div class="ball-trail" hidden style="left: 69%; top: 50%;"></div>
+                <div class="ball-trail" hidden style="left: 68%; top: 50%;"></div>
+                <!-- Main ball -->
+                <div id="ball" hidden style="left: 73%; top: 50%;"></div>
+
+                <!-- ===== PITCH DIM OVERLAY (for close-up scene) ===== -->
+                <div class="pitch-dim-overlay hidden"></div>
+
+                <!-- 转盘（pitch 内右侧，绝对定位不遮挡按钮） -->
+                <div class="candidate-roulette roulette-attack hidden">
+                    <div class="roulette-pointer"></div>
+                    <div class="roulette-wheel">
+                        <span class="roulette-sector" data-index="0">直塞</span>
+                        <span class="roulette-sector" data-index="1">远射</span>
+                        <span class="roulette-sector" data-index="2">盘带</span>
+                        <span class="roulette-sector" data-index="3">突破</span>
+                    </div>
+                    <div class="roulette-label roulette-label-attack">进攻判定</div>
+                </div>
+                <div class="candidate-roulette roulette-defense hidden">
+                    <div class="roulette-pointer roulette-pointer-defense"></div>
+                    <div class="roulette-wheel roulette-wheel-defense">
+                        <span class="roulette-sector" data-index="0">抢断</span>
+                        <span class="roulette-sector" data-index="1">拦截</span>
+                        <span class="roulette-sector" data-index="2">封堵</span>
+                        <span class="roulette-sector" data-index="3">解围</span>
+                    </div>
+                    <div class="roulette-label roulette-label-defense">防守判定</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ====== BOTTOM BAR - A/B BUTTONS (kept exactly) ====== -->
+        <div id="action-buttons">
+            <!-- Skill indicator between buttons -->
+            <div class="skill-indicator">团队配合</div>
+
+            <!-- Button A -->
+            <button class="arcade-btn arcade-btn-a">
+                <div class="arcade-btn-face">
+                    <span class="combo-badge">x7</span>
+                    <span class="arcade-btn-label">A</span>
+                    <span class="arcade-btn-sublabel">冲击</span>
+                    <span class="arcade-btn-key-hint">[D] / [J]</span>
+                </div>
+            </button>
+
+            <!-- Button B -->
+            <button class="arcade-btn arcade-btn-b">
+                <div class="arcade-btn-face">
+                    <span class="combo-badge">x3</span>
+                    <span class="arcade-btn-label">B</span>
+                    <span class="arcade-btn-sublabel">组织</span>
+                    <span class="arcade-btn-key-hint">[K] / [L]</span>
+                </div>
+            </button>
+        </div>
+
+        <!-- ====== SKILL POPUP (floating) ====== -->
+        <div id="skill-popup">
+            <div class="skill-popup-title">技能触发!</div>
+            <div class="skill-popup-name">连续压迫</div>
+        </div>
+
+        <!-- ====== MATCH START HINT (操作提示) ====== -->
+        <div id="match-start-hint" class="hidden">
+            <div class="hint-card">
+                <div class="hint-title">比赛开始!</div>
+                <div class="hint-row">
+                    <span class="hint-key hint-key-a">A</span>
+                    <span class="hint-desc">冲击 / 压迫</span>
+                </div>
+                <div class="hint-row">
+                    <span class="hint-key hint-key-b">B</span>
+                    <span class="hint-desc">组织 / 站位</span>
+                </div>
+                <div class="hint-tip">快速点击 A/B 加速行动条，蓄满后触发行动!</div>
+            </div>
+        </div>
+
+        <!-- ====== RARITY EVENT OVERLAY ====== -->
+        <div id="rarity-overlay" class="hidden">
+            <div class="rarity-event-card">
+                <div class="rarity-event-label">史诗事件</div>
+                <div class="rarity-event-name">门柱·门柱·补射</div>
+                <div class="rarity-event-subtitle">三重混乱</div>
+            </div>
+        </div>
+
+    </div>
+</div>

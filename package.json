@@ -1,0 +1,22 @@
+{
+  "name": "pixel-chaos-football",
+  "version": "0.1.0",
+  "description": "双键像素足球游戏 - 两个按键引爆一场高随机高戏剧性的像素足球比赛",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "simulate": "node scripts/auto-simulate.mjs"
+  },
+  "dependencies": {
+    "phaser": "^3.80.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vite": "^5.2.0",
+    "vitest": "^1.6.0"
+  }
+}

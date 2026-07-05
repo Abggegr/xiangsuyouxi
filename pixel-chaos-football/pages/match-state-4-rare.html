@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>比赛状态4-罕见事件 - 像素爆点足球</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <style id="theme-vars">
+/* ============================================
+   Pixel Chaos Football / 像素爆点足球
+   Brand Design Tokens & Typography
+   ============================================ */
+
+:root {
+  /* === Brand Colors === */
+  --brand-primary: #00D4FF;
+  --brand-primary-dark: #00A8CC;
+  --brand-primary-light: #66E5FF;
+  --brand-primary-dim: rgba(0, 212, 255, 0.15);
+  --brand-primary-glow: rgba(0, 212, 255, 0.4);
+
+  --brand-danger: #FF3333;
+  --brand-danger-dark: #CC1A1A;
+  --brand-danger-light: #FF6666;
+  --brand-danger-dim: rgba(255, 51, 51, 0.15);
+  --brand-danger-glow: rgba(255, 51, 51, 0.4);
+
+  --brand-action-a: #FF6B2B;
+  --brand-action-a-dark: #CC5520;
+  --brand-action-a-glow: rgba(255, 107, 43, 0.4);
+
+  --brand-action-b: #2BFFD4;
+  --brand-action-b-dark: #20CCa8;
+  --brand-action-b-glow: rgba(43, 255, 212, 0.4);
+
+  --pitch-dark-green: #1A5C2A;
+  --pitch-green: #2D8B3E;
+  --pitch-light-green: #4CAF50;
+  --pitch-line: #E8E0C8;
+  --pitch-ads: #FFD700;
+
+  --bg-deep: #0A0E17;
+  --bg-dark: #111827;
+  --bg-surface: #1A2234;
+  --bg-elevated: #243044;
+  --bg-card: #1E293B;
+  --bg-overlay: rgba(10, 14, 23, 0.85);
+
+  --text-primary: #F0F4F8;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --text-inverse: #0A0E17;
+  --text-accent: #00D4FF;
+
+  --rarity-common: #C8D6E5;
+  --rarity-uncommon: #54A0FF;
+  --rarity-rare: #A55EEA;
+  --rarity-epic: #FF9F43;
+  --rarity-legendary: #FF6B6B;
+  --rarity-legendary-gold: #FFD700;
+
+  --state-success: #2ED573;
+  --state-warning: #FFA502;
+  --state-error: #FF4757;
+  --state-info: #54A0FF;
+
+  --border-subtle: rgba(148, 163, 184, 0.15);
+  --border-default: rgba(148, 163, 184, 0.25);
+  --border-strong: rgba(148, 163, 184, 0.4);
+  --border-accent: rgba(0, 212, 255, 0.3);
+
+  --font-pixel-title: 'Press Start 2P', 'Courier New', monospace;
+  --font-pixel-body: 'Silkscreen', 'Courier New', monospace;
+  --font-pixel-score: 'Press Start 2P', 'Courier New', monospace;
+  --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --text-xs: 10px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 32px;
+  --text-4xl: 40px;
+  --text-5xl: 56px;
+
+  --score-massive: 72px;
+  --score-huge: 56px;
+  --score-large: 40px;
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-none: 0px;
+  --radius-sm: 2px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5);
+  --shadow-glow-primary: 0 0 20px var(--brand-primary-glow);
+  --shadow-glow-danger: 0 0 20px var(--brand-danger-glow);
+  --shadow-glow-action-a: 0 0 16px var(--brand-action-a-glow);
+  --shadow-glow-action-b: 0 0 16px var(--brand-action-b-glow);
+
+  --shake-intensity: 4px;
+  --shake-intensity-heavy: 8px;
+  --flash-duration: 150ms;
+  --slow-mo-duration: 500ms;
+  --pulse-duration: 300ms;
+
+  --pixel-unit: 4px;
+  --pixel-border-width: 2px;
+  --pixel-border-heavy: 4px;
+
+  --z-base: 0;
+  --z-content: 10;
+  --z-ui-overlay: 20;
+  --z-event-text: 30;
+  --z-action-bar: 40;
+  --z-scoreboard: 50;
+  --z-modal: 60;
+  --z-fullscreen-fx: 70;
+  --z-debug: 100;
+}
+    </style>
+    <style id="game-styles">
+
+/* ============================================
+   KEYFRAME ANIMATIONS - CHAOS STATE 4
+   ============================================ */
+
+/* Subtle screen shake for whole page */
+@keyframes chaos-shake {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-1px, -1px); }
+  20% { transform: translate(1px, 0); }
+  30% { transform: translate(0, 1px); }
+  40% { transform: translate(-1px, 1px); }
+  50% { transform: translate(1px, -1px); }
+  60% { transform: translate(0, 1px); }
+  70% { transform: translate(-1px, 0); }
+  80% { transform: translate(1px, -1px); }
+  90% { transform: translate(-1px, 1px); }
+}
+
+/* Panel micro-shake for chain tracker */
+@keyframes panel-shake {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-2px, -1px); }
+  30% { transform: translate(2px, 0); }
+  45% { transform: translate(-1px, 2px); }
+  60% { transform: translate(1px, -1px); }
+  75% { transform: translate(-2px, 1px); }
+}
+
+/* Golden glow pulse for image border */
+@keyframes golden-glow-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(255, 215, 0, 0.4), 0 0 16px rgba(255, 215, 0, 0.2); }
+  50% { box-shadow: 0 0 16px rgba(255, 215, 0, 0.7), 0 0 32px rgba(255, 215, 0, 0.4), 0 0 48px rgba(255, 107, 43, 0.2); }
+}
+
+/* Epic orange glow pulse */
+@keyframes epic-glow-pulse {
+  0%, 100% { text-shadow: 0 0 8px rgba(255, 159, 67, 0.5); }
+  50% { text-shadow: 0 0 16px rgba(255, 159, 67, 0.9), 0 0 32px rgba(255, 215, 0, 0.4); }
+}
+
+/* Chain counter pulse */
+@keyframes chain-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); text-shadow: 0 0 12px var(--rarity-epic), 0 0 24px var(--rarity-epic); }
+}
+
+/* Chain item stagger entrance */
+@keyframes chain-item-enter {
+  from { transform: translateX(-16px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Chaos badge pulse */
+@keyframes chaos-badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); box-shadow: 0 0 16px var(--rarity-epic), 0 0 24px rgba(255, 159, 67, 0.3); }
+}
+
+/* Score pop animation */
+@keyframes score-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* Score +1 float up */
+@keyframes float-up-fade {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-40px); opacity: 0; }
+}
+
+/* Commentary line stagger entrance */
+@keyframes commentary-enter {
+  from { transform: translateX(20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Goal text glow */
+@keyframes goal-text-glow {
+  0%, 100% { text-shadow: 0 0 10px rgba(46, 213, 115, 0.5), 0 0 20px rgba(46, 213, 115, 0.3); }
+  50% { text-shadow: 0 0 20px rgba(46, 213, 115, 0.9), 0 0 40px rgba(46, 213, 115, 0.6), 0 0 60px rgba(255, 215, 0, 0.3); }
+}
+
+/* Particle sparkle */
+@keyframes sparkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Banner glow border pulse */
+@keyframes banner-glow {
+  0%, 100% { box-shadow: 0 0 6px rgba(255, 159, 67, 0.3), inset 0 0 6px rgba(255, 159, 67, 0.05); }
+  50% { box-shadow: 0 0 16px rgba(255, 159, 67, 0.6), 0 0 32px rgba(255, 159, 67, 0.2), inset 0 0 10px rgba(255, 159, 67, 0.08); }
+}
+
+/* Pulse dot for state label */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Led flicker for timer */
+@keyframes led-flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.7; }
+  94% { opacity: 1; }
+  96% { opacity: 0.8; }
+  97% { opacity: 1; }
+}
+
+/* Combo pop */
+@keyframes combo-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Particle float */
+@keyframes particle-float {
+  0% { transform: translateY(0) scale(1); opacity: 0.8; }
+  50% { transform: translateY(-8px) scale(1.2); opacity: 1; }
+  100% { transform: translateY(-16px) scale(0.8); opacity: 0; }
+}
+
+/* ============================================
+   BASE RESET & CONTAINER
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-pixel-body);
+  image-rendering: pixelated;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+}
+
+body {
+  position: relative;
+  animation: chaos-shake 0.6s ease-in-out infinite;
+}
+
+#game-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: grid;
+  grid-template-rows: 64px 1fr 100px;
+  grid-template-areas:
+    "epic-banner"
+    "main-content"
+    "action-buttons";
+}
+
+/* ============================================
+   BACKGROUND PARTICLES (pseudo-element dots)
+   ============================================ */
+
+#game-container::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: var(--z-base);
+  pointer-events: none;
+  box-shadow:
+    /* Golden particles scattered across screen */
+    80px 60px 0 2px rgba(255, 215, 0, 0.6),
+    200px 100px 0 1px rgba(255, 215, 0, 0.4),
+    350px 40px 0 2px rgba(255, 159, 67, 0.5),
+    500px 90px 0 1px rgba(255, 215, 0, 0.3),
+    680px 55px 0 2px rgba(255, 107, 43, 0.5),
+    150px 300px 0 1px rgba(255, 215, 0, 0.4),
+    420px 250px 0 2px rgba(255, 159, 67, 0.6),
+    600px 200px 0 1px rgba(255, 215, 0, 0.3),
+    820px 180px 0 2px rgba(255, 107, 43, 0.4),
+    100px 450px 0 1px rgba(255, 215, 0, 0.5),
+    300px 400px 0 2px rgba(255, 159, 67, 0.3),
+    550px 380px 0 1px rgba(255, 215, 0, 0.4),
+    750px 420px 0 2px rgba(255, 107, 43, 0.5),
+    900px 350px 0 1px rgba(255, 215, 0, 0.3),
+    250px 500px 0 2px rgba(255, 159, 67, 0.4),
+    480px 480px 0 1px rgba(255, 215, 0, 0.5),
+    700px 500px 0 2px rgba(255, 107, 43, 0.3);
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+/* CRT scanlines */
+#game-container::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px, transparent 2px,
+    rgba(0, 0, 0, 0.04) 2px, rgba(0, 0, 0, 0.04) 4px
+  );
+  pointer-events: none;
+  z-index: var(--z-debug);
+}
+
+/* ============================================
+   TOP - EPIC EVENT BANNER
+   ============================================ */
+
+#epic-banner {
+  grid-area: epic-banner;
+  z-index: var(--z-scoreboard);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  background: rgba(10, 14, 23, 0.95);
+  border-bottom: 3px solid var(--rarity-epic);
+  animation: banner-glow 1.5s ease-in-out infinite;
+  position: relative;
+}
+
+/* Epic label */
+.epic-label {
+  font-family: var(--font-pixel-body);
+  font-size: var(--text-sm);
+  color: var(--rarity-epic);
+  text-shadow: 0 0 8px rgba(255, 159, 67, 0.5);
+  letter-spacing: 2px;
+  animation: epic-glow-pulse 1.2s ease-in-out infinite;
+}
+
+/* Divider dot */
+.epic-divider {
+  width: 6px;
+  height: 6px;
+  background: var(--rarity-epic);
+  image-rendering: pixelated;
+}
+
+/* Main event name */
+.epic-name {
+  font-family: var(--font-pixel-title);
+  font-size: var(--text-2xl);
+  color: #FFF;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6), 0 0 12px var(--rarity-epic), 0 0 24px rgba(255, 159, 67, 0.3);
+  letter-spacing: 2px;
+}
+
+.epic-subtitle {
+  font-family: var(--font-pixel-body);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+
+/* State label top-left */
+.state-label {
+  position: absolute;
+  top: 8px;
+  left: var(--space-6);
+  font-family: var(--font-pixel-body);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.state-label-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--rarity-epic);
+  animation: pulse-dot 1s ease-in-out infinite;
+}
+
+/* Timer top-right */
+.state-timer {
+  position: absolute;
+  top: 8px;
+  right: var(--space-6);
+  font-family: var(--font-pixel-title);
+  font-size: var(--text-sm);
+  color: var(--pitch-ads);
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+  animation: led-flicker 4s infinite;
+}
+
+/* ============================================
+   MAIN CONTENT - 3 COLUMN LAYOUT
+   ============================================ */
+
+#main-content {
+  grid-area: main-content;
+  z-index: var(--z-content);
+  display: grid;
+  grid-template-columns: 200px 1fr 260px;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ============================================
+   LEFT - CHAIN EVENT TRACKER
+   ============================================ */
+
+#chain-tracker {
+  z-index: var(--z-event-text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  animation: panel-shake 0.8s ease-in-out infinite;
+}
+
+.chain-panel {
+  background: rgba(10, 14, 23, 0.92);
+  border: 2px solid var(--rarity-rare);
+  padding: var(--space-4) var(--space-5);
+  width: 100%;
+  max-width: 180px;
+  box-shadow: 0 0 20px rgba(165, 94, 234, 0.25), inset 0 0 12px rgba(165, 94, 234, 0.05);
+}
+
+/* Chain counter at top */
+.chain-counter {
+  font-family: var(--font-pixel-title);
+  font-size: var(--text-xl);
+  color: var(--rarity-epic);
+  text-shadow: 0 0 12px var(--rarity-epic), 0 0 24px rgba(255, 159, 67, 0.3);
+  text-align: center;
+  margin-bottom: var(--space-4);
+  animation: chain-pulse 0.8s ease-in-out infinite;
+}
+
+/* Chain items container */
+.chain-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  padding-left: var(--space-4);
+}
+
+/* Connecting vertical line */
+.chain-items::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: var(--rarity-rare);
+}
+
+/* Junction dots on the line */
+.chain-items::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 33%;
+  width: 7px;
+  height: 7px;
+  background: var(--rarity-epic);
+  box-shadow: 0 0 6px var(--rarity-epic);
+}
+
+/* Individual chain items */
+.chain-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  position: relative;
+  font-family: var(--font-pixel-body);
+  font-size: var(--text-sm);
+}
+
+/* Dot on connecting line per item */
+.chain-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--space-4) + 4px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 7px;
+  height: 7px;
+  border: 1px solid;
+  z-index: 1;
+}
+
+.chain-item:nth-child(1) { animation: chain-item-enter 0.3s ease-out 0.1s both; }
+.chain-item:nth-child(2) { animation: chain-item-enter 0.3s ease-out 0.3s both; }
+.chain-item:nth-child(3) { animation: chain-item-enter 0.3s ease-out 0.5s both; }
+
+/* Item 1: 射门! - completed - orange */
+.chain-item.completed::before {
+  background: var(--brand-action-a);
+  border-color: var(--brand-action-a-dark);
+}
+.chain-item.completed .chain-text { color: var(--brand-action-a); }
+.chain-item.completed .chain-icon { color: var(--brand-action-a); }
+
+/* Item 2: 门柱! - completed - yellow */
+.chain-item.post-hit::before {
+  background: var(--pitch-ads);
+  border-color: #E6C200;
+}
+.chain-item.post-hit .chain-text { color: var(--pitch-ads); }
+.chain-item.post-hit .chain-icon { color: var(--pitch-ads); }
+
+/* Item 3: 补射破门! - goal - green */
+.chain-item.goal::before {
+  background: var(--state-success);
+  border-color: #25B85C;
+}
+.chain-item.goal .chain-text { color: var(--state-success); }
+.chain-item.goal .chain-icon { color: var(--state-success); }
+
+.chain-icon {
+  font-size: var(--text-xs);
+  width: 16px;
+  text-align: center;
+}
+
+.chain-text {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* Badge - 完成 */
+.chain-badge {
+  font-family: var(--font-pixel-body);
+  font-size: 8px;
+  padding: 1px 4px;
+  margin-left: var(--space-1);
+  white-space: nowrap;
+}
+
+.chain-badge.badge-done {
+  color: var(--brand-action-a);
+  background: rgba(255, 107, 43, 0.1);
+  border: 1px solid rgba(255, 107, 43, 0.3);
+}
+
+.chain-badge.badge-done-yellow {
+  color: var(--pitch-ads);
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+/* GOAL! badge - green, prominent */
+.chain-badge.badge-goal {
+  color: var(--state-success);
+  background: rgba(46, 213, 115, 0.15);
+  border: 2px solid var(--state-success);
+  font-family: var(--font-pixel-title);
+  font-size: 8px;
+  animation: goal-text-glow 0.8s ease-in-out infinite;
+  text-shadow: 0 0 6px rgba(46, 213, 115, 0.5);
+}
+
+/* Chaos upgrade badge at bottom */
+.chain-chaos-badge {
+  display: block;
+  font-family: var(--font-pixel-title);
+  font-size: var(--text-xs);
+  color: var(--rarity-epic);
+  text-shadow: 0 0 8px var(--rarity-epic);
+  background: rgba(255, 159, 67, 0.1);
+  border: 2px solid var(--rarity-epic);
+  padding: var(--space-2) var(--space-3);
+  margin-top: var(--space-3);
+  text-align: center;
+  width: 100%;
+  animation: chaos-badge-pulse 0.8s ease-in-out infinite;
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   CENTER - CHAIN EVENT IMAGE
+   ============================================ */
+
+#center-stage {
+  z-index: var(--z-content);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.chain-image-frame {
+  position: relative;
+  width: 50%;
+  max-width: 480px;
+  border: 3px solid var(--brand-action-a);
+  animation: golden-glow-pulse 1.2s ease-in-out infinite;
+  image-rendering: pixelated;
+  overflow: hidden;
+  background: var(--bg-dark);
+}
+
+.chain-image-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* Vignette on image */
+.chain-image-frame::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(0, 0, 0, 0.35) 80%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Rarity label on image */
+.chain-image-rarity {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-family: var(--font-pixel-body);
+  font-size: var(--text-xs);
+  color: var(--rarity-epic);
+  text-shadow: 0 0 6px rgba(255, 159, 67, 0.5);
+  background: rgba(0, 0, 0, 0.6);
+  padding: 2px 6px;
+  border: 1px solid var(--rarity-epic);
+  z-index: 2;
+  letter-spacing: 1px;
+}
+
+.chain-image-event-label {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-family: var(--font-pixel-title);
+  font-size: var(--text-sm);
+  color: var(--state-success);
+  text-shadow: 0 0 8px rgba(46, 213, 115, 0.6);
+  background: rgba(0, 0, 0, 0.6);
+  padding: 2px 8px;
+  border: 1px solid var(--state-success);
+  z-index: 2;
+  animation: goal-text-glow 1s ease-in-out infinite;
+}
+
+/* SLOW-MO label */
+.chain-image-slowmo {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  font-family: var(--font-pixel-title);
+  font-size: var(--text-sm);
+  color: var(--pitch-ads);
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.8), 0 0 8px rgba(255, 215, 0, 0.4);
+  background: rgba(0, 0, 0, 0.5);
+  padding: 2px 6px;
+  z-index: 2;
+  letter-spacing: 2px;
+}
+
+/* ============================================
+   RIGHT - SCORE UPDATE + COMMENTARY
+   ============================================ */
+
+#right-panel {
+  z-index: var(--z-event-text);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: var(--space-4) var(--space-6);
+}
+
+/* --- Score Update Panel --- */
+.score-update-panel {
+  background: rgba(10, 14, 23, 0.92);
+  border: 2px solid var(--pitch-ads);
+  padding: var(--space-4) var(--space-5);
+  box-shadow: 0 0 16px rgba(255, 215, 0, 0.2);
+  text-align: center;
+}
+
+.score-update-label {
+  font-family: var(--font-pixel-body);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  margin-bottom: var(--space-3);
+}
+
+.score-old {
+  font-family: var(--font-pixel-score);
+  font-size: var(--text-3xl);
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--state-error);
+  text-decoration-thickness: 3px;
+  letter-spacing: 4px;
+  position: relative;
+}
+
+.score-new {
+  font-family: var(--font-pixel-score);
+  font-size: var(--score-huge);
+  color: var(--pitch-ads);
+  text-shadow: 0 0 12px rgba(255, 215, 0, 0.5), 0 0 24px rgba(255, 215, 0, 0.3);
+  letter-spacing: 6px;
+  margin-top: var(--space-2);
+  animation: score-pop 0.6s ease-out;
+}
+
+.score-plus-one {
+  font-family: var(--font-pixel-title);
+  font-size: var(--text-xl);
+  color: var(--state-success);
+  text-shadow: 0 0 8px rgba(46, 213, 115, 0.5);
+  animation: float-up-fade 1.5s ease-out infinite;
+  display: block;
+  margin-top: var(--space-1);
+}
+
+.score-team-label {
+  font-family: var(--font-pixel-body);
+  font-size: var(--text-sm);
+  color: var(--brand-primary);
+  margin-top: var(--space-2);
+  text-shadow: 0 0 6px var(--brand-primary-glow);
+  letter-spacing: 1px;
+}
+
+/* --- Commentary Panel --- */
+.commentary-panel {
+  background: rgba(10, 14, 23, 0.92);
+  border: 2px solid var(--border-default);
+  padding: var(--space-3) var(--space-4);
+}
+
+.commentary-label {
+  font-family: var(--font-pixel-body);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  margin-bottom: var(--space-2);
+}
+
+.commentary-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.commentary-line {
+  font-family: var(--font-pixel-body);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.commentary-line.past {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.commentary-line.recent {
+  color: var(--brand-action-a);
+  text-shadow: 0 0 6px rgba(255, 107, 43, 0.3);
+}
+
+.commentary-line.current {
+  color: var(--state-success);
+  font-weight: bold;
+  font-size: var(--text-base);
+  text-shadow: 0 0 10px rgba(46, 213, 115, 0.6), 0 0 20px rgba(46, 213, 115, 0.3);
+  animation: goal-text-glow 0.8s ease-in-out infinite;
+}
+
+/* Staggered entrance delays */
+.commentary-line:nth-child(1) { animation: commentary-enter 0.3s ease-out 0.1s both; }
+.commentary-line:nth-child(2) { animation: commentary-enter 0.3s ease-out 0.4s both; }
+.commentary-line:nth-child(3) { animation: commentary-enter 0.3s ease-out 0.7s both; }
+.commentary-line:nth-child(4) { animation: commentary-enter 0.3s ease-out 1.0s both; }
+
+/* ============================================
+   BOTTOM - A/B BUTTONS (reduced opacity)
+   ============================================ */
+
+#action-buttons {
+  grid-area: action-buttons;
+  z-index: var(--z-action-bar);
+  background: rgba(17, 24, 39, 0.92);
+  border-top: 2px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-10);
+  padding: var(--space-2) var(--space-6);
+  position: relative;
+  opacity: 0.5;
+}
+
+.arcade-btn {
+  width: 100px;
+  height: 100px;
+  border: none;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  transition: transform 0.08s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.arcade-btn-face {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  position: relative;
+}
+
+.arcade-btn-a .arcade-btn-face {
+  background: linear-gradient(135deg, #FF8844 0%, var(--brand-action-a) 50%, var(--brand-action-a-dark) 100%);
+  border: 3px solid #000;
+  box-shadow:
+    0 6px 0 #000, 4px 4px 0 #000,
+    inset 0 2px 0 rgba(255,255,255,0.25),
+    inset 0 -2px 0 rgba(0,0,0,0.2);
+}
+
+.arcade-btn-b .arcade-btn-face {
+  background: linear-gradient(135deg, #66FFE8 0%, var(--brand-action-b) 50%, var(--brand-action-b-dark) 100%);
+  border: 3px solid #000;
+  box-shadow:
+    0 6px 0 #000, 4px 4px 0 #000,
+    inset 0 2px 0 rgba(255,255,255,0.25),
+    inset 0 -2px 0 rgba(0,0,0,0.2);
+}
+
+.arcade-btn-label {
+  font-family: var(--font-pixel-score);
+  font-size: 26px;
+  color: #FFF;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.5), -1px -1px 0 rgba(255,255,255,0.15);
+  line-height: 1;
+}
+
+.arcade-btn-sublabel {
+  font-family: var(--font-pixel-body);
+  font-size: var(--text-xs);
+  color: rgba(255,255,255,0.85);
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+}
+
+.arcade-btn-key-hint {
+  font-family: var(--font-pixel-body);
+  font-size: 8px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 2px;
+}
+
+.combo-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-family: var(--font-pixel-title);
+  font-size: var(--text-xs);
+  color: #FFF;
+  background: rgba(0,0,0,0.5);
+  padding: 2px 5px;
+  border: 1px solid rgba(255,255,255,0.3);
+  text-shadow: 0 0 4px currentColor;
+  animation: combo-pop 0.3s ease-out;
+}
+
+.arcade-btn-a .combo-badge { color: var(--brand-action-a); border-color: var(--brand-action-a-glow); }
+.arcade-btn-b .combo-badge { color: var(--brand-action-b); border-color: var(--brand-action-b-glow); }
+
+/* "连锁事件进行中" between buttons */
+.chain-active-label {
+  position: absolute;
+  left: 50%;
+  top: var(--space-2);
+  transform: translateX(-50%);
+  font-family: var(--font-pixel-body);
+  font-size: var(--text-xs);
+  color: var(--rarity-epic);
+  text-shadow: 0 0 6px rgba(255, 159, 67, 0.4);
+  letter-spacing: 1px;
+  animation: epic-glow-pulse 1.2s ease-in-out infinite;
+  white-space: nowrap;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 900px) {
+  #main-content {
+    grid-template-columns: 160px 1fr 200px;
+  }
+
+  .chain-image-frame {
+    width: 60%;
+  }
+
+  .score-new {
+    font-size: var(--text-4xl);
+  }
+}
+
+@media (max-width: 640px) {
+  #game-container {
+    grid-template-rows: 52px 1fr 80px;
+  }
+
+  #main-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  #chain-tracker {
+    flex-direction: row;
+    animation: none;
+  }
+
+  .chain-panel {
+    max-width: 100%;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .chain-counter {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-2);
+  }
+
+  .chain-items {
+    flex-direction: row;
+    padding-left: 0;
+    padding-top: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .chain-items::before {
+    left: 8px;
+    right: 8px;
+    top: 7px;
+    bottom: auto;
+    width: auto;
+    height: 3px;
+  }
+
+  .chain-item::before {
+    left: auto;
+    top: calc(-1 * var(--space-3) + 4px);
+  }
+
+  .chain-image-frame {
+    width: 80%;
+  }
+
+  .score-new {
+    font-size: var(--text-3xl);
+  }
+
+  .arcade-btn {
+    width: 80px;
+    height: 80px;
+  }
+
+  .arcade-btn-label {
+    font-size: 22px;
+  }
+
+  .commentary-line.current {
+    font-size: var(--text-sm);
+  }
+}
+
+    </style>
+</head>
+<body>
+    <div id="game-container">
+
+        <!-- ====== TOP - EPIC EVENT BANNER ====== -->
+        <header id="epic-banner">
+            <span class="state-label">
+                <span class="state-label-dot"></span>
+                状态4: 罕见事件
+            </span>
+
+            <span class="epic-label">史诗事件</span>
+            <span class="epic-divider"></span>
+            <span class="epic-name">门柱·门柱·补射</span>
+            <span class="epic-divider"></span>
+            <span class="epic-subtitle">三重混乱</span>
+
+            <span class="state-timer">02:34</span>
+        </header>
+
+        <!-- ====== MAIN CONTENT ====== -->
+        <div id="main-content">
+
+            <!-- ====== LEFT - CHAIN EVENT TRACKER ====== -->
+            <div id="chain-tracker">
+                <div class="chain-panel">
+                    <div class="chain-counter">连锁 x3</div>
+
+                    <div class="chain-items">
+                        <!-- Item 1: 射门! - completed - orange -->
+                        <div class="chain-item completed">
+                            <span class="chain-icon">&#10022;</span>
+                            <span class="chain-text">射门!</span>
+                            <span class="chain-badge badge-done">完成</span>
+                        </div>
+
+                        <!-- Item 2: 门柱! - completed - yellow -->
+                        <div class="chain-item post-hit">
+                            <span class="chain-icon">&#9678;</span>
+                            <span class="chain-text">门柱!</span>
+                            <span class="chain-badge badge-done-yellow">完成</span>
+                        </div>
+
+                        <!-- Item 3: 补射破门! - GOAL - green -->
+                        <div class="chain-item goal">
+                            <span class="chain-icon">&#9679;</span>
+                            <span class="chain-text">补射破门!</span>
+                            <span class="chain-badge badge-goal">GOAL!</span>
+                        </div>
+                    </div>
+
+                    <div class="chain-chaos-badge">混乱升级!!</div>
+                </div>
+            </div>
+
+            <!-- ====== CENTER - CHAIN EVENT IMAGE ====== -->
+            <div id="center-stage">
+                <div class="chain-image-frame">
+                    <img src="../assets/chain-event-post-bar-deflection.jpg" alt="门柱门柱补射">
+                    <div class="chain-image-rarity">史诗</div>
+                    <div class="chain-image-event-label">GOAL!</div>
+                    <div class="chain-image-slowmo">SLOW-MO</div>
+                </div>
+            </div>
+
+            <!-- ====== RIGHT - SCORE UPDATE + COMMENTARY ====== -->
+            <div id="right-panel">
+
+                <!-- Score update panel -->
+                <div class="score-update-panel">
+                    <div class="score-update-label">比分更新</div>
+                    <div class="score-old">2 : 1</div>
+                    <div class="score-new">3 : 1</div>
+                    <span class="score-plus-one">+1</span>
+                    <div class="score-team-label">蓝电 进球!</div>
+                </div>
+
+                <!-- Commentary panel -->
+                <div class="commentary-panel">
+                    <div class="commentary-label">实时解说</div>
+                    <div class="commentary-lines">
+                        <div class="commentary-line past">一脚怒射!</div>
+                        <div class="commentary-line past">击中门柱!</div>
+                        <div class="commentary-line recent">又弹回来了!</div>
+                        <div class="commentary-line current">补射——破门!!!</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ====== BOTTOM - A/B BUTTONS (reduced opacity) ====== -->
+        <div id="action-buttons">
+            <span class="chain-active-label">连锁事件进行中</span>
+
+            <!-- Button A -->
+            <button class="arcade-btn arcade-btn-a">
+                <div class="arcade-btn-face">
+                    <span class="combo-badge">x7</span>
+                    <span class="arcade-btn-label">A</span>
+                    <span class="arcade-btn-sublabel">冲击</span>
+                    <span class="arcade-btn-key-hint">[D] / [J]</span>
+                </div>
+            </button>
+
+            <!-- Button B -->
+            <button class="arcade-btn arcade-btn-b">
+                <div class="arcade-btn-face">
+                    <span class="combo-badge">x3</span>
+                    <span class="arcade-btn-label">B</span>
+                    <span class="arcade-btn-sublabel">组织</span>
+                    <span class="arcade-btn-key-hint">[K] / [L]</span>
+                </div>
+            </button>
+        </div>
+
+    </div>
+</body>
+</html>

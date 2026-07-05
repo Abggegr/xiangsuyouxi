@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI组件规范 - 像素爆点足球</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../colors_and_type.css">
+  <style>
+    /* === Reset & Base === */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--font-pixel-body);
+      font-size: var(--text-base);
+      line-height: var(--leading-normal);
+      min-height: 100vh;
+      -webkit-font-smoothing: none;
+      -moz-osx-font-smoothing: unset;
+    }
+
+    /* === Page Layout === */
+    .page-header {
+      text-align: center;
+      padding: var(--space-12) var(--space-6) var(--space-8);
+      border-bottom: var(--pixel-border-heavy) solid var(--brand-primary);
+      background: var(--bg-dark);
+    }
+
+    .page-title {
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-3xl);
+      color: var(--brand-primary);
+      text-shadow: 0 0 15px var(--brand-primary-glow);
+      margin-bottom: var(--space-3);
+    }
+
+    .page-subtitle {
+      font-family: var(--font-pixel-body);
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+      gap: var(--space-8);
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: var(--space-8) var(--space-6);
+    }
+
+    @media (max-width: 560px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-4);
+        gap: var(--space-4);
+      }
+    }
+
+    /* === Section Panel === */
+    .section-panel {
+      background: var(--bg-card);
+      border: var(--pixel-border-width) solid var(--border-default);
+      padding: var(--space-6);
+      grid-column: 1 / -1;
+    }
+
+    .section-panel .section-inner {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-6);
+    }
+
+    .section-title {
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-lg);
+      color: var(--brand-primary);
+      margin-bottom: var(--space-6);
+      padding-bottom: var(--space-3);
+      border-bottom: 2px solid var(--border-accent);
+      letter-spacing: 1px;
+    }
+
+    /* === Component Container === */
+    .comp-container {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: var(--space-5);
+    }
+
+    .comp-label {
+      font-family: var(--font-pixel-body);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: var(--space-3);
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .comp-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 80px;
+      position: relative;
+    }
+
+    /* ============================
+       SECTION 1: Scoreboard
+       ============================ */
+    .scoreboard {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+      background: var(--bg-deep);
+      border: var(--pixel-border-width) solid var(--border-strong);
+      padding: var(--space-3) var(--space-5);
+      min-width: 320px;
+      position: relative;
+    }
+
+    .scoreboard::before,
+    .scoreboard::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: var(--pitch-line);
+    }
+
+    .scoreboard::before { left: 0; }
+    .scoreboard::after { right: 0; }
+
+    .sb-team {
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-xs);
+      letter-spacing: 1px;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .sb-team.home { color: var(--brand-primary); }
+    .sb-team.away { color: var(--brand-danger); }
+
+    .sb-score {
+      font-family: var(--font-pixel-score);
+      font-size: var(--score-large);
+      color: var(--text-primary);
+      min-width: 30px;
+      text-align: center;
+    }
+
+    .sb-divider {
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-lg);
+      color: var(--text-secondary);
+    }
+
+    .sb-timer {
+      font-family: var(--font-pixel-score);
+      font-size: var(--text-xl);
+      color: var(--brand-primary);
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-deep);
+      padding: 0 var(--space-2);
+    }
+
+    /* Scoreboard States */
+    .scoreboard.goal-scored .sb-score.home-score {
+      color: var(--rarity-legendary-gold);
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+      animation: score-pop 0.5s ease-out;
+    }
+
+    .scoreboard.late-game .sb-timer {
+      color: var(--state-error);
+      animation: pulse-glow 0.8s ease-in-out infinite;
+      text-shadow: 0 0 10px var(--brand-danger-glow);
+    }
+
+    /* ============================
+       SECTION 2: Arcade Buttons
+       ============================ */
+    .btn-stage {
+      flex-direction: column;
+      gap: var(--space-4);
+      align-items: flex-start;
+    }
+
+    .arcade-btn {
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-3xl);
+      border: none;
+      cursor: pointer;
+      position: relative;
+      image-rendering: pixelated;
+      transition: transform 0.05s;
+      outline: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Button A - Rush / 冲击 */
+    .arcade-btn.btn-a {
+      background: var(--brand-action-a);
+      color: var(--text-inverse);
+      border: var(--pixel-border-heavy) solid #FF8855;
+      border-bottom-width: 6px;
+      border-bottom-color: #CC4411;
+      border-right-width: 5px;
+      border-right-color: #DD5522;
+      text-shadow: 2px 2px 0 #CC4411;
+      box-shadow: inset 0 -4px 0 rgba(0,0,0,0.3), var(--shadow-glow-action-a);
+      width: 100px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arcade-btn.btn-a:hover,
+    .arcade-btn.btn-a.active {
+      transform: translateY(4px);
+      border-bottom-width: 2px;
+      border-bottom-color: #CC4411;
+      box-shadow: inset 0 4px 0 rgba(0,0,0,0.4), 0 0 25px var(--brand-action-a-glow);
+    }
+
+    /* Button B - Organize / 组织 */
+    .arcade-btn.btn-b {
+      background: var(--brand-action-b);
+      color: var(--text-inverse);
+      border: var(--pixel-border-heavy) solid #55FFDD;
+      border-bottom-width: 6px;
+      border-bottom-color: #1AAA88;
+      border-right-width: 5px;
+      border-right-color: #22CCAA;
+      text-shadow: 2px 2px 0 #1AAA88;
+      box-shadow: inset 0 -4px 0 rgba(0,0,0,0.3), var(--shadow-glow-action-b);
+      width: 100px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arcade-btn.btn-b:hover,
+    .arcade-btn.btn-b.active {
+      transform: translateY(4px);
+      border-bottom-width: 2px;
+      border-bottom-color: #1AAA88;
+      box-shadow: inset 0 4px 0 rgba(0,0,0,0.4), 0 0 25px var(--brand-action-b-glow);
+    }
+
+    /* Combo Badge */
+    .combo-badge {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: var(--state-error);
+      color: var(--text-primary);
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-xs);
+      padding: 2px 6px;
+      border: 2px solid var(--text-primary);
+      animation: pulse-glow 0.6s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    /* Skill Label */
+    .skill-label {
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-xs);
+      color: var(--brand-primary);
+      text-shadow: 0 0 8px var(--brand-primary-glow);
+      margin-bottom: var(--space-2);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn-with-extras {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Button pair side by side */
+    .btn-pair {
+      display: flex;
+      gap: var(--space-6);
+      align-items: flex-end;
+    }
+
+    .btn-pair-label {
+      font-family: var(--font-pixel-body);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      text-align: center;
+      margin-top: var(--space-2);
+    }
+
+    /* ============================
+       SECTION 3: Action Bar
+       ============================ */
+    .action-bar-h {
+      width: 100%;
+      height: 20px;
+      background: var(--bg-deep);
+      border: var(--pixel-border-width) solid var(--border-strong);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .action-bar-h .bar-fill {
+      height: 100%;
+      transition: width 0.3s;
+      position: relative;
+    }
+
+    .action-bar-v {
+      width: 20px;
+      height: 200px;
+      background: var(--bg-deep);
+      border: var(--pixel-border-width) solid var(--border-strong);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .action-bar-v .bar-fill {
+      width: 100%;
+      position: absolute;
+      bottom: 0;
+      transition: height 0.3s;
+    }
+
+    .bar-fill.level-0 { background: #333; }
+    .bar-fill.level-25 { background: var(--state-success); }
+    .bar-fill.level-50 { background: var(--state-warning); }
+    .bar-fill.level-75 {
+      background: var(--brand-action-a);
+      box-shadow: 0 0 10px var(--brand-action-a-glow);
+    }
+    .bar-fill.level-100 {
+      background: var(--brand-danger);
+      box-shadow: 0 0 15px var(--brand-danger-glow), inset 0 0 8px rgba(255,255,255,0.2);
+      animation: pulse-glow 0.5s ease-in-out infinite;
+    }
+
+    .bar-label {
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      margin-bottom: var(--space-2);
+    }
+
+    .bar-pct {
+      font-family: var(--font-pixel-body);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      margin-top: var(--space-1);
+    }
+
+    .bar-skill-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-xs);
+      color: var(--rarity-legendary-gold);
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+      z-index: 2;
+      white-space: nowrap;
+    }
+
+    /* Electric edge for 100% */
+    .bar-fill.level-100::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      animation: electric-edge 0.3s steps(2) infinite;
+    }
+
+    @keyframes electric-edge {
+      0%, 100% { border-color: rgba(255, 255, 255, 0.4); }
+      50% { border-color: rgba(255, 255, 255, 0.1); }
+    }
+
+    /* Spark for 75% */
+    .bar-fill.level-75::after {
+      content: '⚡';
+      position: absolute;
+      right: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 10px;
+      animation: pulse-glow 0.4s ease-in-out infinite;
+    }
+
+    .action-bar-orientations {
+      display: flex;
+      gap: var(--space-6);
+      align-items: flex-start;
+    }
+
+    .orientation-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    /* ============================
+       SECTION 4: Event Commentary
+       ============================ */
+    .event-text {
+      font-family: var(--font-pixel-title);
+      padding: var(--space-2) var(--space-3);
+      margin-bottom: var(--space-2);
+      position: relative;
+    }
+
+    .event-text.common {
+      font-size: var(--text-xs);
+      color: var(--rarity-common);
+      border-left: 2px solid var(--rarity-common);
+    }
+
+    .event-text.uncommon {
+      font-size: var(--text-sm);
+      color: var(--rarity-uncommon);
+      border-left: 2px solid var(--rarity-uncommon);
+      text-shadow: 0 0 6px rgba(84, 160, 255, 0.3);
+    }
+
+    .event-text.rare {
+      font-size: var(--text-lg);
+      color: var(--rarity-rare);
+      border-left: 3px solid var(--rarity-rare);
+      text-shadow: 0 0 10px rgba(165, 94, 234, 0.5);
+    }
+
+    .event-text.epic {
+      font-size: var(--text-xl);
+      color: var(--rarity-epic);
+      border-left: 4px solid var(--rarity-epic);
+      text-shadow: 0 0 12px rgba(255, 159, 67, 0.5);
+      box-shadow: inset 0 0 15px rgba(255, 159, 67, 0.1);
+    }
+
+    .event-text.legendary {
+      font-size: var(--text-2xl);
+      color: var(--rarity-legendary-gold);
+      border-left: 4px solid var(--rarity-legendary-gold);
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+      box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.15);
+      animation: legendary-border 1.5s ease-in-out infinite;
+    }
+
+    @keyframes legendary-border {
+      0%, 100% { box-shadow: inset 0 0 20px rgba(255, 215, 0, 0.15), 0 0 10px rgba(255, 215, 0, 0.2); }
+      50% { box-shadow: inset 0 0 30px rgba(255, 215, 0, 0.3), 0 0 20px rgba(255, 215, 0, 0.4); }
+    }
+
+    .event-badge {
+      display: inline-block;
+      font-family: var(--font-pixel-title);
+      font-size: 8px;
+      padding: 1px 4px;
+      margin-left: var(--space-2);
+      vertical-align: middle;
+      border: 1px solid;
+    }
+
+    .event-badge.epic-badge {
+      color: var(--rarity-epic);
+      border-color: var(--rarity-epic);
+    }
+
+    .event-badge.legendary-badge {
+      color: var(--rarity-legendary-gold);
+      border-color: var(--rarity-legendary-gold);
+    }
+
+    /* Event Feed Stack */
+    .event-feed {
+      background: var(--bg-deep);
+      border: var(--pixel-border-width) solid var(--border-subtle);
+      padding: var(--space-3);
+      max-height: 160px;
+      overflow: hidden;
+    }
+
+    .event-feed .feed-item {
+      padding: var(--space-1) 0;
+      transition: opacity 0.3s;
+    }
+
+    .event-feed .feed-item:nth-child(1) {
+      opacity: 1;
+    }
+    .event-feed .feed-item:nth-child(2) {
+      opacity: 0.6;
+    }
+    .event-feed .feed-item:nth-child(3) {
+      opacity: 0.3;
+    }
+
+    /* ============================
+       SECTION 5: Rarity Badges
+       ============================ */
+    .rarity-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-xs);
+      padding: var(--space-2) var(--space-3);
+      border: 2px solid;
+      background: var(--bg-deep);
+    }
+
+    .rarity-badge .dot {
+      width: 8px;
+      height: 8px;
+      background: currentColor;
+    }
+
+    .rarity-badge.common-badge {
+      color: var(--rarity-common);
+      border-color: var(--rarity-common);
+    }
+
+    .rarity-badge.uncommon-badge {
+      color: var(--rarity-uncommon);
+      border-color: var(--rarity-uncommon);
+    }
+
+    .rarity-badge.rare-badge {
+      color: var(--rarity-rare);
+      border-color: var(--rarity-rare);
+      box-shadow: 0 0 8px rgba(165, 94, 234, 0.3);
+    }
+
+    .rarity-badge.epic-badge {
+      color: var(--rarity-epic);
+      border-color: var(--rarity-epic);
+      box-shadow: 0 0 12px rgba(255, 159, 67, 0.4);
+    }
+
+    .rarity-badge.legendary-badge {
+      color: var(--rarity-legendary-gold);
+      border-color: var(--rarity-legendary-gold);
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+      animation: pulse-glow 1s ease-in-out infinite;
+    }
+
+    /* ============================
+       SECTION 6: Feedback Levels
+       ============================ */
+    .feedback-panel {
+      background: var(--bg-deep);
+      border: var(--pixel-border-width) solid var(--border-subtle);
+      padding: var(--space-4);
+      position: relative;
+      overflow: hidden;
+      min-height: 100px;
+    }
+
+    .feedback-panel .fx-label {
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      margin-bottom: var(--space-3);
+    }
+
+    .feedback-panel .fx-demo {
+      font-family: var(--font-pixel-body);
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+    }
+
+    .feedback-panel .fx-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+    }
+
+    /* Level indicators */
+    .fx-level-indicator {
+      position: absolute;
+      top: var(--space-2);
+      right: var(--space-2);
+      font-family: var(--font-pixel-title);
+      font-size: 8px;
+      padding: 1px 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+    }
+
+    .fb-l1 .fx-visual {
+      gap: var(--space-2);
+    }
+
+    .fb-l1 .mini-spark {
+      width: 6px;
+      height: 6px;
+      background: var(--brand-primary);
+      box-shadow: 0 0 6px var(--brand-primary-glow);
+    }
+
+    .fb-l1 .mini-btn-press {
+      width: 24px;
+      height: 24px;
+      background: var(--brand-action-a);
+      border: 2px solid #FF8855;
+      border-bottom-width: 4px;
+      border-bottom-color: #CC4411;
+      transform: translateY(2px);
+    }
+
+    .fb-l1 .mini-text {
+      font-family: var(--font-pixel-body);
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    .fb-l2 .fx-visual .trajectory-line {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(to right, var(--brand-primary), transparent);
+      position: relative;
+    }
+
+    .fb-l2 .fx-visual .trajectory-line::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: -2px;
+      width: 6px;
+      height: 6px;
+      background: var(--brand-primary);
+    }
+
+    .fb-l2 .fx-visual .subtitle-mock {
+      font-family: var(--font-pixel-title);
+      font-size: 10px;
+      color: var(--brand-primary-light);
+      margin-left: var(--space-3);
+    }
+
+    .fb-l3 .fx-visual .slowmo-border {
+      border: 2px dashed var(--rarity-rare);
+      padding: var(--space-2) var(--space-3);
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-sm);
+      color: var(--rarity-rare);
+      text-shadow: 0 0 8px rgba(165, 94, 234, 0.5);
+    }
+
+    .fb-l4 {
+      border-color: var(--rarity-epic);
+    }
+
+    .fb-l4 .fx-visual {
+      animation: pixel-shake 0.4s linear infinite;
+    }
+
+    .fb-l4 .fx-visual .large-text {
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-xl);
+      color: var(--rarity-epic);
+      text-shadow: 0 0 15px rgba(255, 159, 67, 0.6);
+    }
+
+    .fb-l4 .fx-visual .particle-burst {
+      position: relative;
+    }
+
+    .fb-l4 .fx-visual .particle-burst::before,
+    .fb-l4 .fx-visual .particle-burst::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--rarity-epic);
+      box-shadow: 0 0 6px var(--rarity-epic);
+    }
+
+    .fb-l4 .fx-visual .particle-burst::before {
+      top: -8px;
+      left: 50%;
+    }
+
+    .fb-l4 .fx-visual .particle-burst::after {
+      bottom: -8px;
+      right: 10%;
+    }
+
+    .fb-l5 {
+      border-color: var(--rarity-legendary-gold);
+      position: relative;
+    }
+
+    .fb-l5 .flash-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 215, 0, 0.15);
+      animation: pulse-glow 0.3s ease-in-out 3;
+      pointer-events: none;
+    }
+
+    .fb-l5 .fx-visual .massive-text {
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-2xl);
+      color: var(--rarity-legendary-gold);
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 107, 107, 0.4);
+      animation: score-pop 0.6s ease-out;
+    }
+
+    .fb-l5 .fx-visual .celebration-sub {
+      font-family: var(--font-pixel-body);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      margin-top: var(--space-1);
+    }
+
+    /* ============================
+       SECTION 7: Color System
+       ============================ */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: var(--space-3);
+    }
+
+    .color-swatch-group {
+      margin-bottom: var(--space-5);
+    }
+
+    .color-group-title {
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      margin-bottom: var(--space-3);
+      padding-bottom: var(--space-1);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .color-swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .color-swatch .swatch-rect {
+      width: 60px;
+      height: 40px;
+      border: 1px solid var(--border-default);
+      image-rendering: pixelated;
+    }
+
+    .color-swatch .swatch-hex {
+      font-family: var(--font-pixel-body);
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+
+    .color-swatch .swatch-name {
+      font-family: var(--font-pixel-body);
+      font-size: 8px;
+      color: var(--text-secondary);
+    }
+
+    /* ============================
+       Misc Helpers
+       ============================ */
+    .state-row {
+      display: flex;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .spacer-lg { margin-top: var(--space-6); }
+  </style>
+</head>
+<body>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <h1 class="page-title">UI 组件规范</h1>
+    <p class="page-subtitle">Pixel Chaos Football / 像素爆点足球 - Design System Reference</p>
+  </header>
+
+  <!-- Main Grid -->
+  <div class="page-grid">
+
+    <!-- ============================
+         SECTION 1: Scoreboard
+         ============================ -->
+    <section class="section-panel">
+      <h2 class="section-title">// 01 像素电子记分牌 Scoreboard</h2>
+      <div class="section-inner">
+
+        <!-- Default State -->
+        <div class="comp-container">
+          <div class="comp-label">Default / 默认状态</div>
+          <div class="comp-stage">
+            <div class="scoreboard">
+              <span class="sb-timer">03:00</span>
+              <span class="sb-team home">HOME</span>
+              <span class="sb-score home-score">0</span>
+              <span class="sb-divider">-</span>
+              <span class="sb-score away-score">0</span>
+              <span class="sb-team away">AWAY</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Goal Scored State -->
+        <div class="comp-container">
+          <div class="comp-label">Goal Scored / 进球得分 (Pop Animation)</div>
+          <div class="comp-stage">
+            <div class="scoreboard goal-scored">
+              <span class="sb-timer">03:00</span>
+              <span class="sb-team home">HOME</span>
+              <span class="sb-score home-score" style="animation: score-pop 0.5s ease-out;">1</span>
+              <span class="sb-divider">-</span>
+              <span class="sb-score away-score">0</span>
+              <span class="sb-team away">AWAY</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Late Game State -->
+        <div class="comp-container">
+          <div class="comp-label">Late Game / 比赛末段 (Red Pulsing Timer)</div>
+          <div class="comp-stage">
+            <div class="scoreboard late-game">
+              <span class="sb-timer">00:24</span>
+              <span class="sb-team home">HOME</span>
+              <span class="sb-score home-score">2</span>
+              <span class="sb-divider">-</span>
+              <span class="sb-score away-score">3</span>
+              <span class="sb-team away">AWAY</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================
+         SECTION 2: Arcade Buttons
+         ============================ -->
+    <section class="section-panel">
+      <h2 class="section-title">// 02 A/B 街机按钮 Arcade Buttons</h2>
+      <div class="section-inner">
+
+        <!-- Button A States -->
+        <div class="comp-container">
+          <div class="comp-label">Button A - 冲击 / Rush (4 States)</div>
+          <div class="comp-stage btn-stage">
+            <div class="btn-with-extras">
+              <div class="skill-label">强压进攻</div>
+              <div style="position:relative;">
+                <button class="arcade-btn btn-a" type="button">A</button>
+                <span class="combo-badge">x12</span>
+              </div>
+              <span class="btn-pair-label">+Skill +Combo</span>
+            </div>
+            <div class="btn-with-extras">
+              <div style="position:relative;">
+                <button class="arcade-btn btn-a" type="button">A</button>
+                <span class="combo-badge">x12</span>
+              </div>
+              <span class="btn-pair-label">+Combo</span>
+            </div>
+            <div class="btn-with-extras">
+              <button class="arcade-btn btn-a active" type="button">A</button>
+              <span class="btn-pair-label">Hover/Active</span>
+            </div>
+            <div class="btn-with-extras">
+              <button class="arcade-btn btn-a" type="button">A</button>
+              <span class="btn-pair-label">Normal</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Button B States -->
+        <div class="comp-container">
+          <div class="comp-label">Button B - 组织 / Organize (4 States)</div>
+          <div class="comp-stage btn-stage">
+            <div class="btn-with-extras">
+              <div class="skill-label">稳定组织</div>
+              <div style="position:relative;">
+                <button class="arcade-btn btn-b" type="button">B</button>
+                <span class="combo-badge">x5</span>
+              </div>
+              <span class="btn-pair-label">+Skill +Combo</span>
+            </div>
+            <div class="btn-with-extras">
+              <div style="position:relative;">
+                <button class="arcade-btn btn-b" type="button">B</button>
+                <span class="combo-badge">x5</span>
+              </div>
+              <span class="btn-pair-label">+Combo</span>
+            </div>
+            <div class="btn-with-extras">
+              <button class="arcade-btn btn-b active" type="button">B</button>
+              <span class="btn-pair-label">Hover/Active</span>
+            </div>
+            <div class="btn-with-extras">
+              <button class="arcade-btn btn-b" type="button">B</button>
+              <span class="btn-pair-label">Normal</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side by Side Comparison -->
+        <div class="comp-container">
+          <div class="comp-label">Side-by-Side / 双按钮并列 (Scale Reference)</div>
+          <div class="comp-stage">
+            <div class="btn-pair">
+              <div>
+                <button class="arcade-btn btn-a" type="button">A</button>
+                <div class="btn-pair-label">A 冲击</div>
+              </div>
+              <div>
+                <button class="arcade-btn btn-b" type="button">B</button>
+                <div class="btn-pair-label">B 组织</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================
+         SECTION 3: Action Bar
+         ============================ -->
+    <section class="section-panel">
+      <h2 class="section-title">// 03 行动条 Action Bar</h2>
+      <div class="section-inner">
+
+        <!-- Horizontal Orientations -->
+        <div class="comp-container">
+          <div class="comp-label">Horizontal / 横向 (Mobile Layout)</div>
+          <div style="display:flex;flex-direction:column;gap:var(--space-4);">
+            <div>
+              <div class="bar-label">0% - Empty</div>
+              <div class="action-bar-h"><div class="bar-fill level-0" style="width:0%"></div></div>
+              <div class="bar-pct">空条 / 灰色填充</div>
+            </div>
+            <div>
+              <div class="bar-label">25% - Green</div>
+              <div class="action-bar-h"><div class="bar-fill level-25" style="width:25%"></div></div>
+              <div class="bar-pct">基础充能</div>
+            </div>
+            <div>
+              <div class="bar-label">50% - Yellow</div>
+              <div class="action-bar-h"><div class="bar-fill level-50" style="width:50%"></div></div>
+              <div class="bar-pct">半满 / 警告色</div>
+            </div>
+            <div>
+              <div class="bar-label">75% - Orange + Spark</div>
+              <div class="action-bar-h"><div class="bar-fill level-75" style="width:75%"></div></div>
+              <div class="bar-pct">高能 + 火花特效 + 发光</div>
+            </div>
+            <div>
+              <div class="bar-label">100% - Red + Electric</div>
+              <div class="action-bar-h"><div class="bar-fill level-100" style="width:100%"><span class="bar-skill-text">蓄满!</span></div></div>
+              <div class="bar-pct">满能量 + 电弧边缘 + 脉冲发光</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vertical Orientations -->
+        <div class="comp-container">
+          <div class="comp-label">Vertical / 纵向 (Side Panel Layout)</div>
+          <div class="action-bar-orientations">
+            <div class="orientation-group">
+              <div class="bar-label">0%</div>
+              <div class="action-bar-v"><div class="bar-fill level-0" style="height:0%"></div></div>
+            </div>
+            <div class="orientation-group">
+              <div class="bar-label">25%</div>
+              <div class="action-bar-v"><div class="bar-fill level-25" style="height:25%"></div></div>
+            </div>
+            <div class="orientation-group">
+              <div class="bar-label">50%</div>
+              <div class="action-bar-v"><div class="bar-fill level-50" style="height:50%"></div></div>
+            </div>
+            <div class="orientation-group">
+              <div class="bar-label">75%</div>
+              <div class="action-bar-v"><div class="bar-fill level-75" style="height:75%"></div></div>
+            </div>
+            <div class="orientation-group">
+              <div class="bar-label">100%</div>
+              <div class="action-bar-v"><div class="bar-fill level-100" style="height:100%"><span class="bar-skill-text" style="left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);">蓄满!</span></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================
+         SECTION 4: Event Commentary
+         ============================ -->
+    <section class="section-panel">
+      <h2 class="section-title">// 04 事件播报 Event Commentary</h2>
+      <div class="section-inner">
+
+        <!-- Rarity Levels -->
+        <div class="comp-container">
+          <div class="comp-label">Rarity Levels / 稀有度等级</div>
+          <div style="background:var(--bg-deep);padding:var(--space-3);">
+            <div class="event-text common">精准短传</div>
+            <div class="event-text uncommon">手术刀直塞</div>
+            <div class="event-text rare">穿裆过人</div>
+            <div class="event-text epic">门柱&middot;门柱&middot;补射 <span class="event-badge epic-badge">史诗</span></div>
+            <div class="event-text legendary">补时绝杀 <span class="event-badge legendary-badge">传奇</span></div>
+          </div>
+        </div>
+
+        <!-- Event Feed Stack -->
+        <div class="comp-container">
+          <div class="comp-label">Event Feed / 事件流 (Stacked, Top Highlighted)</div>
+          <div class="event-feed">
+            <div class="feed-item">
+              <div class="event-text epic" style="margin-bottom:0;">门柱&middot;门柱&middot;补射 <span class="event-badge epic-badge">史诗</span></div>
+            </div>
+            <div class="feed-item">
+              <div class="event-text uncommon" style="margin-bottom:0;font-size:var(--text-xs);">手术刀直塞</div>
+            </div>
+            <div class="feed-item">
+              <div class="event-text common" style="margin-bottom:0;font-size:var(--text-xs);">精准短传</div>
+            </div>
+          </div>
+          <div class="bar-pct" style="margin-top:var(--space-2);">最新事件高亮 / 旧事件逐渐淡出</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================
+         SECTION 5: Rarity Badges
+         ============================ -->
+    <section class="section-panel">
+      <h2 class="section-title">// 05 稀有度标签 Rarity Badges</h2>
+      <div class="section-inner">
+
+        <div class="comp-container">
+          <div class="comp-label">All Rarity Levels / 全部稀有度</div>
+          <div class="comp-stage" style="gap:var(--space-4);flex-wrap:wrap;">
+            <span class="rarity-badge common-badge"><span class="dot"></span>普通</span>
+            <span class="rarity-badge uncommon-badge"><span class="dot"></span>优秀</span>
+            <span class="rarity-badge rare-badge"><span class="dot"></span>稀有</span>
+            <span class="rarity-badge epic-badge"><span class="dot"></span>史诗</span>
+            <span class="rarity-badge legendary-badge"><span class="dot"></span>传奇</span>
+          </div>
+        </div>
+
+        <div class="comp-container">
+          <div class="comp-label">Badge Anatomy / 标签结构</div>
+          <div class="comp-stage" style="flex-direction:column;align-items:flex-start;gap:var(--space-2);">
+            <div class="bar-pct">结构: [Color Indicator Dot] [Rarity Name]</div>
+            <div class="bar-pct">边框: 2px solid with rarity color</div>
+            <div class="bar-pct">发光: Rare+ has box-shadow glow</div>
+            <div class="bar-pct">动画: Legendary has pulsing glow animation</div>
+            <div class="bar-pct">字体: Press Start 2P @ 10px</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================
+         SECTION 6: Feedback Levels
+         ============================ -->
+    <section class="section-panel">
+      <h2 class="section-title">// 06 反馈分级 Feedback Levels</h2>
+      <div class="section-inner">
+
+        <!-- Level 1 -->
+        <div class="comp-container">
+          <div class="comp-label">Level 1 / 点击反馈</div>
+          <div class="feedback-panel fb-l1">
+            <span class="fx-level-indicator">LV.1</span>
+            <div class="fx-label">Click Feedback / 点击反馈</div>
+            <div class="fx-visual">
+              <div class="mini-spark"></div>
+              <div class="mini-btn-press"></div>
+              <div class="mini-text">+1</div>
+            </div>
+            <div class="fx-demo" style="margin-top:var(--space-2);">按钮压缩 / 轻微火花 / 行动条跳动 / 小音效</div>
+          </div>
+        </div>
+
+        <!-- Level 2 -->
+        <div class="comp-container">
+          <div class="comp-label">Level 2 / 普通动作</div>
+          <div class="feedback-panel fb-l2">
+            <span class="fx-level-indicator">LV.2</span>
+            <div class="fx-label">Normal Action / 普通动作</div>
+            <div class="fx-visual">
+              <div class="trajectory-line"></div>
+              <div class="subtitle-mock">精准短传</div>
+            </div>
+            <div class="fx-demo" style="margin-top:var(--space-2);">小字幕 / 轨迹线 / 轻微镜头跟随 / 简短音效</div>
+          </div>
+        </div>
+
+        <!-- Level 3 -->
+        <div class="comp-container">
+          <div class="comp-label">Level 3 / 关键机会</div>
+          <div class="feedback-panel fb-l3">
+            <span class="fx-level-indicator">LV.3</span>
+            <div class="fx-label">Key Opportunity / 关键机会</div>
+            <div class="fx-visual">
+              <div class="slowmo-border">穿裆过人</div>
+            </div>
+            <div class="fx-demo" style="margin-top:var(--space-2);">局部放大 / 短暂停顿 / 技能名 / 更强音效 / 轻微慢动作</div>
+          </div>
+        </div>
+
+        <!-- Level 4 -->
+        <div class="comp-container">
+          <div class="comp-label">Level 4 / 高光事件</div>
+          <div class="feedback-panel fb-l4">
+            <span class="fx-level-indicator">LV.4</span>
+            <div class="fx-label">Highlight / 高光事件</div>
+            <div class="fx-visual">
+              <div class="particle-burst">
+                <div class="large-text">门线解围</div>
+              </div>
+            </div>
+            <div class="fx-demo" style="margin-top:var(--space-2);">特写 / 定格 / 大字 / 强粒子 / 屏幕震动 / 观众声增强</div>
+          </div>
+        </div>
+
+        <!-- Level 5 -->
+        <div class="comp-container">
+          <div class="comp-label">Level 5 / 进球&middot;绝杀</div>
+          <div class="feedback-panel fb-l5">
+            <span class="fx-level-indicator">LV.5</span>
+            <div class="flash-overlay"></div>
+            <div class="fx-label">Goal / Winner / 进球&middot;绝杀</div>
+            <div class="fx-visual">
+              <div>
+                <div class="massive-text">GOAL!</div>
+                <div class="celebration-sub">补时绝杀 - 传奇</div>
+              </div>
+            </div>
+            <div class="fx-demo" style="margin-top:var(--space-2);">全屏冲击 / 比分重击 / 球员庆祝 / 回放 / 稀有标签 / 高光记录</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================
+         SECTION 7: Color System
+         ============================ -->
+    <section class="section-panel">
+      <h2 class="section-title">// 07 配色系统 Color System</h2>
+
+      <!-- Brand Colors -->
+      <div class="color-swatch-group">
+        <div class="color-group-title">Brand Colors / 品牌色</div>
+        <div class="color-grid">
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--brand-primary);"></div>
+            <span class="swatch-hex">#00D4FF</span>
+            <span class="swatch-name">Primary</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--brand-primary-dark);"></div>
+            <span class="swatch-hex">#00A8CC</span>
+            <span class="swatch-name">Primary Dark</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--brand-primary-light);"></div>
+            <span class="swatch-hex">#66E5FF</span>
+            <span class="swatch-name">Primary Light</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--brand-danger);"></div>
+            <span class="swatch-hex">#FF3333</span>
+            <span class="swatch-name">Danger</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--brand-danger-dark);"></div>
+            <span class="swatch-hex">#CC1A1A</span>
+            <span class="swatch-name">Danger Dark</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--brand-danger-light);"></div>
+            <span class="swatch-hex">#FF6666</span>
+            <span class="swatch-name">Danger Light</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--brand-action-a);"></div>
+            <span class="swatch-hex">#FF6B2B</span>
+            <span class="swatch-name">Action A</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--brand-action-a-dark);"></div>
+            <span class="swatch-hex">#CC5520</span>
+            <span class="swatch-name">Action A Dark</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--brand-action-b);"></div>
+            <span class="swatch-hex">#2BFFD4</span>
+            <span class="swatch-name">Action B</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--brand-action-b-dark);"></div>
+            <span class="swatch-hex">#20CCA8</span>
+            <span class="swatch-name">Action B Dark</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pitch Colors -->
+      <div class="color-swatch-group">
+        <div class="color-group-title">Pitch Colors / 球场色</div>
+        <div class="color-grid">
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--pitch-dark-green);"></div>
+            <span class="swatch-hex">#1A5C2A</span>
+            <span class="swatch-name">Pitch Dark</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--pitch-green);"></div>
+            <span class="swatch-hex">#2D8B3E</span>
+            <span class="swatch-name">Pitch Green</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--pitch-light-green);"></div>
+            <span class="swatch-hex">#4CAF50</span>
+            <span class="swatch-name">Pitch Light</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--pitch-line);"></div>
+            <span class="swatch-hex">#E8E0C8</span>
+            <span class="swatch-name">Pitch Line</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Background Tokens -->
+      <div class="color-swatch-group">
+        <div class="color-group-title">Background Tokens / 背景色阶</div>
+        <div class="color-grid">
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--bg-deep);"></div>
+            <span class="swatch-hex">#0A0E17</span>
+            <span class="swatch-name">Deep</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--bg-dark);"></div>
+            <span class="swatch-hex">#111827</span>
+            <span class="swatch-name">Dark</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--bg-surface);"></div>
+            <span class="swatch-hex">#1A2234</span>
+            <span class="swatch-name">Surface</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--bg-elevated);"></div>
+            <span class="swatch-hex">#243044</span>
+            <span class="swatch-name">Elevated</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--bg-card);"></div>
+            <span class="swatch-hex">#1E293B</span>
+            <span class="swatch-name">Card</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rarity Colors -->
+      <div class="color-swatch-group">
+        <div class="color-group-title">Rarity Colors / 稀有度色</div>
+        <div class="color-grid">
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--rarity-common);"></div>
+            <span class="swatch-hex">#C8D6E5</span>
+            <span class="swatch-name">Common</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--rarity-uncommon);"></div>
+            <span class="swatch-hex">#54A0FF</span>
+            <span class="swatch-name">Uncommon</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--rarity-rare);"></div>
+            <span class="swatch-hex">#A55EEA</span>
+            <span class="swatch-name">Rare</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--rarity-epic);"></div>
+            <span class="swatch-hex">#FF9F43</span>
+            <span class="swatch-name">Epic</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--rarity-legendary);"></div>
+            <span class="swatch-hex">#FF6B6B</span>
+            <span class="swatch-name">Legendary</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--rarity-legendary-gold);"></div>
+            <span class="swatch-hex">#FFD700</span>
+            <span class="swatch-name">Legendary Gold</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- State Colors -->
+      <div class="color-swatch-group">
+        <div class="color-group-title">State Colors / 状态色</div>
+        <div class="color-grid">
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--state-success);"></div>
+            <span class="swatch-hex">#2ED573</span>
+            <span class="swatch-name">Success</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--state-warning);"></div>
+            <span class="swatch-hex">#FFA502</span>
+            <span class="swatch-name">Warning</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--state-error);"></div>
+            <span class="swatch-hex">#FF4757</span>
+            <span class="swatch-name">Error</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--state-info);"></div>
+            <span class="swatch-hex">#54A0FF</span>
+            <span class="swatch-name">Info</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text Colors -->
+      <div class="color-swatch-group">
+        <div class="color-group-title">Text Colors / 文字色</div>
+        <div class="color-grid">
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--text-primary);"></div>
+            <span class="swatch-hex">#F0F4F8</span>
+            <span class="swatch-name">Primary</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--text-secondary);"></div>
+            <span class="swatch-hex">#94A3B8</span>
+            <span class="swatch-name">Secondary</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--text-muted);"></div>
+            <span class="swatch-hex">#64748B</span>
+            <span class="swatch-name">Muted</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--text-inverse);"></div>
+            <span class="swatch-hex">#0A0E17</span>
+            <span class="swatch-name">Inverse</span>
+          </div>
+          <div class="color-swatch">
+            <div class="swatch-rect" style="background:var(--text-accent);"></div>
+            <span class="swatch-hex">#00D4FF</span>
+            <span class="swatch-name">Accent</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </div><!-- /page-grid -->
+
+</body>
+</html>

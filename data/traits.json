@@ -1,0 +1,51 @@
+{
+  "traits": [
+    { "id": "trait_lone_wolf", "name": "独狼", "description": "更爱自己打门", "modifiers": [
+      { "target": "action_weight", "actionId": "shot", "value": 1.3 },
+      { "target": "action_weight", "actionId": "dribble", "value": 1.2 },
+      { "target": "action_weight", "actionId": "short_pass", "value": 0.8 }
+    ]},
+    { "id": "trait_scalpel", "name": "手术刀", "description": "直塞成功率提升", "modifiers": [
+      { "target": "action_weight", "actionId": "through_ball", "value": 1.3 },
+      { "target": "success_rate", "actionId": "through_ball", "value": 1.2 }
+    ]},
+    { "id": "trait_magician", "name": "魔术师", "description": "盘带事件更华丽", "modifiers": [
+      { "target": "action_weight", "actionId": "dribble", "value": 1.25 },
+      { "target": "rare_chance", "value": 1.15 }
+    ]},
+    { "id": "trait_cannon", "name": "重炮手", "description": "远射威胁更高", "modifiers": [
+      { "target": "action_weight", "actionId": "long_shot", "value": 1.4 },
+      { "target": "success_rate", "actionId": "long_shot", "value": 1.15 }
+    ]},
+    { "id": "trait_wall", "name": "门神", "description": "扑救更强", "modifiers": [
+      { "target": "success_rate", "actionId": "keeper_save", "value": 1.25 }
+    ]},
+    { "id": "trait_iron", "name": "铁闸", "description": "封堵更稳", "modifiers": [
+      { "target": "success_rate", "actionId": "block", "value": 1.2 },
+      { "target": "action_weight", "actionId": "block", "value": 1.2 }
+    ]},
+    { "id": "trait_reckless", "name": "冒失鬼", "description": "犯规率略高", "modifiers": [
+      { "target": "risk", "value": 1.3 },
+      { "target": "action_weight", "actionId": "tackle", "value": 1.2 }
+    ]},
+    { "id": "trait_butterfingers", "name": "黄油手", "description": "扑救脱手概率更高", "modifiers": [
+      { "target": "risk", "actionId": "keeper_save", "value": 1.4 }
+    ]},
+    { "id": "trait_clutch", "name": "大心脏", "description": "关键时刻表现提升", "modifiers": [
+      { "target": "success_rate", "value": 1.1 },
+      { "target": "rare_chance", "value": 1.2 }
+    ]},
+    { "id": "trait_glass", "name": "玻璃人", "description": "受伤风险略高（首版仅影响表现波动）", "modifiers": [
+      { "target": "success_rate", "value": 0.92 },
+      { "target": "risk", "value": 1.15 }
+    ]},
+    { "id": "trait_speedster", "name": "快马", "description": "突破和反击更强", "modifiers": [
+      { "target": "action_weight", "actionId": "breakthrough", "value": 1.3 },
+      { "target": "success_rate", "actionId": "breakthrough", "value": 1.15 }
+    ]},
+    { "id": "trait_cool_finisher", "name": "冷静终结者", "description": "射门成功率提升", "modifiers": [
+      { "target": "success_rate", "actionId": "shot", "value": 1.25 },
+      { "target": "success_rate", "actionId": "header", "value": 1.15 }
+    ]}
+  ]
+}

@@ -1,0 +1,518 @@
+{
+  "data": [
+    {
+      "id": "page-start-screen",
+      "title": "开始页",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 0,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/start-screen.html",
+        "interactions": [
+          {
+            "domId": "btn-start-match",
+            "targetPageId": "page-match-main",
+            "transitionLabel": "开始比赛"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-match-main",
+      "title": "比赛主界面",
+      "type": "page",
+      "version": 3,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 573,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/match-main.html",
+        "interactions": [
+          {
+            "domId": "match-end-trigger",
+            "targetPageId": "page-settlement",
+            "transitionLabel": "比赛结束"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-match-state-1-calm",
+      "title": "状态1: 平时比赛",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 0,
+        "y": 856,
+        "group": 1
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/match-state-1-calm.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "page-match-state-2-event",
+      "title": "状态2: 事件触发",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 573,
+        "y": 856,
+        "group": 1
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/match-state-2-event.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "page-match-state-3-closeup",
+      "title": "状态3: 特写画面",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 1146,
+        "y": 856,
+        "group": 1
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/match-state-3-closeup.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "page-match-state-4-rare",
+      "title": "状态4: 罕见事件",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 1719,
+        "y": 856,
+        "group": 1
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/match-state-4-rare.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "page-match-state-5-legendary",
+      "title": "状态5: 传奇时刻",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 2292,
+        "y": 856,
+        "group": 1
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/match-state-5-legendary.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "page-settlement",
+      "title": "结算页",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 0,
+        "y": 337,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/settlement.html",
+        "interactions": [
+          {
+            "domId": "btn-play-again",
+            "targetPageId": "page-match-main",
+            "transitionLabel": "再来一局"
+          },
+          {
+            "domId": "btn-back-to-start",
+            "targetPageId": "page-start-screen",
+            "hideEdge": true,
+            "transitionLabel": "返回首页"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page-ui-components",
+      "title": "UI 组件规范",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 2865,
+        "y": 856,
+        "group": 2
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/ui-components.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "image-001",
+      "title": "开始页主视觉",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 0,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/hero-pixel-football.jpg"
+      }
+    },
+    {
+      "id": "image-002",
+      "title": "高光时刻卡",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 620,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/highlight-card.jpg"
+      }
+    },
+    {
+      "id": "image-003",
+      "title": "球员奔跑精灵",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 1240,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/player-home-running.jpg"
+      }
+    },
+    {
+      "id": "image-004",
+      "title": "倒钩射门特写",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 1860,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/closeup-bicycle-kick.jpg"
+      }
+    },
+    {
+      "id": "image-005",
+      "title": "连锁事件：门柱折射乌龙",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 2480,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/chain-event-post-bar-deflection.jpg"
+      }
+    },
+    {
+      "id": "image-006",
+      "title": "史诗扑救特写",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 3100,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/closeup-epic-save.jpg"
+      }
+    },
+    {
+      "id": "image-007",
+      "title": "行动条蓄满爆裂",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 3720,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/action-bar-burst.jpg"
+      }
+    },
+    {
+      "id": "image-008",
+      "title": "平静比赛画面",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 4340,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/pitch-calm-gameplay.jpg"
+      }
+    },
+    {
+      "id": "image-009",
+      "title": "进球庆祝",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 4960,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/event-goal-celebration.jpg"
+      }
+    },
+    {
+      "id": "image-010",
+      "title": "传奇时刻-绝平",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 5580,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/event-legendary-moment.jpg"
+      }
+    },
+    {
+      "id": "image-011",
+      "title": "射飞失误",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 6200,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/event-fail-shot-wide.jpg"
+      }
+    },
+    {
+      "id": "image-012",
+      "title": "【关键】穿裆过人",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 6820,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/highlight-nutmeg-through.jpg"
+      }
+    },
+    {
+      "id": "image-013",
+      "title": "【关键】外脚背直塞",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 7440,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/highlight-outside-foot-pass.jpg"
+      }
+    },
+    {
+      "id": "image-014",
+      "title": "【关键】单刀赴会",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 8060,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/highlight-one-on-one.jpg"
+      }
+    },
+    {
+      "id": "image-015",
+      "title": "【关键】连续二过一",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 8680,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/highlight-one-two-pass.jpg"
+      }
+    },
+    {
+      "id": "image-016",
+      "title": "【史诗】门线解围",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 9300,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/rare-goal-line-clearance.jpg"
+      }
+    },
+    {
+      "id": "image-017",
+      "title": "【史诗】中柱弹入",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 9920,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/rare-post-rebound-goal.jpg"
+      }
+    },
+    {
+      "id": "image-018",
+      "title": "【史诗】连续扑救",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 10540,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/rare-triple-save.jpg"
+      }
+    },
+    {
+      "id": "image-019",
+      "title": "【史诗】中圈吊射",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 11160,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/rare-halfway-lob.jpg"
+      }
+    },
+    {
+      "id": "image-020",
+      "title": "【史诗】门将脱手",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 11780,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/rare-gk-fumble.jpg"
+      }
+    },
+    {
+      "id": "image-021",
+      "title": "【传奇】补时绝杀",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 12400,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/legendary-stoppage-winner.jpg"
+      }
+    },
+    {
+      "id": "image-022",
+      "title": "【传奇】乌龙绝杀",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 13020,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/legendary-own-goal-winner.jpg"
+      }
+    },
+    {
+      "id": "image-023",
+      "title": "【传奇】门将助攻",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 13640,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/legendary-gk-assist.jpg"
+      }
+    },
+    {
+      "id": "image-024",
+      "title": "【传奇】裁判阻挡",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1751643600000,
+      "canvasData": {
+        "x": 14260,
+        "y": 2216
+      },
+      "devMetadata": {
+        "imageSrc": "assets/legendary-ref-deflection.jpg"
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "freeSize",
+    "projectName": "像素爆点足球 UI 设计",
+    "showEdge": false,
+    "windowSize": {
+      "width": 1280,
+      "height": 720
+    }
+  }
+}

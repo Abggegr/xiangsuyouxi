@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>比赛状态3-特写画面 - 像素爆点足球</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+    <style id="theme-vars">
+/* ============================================
+   Pixel Chaos Football / 像素爆点足球
+   Brand Design Tokens & Typography
+   ============================================ */
+
+:root {
+  /* === Brand Colors === */
+  --brand-primary: #00D4FF;
+  --brand-primary-dark: #00A8CC;
+  --brand-primary-light: #66E5FF;
+  --brand-primary-dim: rgba(0, 212, 255, 0.15);
+  --brand-primary-glow: rgba(0, 212, 255, 0.4);
+
+  --brand-danger: #FF3333;
+  --brand-danger-dark: #CC1A1A;
+  --brand-danger-light: #FF6666;
+  --brand-danger-dim: rgba(255, 51, 51, 0.15);
+  --brand-danger-glow: rgba(255, 51, 51, 0.4);
+
+  --brand-action-a: #FF6B2B;
+  --brand-action-a-dark: #CC5520;
+  --brand-action-a-glow: rgba(255, 107, 43, 0.4);
+
+  --brand-action-b: #2BFFD4;
+  --brand-action-b-dark: #20CCa8;
+  --brand-action-b-glow: rgba(43, 255, 212, 0.4);
+
+  --pitch-dark-green: #1A5C2A;
+  --pitch-green: #2D8B3E;
+  --pitch-light-green: #4CAF50;
+  --pitch-line: #E8E0C8;
+  --pitch-ads: #FFD700;
+
+  --bg-deep: #0A0E17;
+  --bg-dark: #111827;
+  --bg-surface: #1A2234;
+  --bg-elevated: #243044;
+  --bg-card: #1E293B;
+  --bg-overlay: rgba(10, 14, 23, 0.85);
+
+  --text-primary: #F0F4F8;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --text-inverse: #0A0E17;
+  --text-accent: #00D4FF;
+
+  --rarity-common: #C8D6E5;
+  --rarity-uncommon: #54A0FF;
+  --rarity-rare: #A55EEA;
+  --rarity-epic: #FF9F43;
+  --rarity-legendary: #FF6B6B;
+  --rarity-legendary-gold: #FFD700;
+
+  --state-success: #2ED573;
+  --state-warning: #FFA502;
+  --state-error: #FF4757;
+  --state-info: #54A0FF;
+
+  --border-subtle: rgba(148, 163, 184, 0.15);
+  --border-default: rgba(148, 163, 184, 0.25);
+  --border-strong: rgba(148, 163, 184, 0.4);
+  --border-accent: rgba(0, 212, 255, 0.3);
+
+  --font-pixel-title: 'Press Start 2P', 'Courier New', monospace;
+  --font-pixel-body: 'Silkscreen', 'Courier New', monospace;
+  --font-pixel-score: 'Press Start 2P', 'Courier New', monospace;
+  --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --text-xs: 10px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 32px;
+  --text-4xl: 40px;
+  --text-5xl: 56px;
+  --score-massive: 72px;
+  --score-huge: 56px;
+  --score-large: 40px;
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5);
+  --shadow-glow-primary: 0 0 20px var(--brand-primary-glow);
+  --shadow-glow-danger: 0 0 20px var(--brand-danger-glow);
+  --shadow-glow-action-a: 0 0 16px var(--brand-action-a-glow);
+  --shadow-glow-action-b: 0 0 16px var(--brand-action-b-glow);
+
+  --shake-intensity: 4px;
+  --shake-intensity-heavy: 8px;
+  --flash-duration: 150ms;
+  --slow-mo-duration: 500ms;
+  --pulse-duration: 300ms;
+
+  --pixel-unit: 4px;
+  --pixel-border-width: 2px;
+  --pixel-border-heavy: 4px;
+
+  --z-base: 0;
+  --z-content: 10;
+  --z-ui-overlay: 20;
+  --z-event-text: 30;
+  --z-action-bar: 40;
+  --z-scoreboard: 50;
+  --z-modal: 60;
+  --z-fullscreen-fx: 70;
+  --z-debug: 100;
+}
+
+/* === Keyframes === */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes slow-mo-pulse {
+  0%, 100% { text-shadow: 0 0 8px var(--brand-primary-glow), 0 0 16px rgba(0,212,255,0.2); }
+  50% { text-shadow: 0 0 16px var(--brand-primary-glow), 0 0 32px rgba(0,212,255,0.4), 0 0 48px rgba(0,212,255,0.15); }
+}
+
+@keyframes epic-glow-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(255,159,67,0.5), 0 0 16px rgba(255,159,67,0.2); }
+  50% { box-shadow: 0 0 16px rgba(255,159,67,0.7), 0 0 32px rgba(255,159,67,0.4), 0 0 48px rgba(255,159,67,0.15); }
+}
+
+@keyframes loading-bar-sweep {
+  0% { width: 0%; }
+  60% { width: 75%; }
+  100% { width: 90%; }
+}
+
+@keyframes judgment-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes speed-line-sweep {
+  0% { opacity: 0.05; }
+  50% { opacity: 0.15; }
+  100% { opacity: 0.05; }
+}
+
+@keyframes slow-mo-label-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes action-text-entrance {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes vignette-pulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 0.95; }
+}
+
+@keyframes chain-pulse-orange {
+  0%, 100% { color: #FF9F43; text-shadow: 0 0 6px rgba(255,159,67,0.4); }
+  50% { color: #FFD700; text-shadow: 0 0 12px rgba(255,215,0,0.6); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+    </style>
+    <style>
+    /* === RESET & BASE === */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--font-pixel-body);
+      image-rendering: pixelated;
+      -webkit-font-smoothing: none;
+      -moz-osx-font-smoothing: auto;
+    }
+
+    /* === GAME SCREEN (16:9 Landscape) === */
+    .game-screen {
+      width: 100vw;
+      height: 56.25vw; /* 16:9 */
+      max-height: 100vh;
+      max-width: 177.78vh; /* 16:9 */
+      margin: auto;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-deep);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      grid-template-columns: 1fr;
+    }
+
+    /* === VIGNETTE OVERLAY === */
+    .vignette {
+      position: absolute;
+      inset: 0;
+      z-index: var(--z-fullscreen-fx);
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(10,14,23,0.6) 70%, rgba(10,14,23,0.9) 100%);
+      animation: vignette-pulse 3s ease-in-out infinite;
+    }
+
+    /* === SPEED LINES (radiating from close-up) === */
+    .speed-lines {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .speed-line {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.08);
+      transform-origin: center center;
+    }
+
+    /* === TOP: Minimal Scoreboard === */
+    .scoreboard {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: var(--z-scoreboard);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-6);
+      padding: var(--space-2) var(--space-8);
+      background: linear-gradient(to bottom, rgba(10,14,23,0.7), transparent);
+      opacity: 0.45;
+    }
+
+    .scoreboard .team-name {
+      font-family: var(--font-pixel-body);
+      font-size: var(--text-sm);
+      letter-spacing: 1px;
+    }
+
+    .scoreboard .team-name.home { color: var(--brand-primary); }
+    .scoreboard .team-name.away { color: var(--brand-danger); }
+
+    .scoreboard .score {
+      font-family: var(--font-pixel-score);
+      font-size: var(--text-xl);
+      color: var(--text-primary);
+    }
+
+    .scoreboard .time-display {
+      font-family: var(--font-pixel-score);
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+
+    .scoreboard .separator {
+      font-family: var(--font-pixel-body);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+    }
+
+    /* === STATE LABEL === */
+    .state-label {
+      position: absolute;
+      top: var(--space-2);
+      right: var(--space-6);
+      z-index: var(--z-scoreboard);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-family: var(--font-pixel-body);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+    }
+
+    .state-label .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--rarity-epic);
+      box-shadow: 0 0 8px rgba(255,159,67,0.6);
+    }
+
+    /* === MAIN CONTENT AREA === */
+    .main-content {
+      display: grid;
+      grid-template-columns: 60% 1fr;
+      gap: 0;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: var(--z-content);
+    }
+
+    /* === LEFT: Close-up Manga Panel === */
+    .closeup-panel {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-6) var(--space-4) var(--space-4) var(--space-6);
+    }
+
+    .manga-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.2), 4px 4px 0 rgba(0,0,0,0.8), inset 0 0 30px rgba(0,0,0,0.3);
+      overflow: hidden;
+      animation: breathe 4s ease-in-out infinite;
+    }
+
+    .manga-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      image-rendering: pixelated;
+      display: block;
+      filter: contrast(1.1) saturate(1.2);
+    }
+
+    /* Overlay: SLOW-MO label top-left */
+    .slow-mo-label {
+      position: absolute;
+      top: var(--space-4);
+      left: var(--space-4);
+      z-index: 5;
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-sm);
+      color: #FFD700;
+      background: rgba(10,14,23,0.8);
+      border: 2px solid #FFD700;
+      padding: var(--space-1) var(--space-3);
+      letter-spacing: 2px;
+      animation: slow-mo-label-blink 1.2s ease-in-out infinite;
+    }
+
+    /* Overlay: Rarity badge top-right */
+    .rarity-badge {
+      position: absolute;
+      top: var(--space-4);
+      right: var(--space-4);
+      z-index: 5;
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-sm);
+      color: var(--rarity-epic);
+      background: rgba(10,14,23,0.8);
+      border: 2px solid var(--rarity-epic);
+      padding: var(--space-1) var(--space-3);
+      animation: epic-glow-pulse 1.5s ease-in-out infinite;
+    }
+
+    /* Overlay: Action text bottom-center */
+    .action-text-overlay {
+      position: absolute;
+      bottom: var(--space-8);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      text-align: center;
+      animation: action-text-entrance 0.6s ease-out forwards, slow-mo-pulse 2s ease-in-out 0.6s infinite;
+    }
+
+    .action-text-overlay .action-name {
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-2xl);
+      color: #FFFFFF;
+      text-shadow: 0 0 12px var(--brand-primary-glow), 0 0 24px rgba(0,212,255,0.3), 2px 2px 0 rgba(0,0,0,0.8);
+      letter-spacing: 2px;
+      display: block;
+      white-space: nowrap;
+    }
+
+    .action-text-overlay .action-sub {
+      font-family: var(--font-pixel-body);
+      font-size: var(--text-xs);
+      color: var(--brand-primary-light);
+      margin-top: var(--space-2);
+      display: block;
+      letter-spacing: 1px;
+    }
+
+    /* Manga frame inner shadow (bottom gradient for text readability) */
+    .manga-frame::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40%;
+      background: linear-gradient(to top, rgba(10,14,23,0.7), transparent);
+      pointer-events: none;
+    }
+
+    .manga-frame::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 20%;
+      background: linear-gradient(to bottom, rgba(10,14,23,0.4), transparent);
+      pointer-events: none;
+    }
+
+    /* === RIGHT: Context Panels === */
+    .context-side {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      padding: var(--space-6) var(--space-6) var(--space-4) var(--space-4);
+      justify-content: center;
+    }
+
+    /* Player Info Panel */
+    .player-panel {
+      background: var(--bg-card);
+      border: 2px solid var(--brand-primary);
+      padding: var(--space-4);
+      box-shadow: 0 0 12px var(--brand-primary-glow), inset 0 0 20px rgba(0,212,255,0.05);
+    }
+
+    .player-panel .panel-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+
+    .player-avatar {
+      width: 40px;
+      height: 40px;
+      background: var(--bg-elevated);
+      border: 2px solid var(--brand-primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      image-rendering: pixelated;
+    }
+
+    .player-avatar .pixel-head {
+      width: 28px;
+      height: 28px;
+      background: var(--brand-primary);
+      position: relative;
+    }
+
+    .pixel-head::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 6px;
+      width: 4px;
+      height: 4px;
+      background: #FFFFFF;
+    }
+
+    .pixel-head::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      width: 4px;
+      height: 4px;
+      background: #FFFFFF;
+    }
+
+    .player-name-block .player-number {
+      font-family: var(--font-pixel-score);
+      font-size: var(--text-lg);
+      color: var(--brand-primary);
+    }
+
+    .player-name-block .player-role {
+      font-family: var(--font-pixel-body);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+    }
+
+    .player-name-block .player-callsign {
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-sm);
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .player-traits {
+      display: flex;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .trait-badge {
+      font-family: var(--font-pixel-body);
+      font-size: var(--text-xs);
+      background: rgba(255,107,107,0.15);
+      border: 1px solid var(--rarity-legendary);
+      color: var(--rarity-legendary);
+      padding: 2px var(--space-2);
+    }
+
+    .stamina-bar-container {
+      margin-top: var(--space-3);
+    }
+
+    .stamina-label {
+      font-family: var(--font-pixel-body);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .stamina-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .stamina-bar-fill {
+      height: 100%;
+      width: 78%;
+      background: var(--state-success);
+      box-shadow: 0 0 6px rgba(46,213,115,0.4);
+    }
+
+    /* Event Chain Panel */
+    .chain-panel {
+      background: var(--bg-card);
+      border: 2px solid var(--border-strong);
+      padding: var(--space-4);
+    }
+
+    .chain-panel .panel-title {
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-xs);
+      color: var(--rarity-epic);
+      margin-bottom: var(--space-3);
+      letter-spacing: 1px;
+    }
+
+    .chain-list {
+      list-style: none;
+      position: relative;
+      padding-left: var(--space-5);
+    }
+
+    /* Vertical connecting line */
+    .chain-list::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--border-strong);
+    }
+
+    .chain-item {
+      position: relative;
+      padding: var(--space-1) 0 var(--space-1) var(--space-4);
+      font-family: var(--font-pixel-body);
+      font-size: var(--text-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    /* Node dot on the connecting line */
+    .chain-item::before {
+      content: '';
+      position: absolute;
+      left: calc(-1 * var(--space-5) + 4px);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      background: var(--border-strong);
+    }
+
+    .chain-item.completed {
+      color: var(--state-success);
+    }
+
+    .chain-item.completed::before {
+      background: var(--state-success);
+      box-shadow: 0 0 4px rgba(46,213,115,0.5);
+    }
+
+    .chain-item.completed .check {
+      color: var(--state-success);
+    }
+
+    .chain-item.current {
+      color: var(--rarity-epic);
+      animation: chain-pulse-orange 1s ease-in-out infinite;
+    }
+
+    .chain-item.current::before {
+      background: var(--rarity-epic);
+      box-shadow: 0 0 6px rgba(255,159,67,0.6);
+    }
+
+    .chain-item .step-num {
+      font-family: var(--font-pixel-score);
+      font-size: var(--text-xs);
+      min-width: 16px;
+    }
+
+    /* Result Countdown Panel */
+    .result-panel {
+      background: var(--bg-card);
+      border: 2px solid var(--border-strong);
+      padding: var(--space-4);
+      text-align: center;
+    }
+
+    .result-panel .judgment-text {
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-sm);
+      color: var(--text-primary);
+      animation: judgment-pulse 1s ease-in-out infinite;
+      margin-bottom: var(--space-3);
+      letter-spacing: 2px;
+    }
+
+    .loading-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .loading-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--brand-primary), var(--rarity-epic));
+      animation: loading-bar-sweep 2.5s ease-in-out infinite;
+    }
+
+    .result-panel .tension-hint {
+      font-family: var(--font-pixel-body);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      margin-top: var(--space-2);
+    }
+
+    /* === BOTTOM: Dimmed Buttons === */
+    .bottom-controls {
+      position: absolute;
+      bottom: var(--space-4);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: var(--z-action-bar);
+      display: flex;
+      align-items: center;
+      gap: var(--space-12);
+      opacity: 0.35;
+    }
+
+    .action-btn {
+      width: 60px;
+      height: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: var(--font-pixel-title);
+      font-size: var(--text-lg);
+      color: var(--text-primary);
+      background: var(--bg-card);
+      border: 2px solid var(--border-strong);
+      cursor: pointer;
+      transition: transform 0.05s;
+      image-rendering: pixelated;
+    }
+
+    .action-btn:active {
+      transform: scale(0.92);
+    }
+
+    .action-btn .btn-label {
+      font-family: var(--font-pixel-body);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .action-btn.btn-a {
+      border-color: var(--brand-action-a);
+      color: var(--brand-action-a);
+    }
+
+    .action-btn.btn-a .btn-label {
+      color: var(--brand-action-a-dark);
+    }
+
+    .action-btn.btn-b {
+      border-color: var(--brand-action-b);
+      color: var(--brand-action-b);
+    }
+
+    .action-btn.btn-b .btn-label {
+      color: var(--brand-action-b-dark);
+    }
+
+    /* Slow-mo overlay on the buttons area */
+    .bottom-controls::before {
+      content: 'SLOW-MO';
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-pixel-body);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      opacity: 0.5;
+      letter-spacing: 2px;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 900px) {
+      .main-content {
+        grid-template-columns: 55% 1fr;
+      }
+      .context-side {
+        padding: var(--space-3);
+        gap: var(--space-3);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .main-content {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto;
+      }
+      .context-side {
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: var(--space-2);
+      }
+      .player-panel, .chain-panel, .result-panel {
+        flex: 1;
+        min-width: 140px;
+      }
+    }
+    </style>
+</head>
+<body>
+    <!-- GAME SCREEN 16:9 -->
+    <div class="game-screen">
+
+      <!-- Vignette overlay -->
+      <div class="vignette"></div>
+
+      <!-- Speed lines radiating from center-left -->
+      <div class="speed-lines" id="speedLines"></div>
+
+      <!-- TOP: Minimal semi-transparent scoreboard -->
+      <div class="scoreboard">
+        <span class="team-name home">蓝电</span>
+        <span class="score">2</span>
+        <span class="separator">|</span>
+        <span class="time-display">01:52</span>
+        <span class="separator">|</span>
+        <span class="score">1</span>
+        <span class="team-name away">红焰</span>
+      </div>
+
+      <!-- State label top-right -->
+      <div class="state-label">
+        <span class="dot"></span>
+        <span>状态3: 特写画面</span>
+      </div>
+
+      <!-- MAIN: Manga panel + context -->
+      <div class="main-content">
+
+        <!-- LEFT: Close-up manga panel (60%) -->
+        <div class="closeup-panel">
+          <div class="manga-frame">
+            <img src="../assets/closeup-bicycle-kick.jpg" alt="倒钩射门特写">
+
+            <!-- SLOW-MO label top-left -->
+            <div class="slow-mo-label">SLOW-MO</div>
+
+            <!-- Rarity badge top-right -->
+            <div class="rarity-badge">史诗</div>
+
+            <!-- Action text bottom-center -->
+            <div class="action-text-overlay">
+              <span class="action-name">倒钩射门!</span>
+              <span class="action-sub">BICYCLE KICK</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Context panels (40%) -->
+        <div class="context-side">
+
+          <!-- 1. Player Info Panel -->
+          <div class="player-panel">
+            <div class="panel-header">
+              <div class="player-avatar">
+                <div class="pixel-head"></div>
+              </div>
+              <div class="player-name-block">
+                <div class="player-number">9号</div>
+                <div class="player-role">前锋</div>
+                <div class="player-callsign">锋刃</div>
+              </div>
+            </div>
+            <div class="player-traits">
+              <span class="trait-badge">大心脏</span>
+            </div>
+            <div class="stamina-bar-container">
+              <div class="stamina-label">
+                <span>体力</span>
+                <span>78%</span>
+              </div>
+              <div class="stamina-bar-bg">
+                <div class="stamina-bar-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Event Chain Indicator -->
+          <div class="chain-panel">
+            <div class="panel-title">连锁 x2</div>
+            <ul class="chain-list">
+              <li class="chain-item completed">
+                <span class="step-num">1.</span>
+                <span>直塞</span>
+                <span class="check">&#x2713;</span>
+              </li>
+              <li class="chain-item current">
+                <span class="step-num">2.</span>
+                <span>倒钩?</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 3. Result Countdown -->
+          <div class="result-panel">
+            <div class="judgment-text">判定中...</div>
+            <div class="loading-bar-bg">
+              <div class="loading-bar-fill"></div>
+            </div>
+            <div class="tension-hint">结果即将揭晓</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BOTTOM: Dimmed A/B buttons -->
+      <div class="bottom-controls">
+        <div class="action-btn btn-a">
+          <span>A</span>
+          <span class="btn-label">冲击</span>
+        </div>
+        <div class="action-btn btn-b">
+          <span>B</span>
+          <span class="btn-label">组织</span>
+        </div>
+      </div>
+
+    </div>
+
+    <script>
+      // Generate speed lines radiating from the close-up center
+      (function() {
+        const container = document.getElementById('speedLines');
+        const screenW = window.innerWidth;
+        const screenH = window.innerHeight;
+        // Origin: center of the manga panel (roughly 30% from left, 50% from top)
+        const originX = screenW * 0.3;
+        const originY = screenH * 0.5;
+        const lineCount = 24;
+
+        for (let i = 0; i < lineCount; i++) {
+          const angle = (Math.PI * 2 / lineCount) * i + (Math.random() * 0.2 - 0.1);
+          const length = 200 + Math.random() * 400;
+          const width = 1 + Math.random() * 2;
+          const distance = 120 + Math.random() * 60;
+
+          const line = document.createElement('div');
+          line.className = 'speed-line';
+
+          const startX = originX + Math.cos(angle) * distance;
+          const startY = originY + Math.sin(angle) * distance;
+          const endX = originX + Math.cos(angle) * (distance + length);
+          const endY = originY + Math.sin(angle) * (distance + length);
+
+          const dx = endX - startX;
+          const dy = endY - startY;
+          const lineLength = Math.sqrt(dx * dx + dy * dy);
+          const rotDeg = Math.atan2(dy, dx) * (180 / Math.PI);
+
+          line.style.left = startX + 'px';
+          line.style.top = startY + 'px';
+          line.style.width = lineLength + 'px';
+          line.style.height = width + 'px';
+          line.style.transformOrigin = '0 50%';
+          line.style.transform = 'rotate(' + rotDeg + 'deg)';
+          line.style.animation = 'speed-line-sweep ' + (2 + Math.random() * 2) + 's ease-in-out ' + (Math.random() * 1) + 's infinite';
+
+          container.appendChild(line);
+        }
+      })();
+    </script>
+</body>
+</html>

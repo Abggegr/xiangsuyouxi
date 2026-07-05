@@ -1,0 +1,48 @@
+{
+  "teams": [
+    {
+      "id": "home",
+      "name": "电光蓝队",
+      "color": "#00d9ff",
+      "colorSecondary": "#0066aa",
+      "style": "balanced",
+      "players": [
+        "p_home_gk", "p_home_def1", "p_home_def2", "p_home_mid1", "p_home_mid2",
+        "p_home_fwd1", "p_home_fwd2", "p_home_sub1", "p_home_sub2", "p_home_sub3"
+      ]
+    },
+    {
+      "id": "away",
+      "name": "烈焰红队",
+      "color": "#ff3344",
+      "colorSecondary": "#990011",
+      "style": "aggressive",
+      "players": [
+        "p_away_gk", "p_away_def1", "p_away_def2", "p_away_mid1", "p_away_mid2",
+        "p_away_fwd1", "p_away_fwd2", "p_away_sub1", "p_away_sub2", "p_away_sub3"
+      ]
+    }
+  ],
+  "players": [
+    { "id": "p_home_gk", "name": "蓝盾", "position": "GK", "team": "home", "attrs": { "attack": 20, "passing": 55, "dribble": 25, "defense": 60, "shooting": 15, "goalkeeping": 88, "stability": 75, "risk": 20 }, "traits": ["trait_wall"] },
+    { "id": "p_home_def1", "name": "铁壁", "position": "DEF", "team": "home", "attrs": { "attack": 35, "passing": 60, "dribble": 40, "defense": 82, "shooting": 30, "goalkeeping": 20, "stability": 80, "risk": 25 }, "traits": ["trait_iron"] },
+    { "id": "p_home_def2", "name": "锁链", "position": "DEF", "team": "home", "attrs": { "attack": 30, "passing": 65, "dribble": 35, "defense": 85, "shooting": 25, "goalkeeping": 15, "stability": 78, "risk": 20 }, "traits": ["trait_iron"] },
+    { "id": "p_home_mid1", "name": "节拍器", "position": "MID", "team": "home", "attrs": { "attack": 65, "passing": 88, "dribble": 72, "defense": 60, "shooting": 55, "goalkeeping": 10, "stability": 75, "risk": 35 }, "traits": ["trait_scalpel"] },
+    { "id": "p_home_mid2", "name": "魔术师", "position": "MID", "team": "home", "attrs": { "attack": 70, "passing": 75, "dribble": 90, "defense": 50, "shooting": 65, "goalkeeping": 10, "stability": 65, "risk": 45 }, "traits": ["trait_magician"] },
+    { "id": "p_home_fwd1", "name": "闪电", "position": "FWD", "team": "home", "attrs": { "attack": 85, "passing": 70, "dribble": 82, "defense": 30, "shooting": 88, "goalkeeping": 5, "stability": 70, "risk": 50 }, "traits": ["trait_speedster"] },
+    { "id": "p_home_fwd2", "name": "冷锋", "position": "FWD", "team": "home", "attrs": { "attack": 80, "passing": 65, "dribble": 70, "defense": 25, "shooting": 92, "goalkeeping": 5, "stability": 85, "risk": 30 }, "traits": ["trait_cool_finisher"] },
+    { "id": "p_home_sub1", "name": "后备A", "position": "MID", "team": "home", "attrs": { "attack": 60, "passing": 70, "dribble": 65, "defense": 55, "shooting": 50, "goalkeeping": 10, "stability": 70, "risk": 35 }, "traits": [], "placeholder": true },
+    { "id": "p_home_sub2", "name": "后备B", "position": "DEF", "team": "home", "attrs": { "attack": 30, "passing": 55, "dribble": 35, "defense": 75, "shooting": 25, "goalkeeping": 15, "stability": 72, "risk": 25 }, "traits": [], "placeholder": true },
+    { "id": "p_home_sub3", "name": "后备C", "position": "FWD", "team": "home", "attrs": { "attack": 72, "passing": 55, "dribble": 68, "defense": 25, "shooting": 75, "goalkeeping": 5, "stability": 68, "risk": 40 }, "traits": [], "placeholder": true },
+    { "id": "p_away_gk", "name": "血手", "position": "GK", "team": "away", "attrs": { "attack": 25, "passing": 50, "dribble": 30, "defense": 55, "shooting": 20, "goalkeeping": 82, "stability": 60, "risk": 35 }, "traits": ["trait_butterfingers"] },
+    { "id": "p_away_def1", "name": "绞肉机", "position": "DEF", "team": "away", "attrs": { "attack": 40, "passing": 55, "dribble": 35, "defense": 80, "shooting": 30, "goalkeeping": 20, "stability": 60, "risk": 55 }, "traits": ["trait_reckless"] },
+    { "id": "p_away_def2", "name": "推土机", "position": "DEF", "team": "away", "attrs": { "attack": 35, "passing": 50, "dribble": 30, "defense": 78, "shooting": 25, "goalkeeping": 15, "stability": 65, "risk": 50 }, "traits": ["trait_reckless"] },
+    { "id": "p_away_mid1", "name": "火炮", "position": "MID", "team": "away", "attrs": { "attack": 78, "passing": 72, "dribble": 68, "defense": 55, "shooting": 80, "goalkeeping": 10, "stability": 60, "risk": 55 }, "traits": ["trait_cannon"] },
+    { "id": "p_away_mid2", "name": "独狼", "position": "MID", "team": "away", "attrs": { "attack": 82, "passing": 60, "dribble": 78, "defense": 45, "shooting": 75, "goalkeeping": 10, "stability": 55, "risk": 60 }, "traits": ["trait_lone_wolf"] },
+    { "id": "p_away_fwd1", "name": "猎鹰", "position": "FWD", "team": "away", "attrs": { "attack": 88, "passing": 68, "dribble": 80, "defense": 30, "shooting": 85, "goalkeeping": 5, "stability": 65, "risk": 55 }, "traits": ["trait_clutch"] },
+    { "id": "p_away_fwd2", "name": "狂刃", "position": "FWD", "team": "away", "attrs": { "attack": 82, "passing": 60, "dribble": 75, "defense": 25, "shooting": 80, "goalkeeping": 5, "stability": 55, "risk": 65 }, "traits": ["trait_lone_wolf"] },
+    { "id": "p_away_sub1", "name": "红队后备A", "position": "MID", "team": "away", "attrs": { "attack": 65, "passing": 60, "dribble": 60, "defense": 50, "shooting": 55, "goalkeeping": 10, "stability": 60, "risk": 45 }, "traits": [], "placeholder": true },
+    { "id": "p_away_sub2", "name": "红队后备B", "position": "DEF", "team": "away", "attrs": { "attack": 30, "passing": 50, "dribble": 30, "defense": 72, "shooting": 25, "goalkeeping": 15, "stability": 60, "risk": 45 }, "traits": [], "placeholder": true },
+    { "id": "p_away_sub3", "name": "红队后备C", "position": "FWD", "team": "away", "attrs": { "attack": 70, "passing": 50, "dribble": 65, "defense": 25, "shooting": 68, "goalkeeping": 5, "stability": 60, "risk": 50 }, "traits": [], "placeholder": true }
+  ]
+}
