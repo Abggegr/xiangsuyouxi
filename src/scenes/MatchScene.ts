@@ -249,6 +249,14 @@ export class MatchScene extends Phaser.Scene {
     this.totalClicks++;
     if (key === 'A') this.aClicks++; else this.bClicks++;
 
+    // 键盘输入时同步触发按钮 pressed 动画
+    const btnId = key === 'A' ? 'arcade-btn-a' : 'arcade-btn-b';
+    const btn = uiOverlay.getElement(btnId);
+    if (btn) {
+      btn.classList.add('pressed');
+      setTimeout(() => btn.classList.remove('pressed'), 120);
+    }
+
     const chargeBoost = this.balance.playerChargePerPress * this.skillMgr.getChargeSpeedModifier();
     this.matchEngine.addPlayerCharge(chargeBoost);
     this.presenter.playClickFeedback(key);
